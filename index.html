@@ -1,35 +1,45 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChillHub Wholesale — Cool Drinks & Beverages Distributor | Pathanamthitta, Thiruvalla & Adoor</title>
-  <meta name="description" content="ChillHub Wholesale supplies soft drinks, fruit juices, energy drinks, soda and mineral water by the case with multi-branch route delivery across Pathanamthitta, Thiruvalla, Adoor, Ranni, Konni & Mallappally sub-districts.">
-  <meta property="og:title" content="ChillHub Wholesale — Cool Drinks & Beverages by the Case | Pathanamthitta">
-  <meta property="og:description" content="Wholesale beverage distributor with real-time stock, Pathanamthitta sub-district route logistics, and instant WhatsApp ordering.">
-  <meta property="og:image" content="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChillHub Wholesale Drinks — Pathanamthitta Beverage Distributor</title>
+  <meta name="description" content="Authorized wholesale distributor supplying soft drinks, sparkling fruit fizzes, energy cans, club soda, and refreshing cool drinks across Pathanamthitta, Thiruvalla, Adoor, Ranni, Konni and Mallappally.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%229%22 y=%223%22 width=%2214%22 height=%2226%22 rx=%225%22 fill=%22%230e7c7b%22/%3E%3Ccircle cx=%2216%22 cy=%2218%22 r=%223%22 fill=%22%23e8590c%22/%3E%3C/svg%3E">
-  
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://api.fontshare.com">
-  <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800,900&f[]=satoshi@400,500,700,800&display=swap" rel="stylesheet">
-  
   <link rel="stylesheet" href="style.css">
 
+  <!-- Open Graph -->
+  <meta property="og:title" content="ChillHub Wholesale Drinks — Pathanamthitta">
+  <meta property="og:description" content="Direct manufacturer-to-retailer wholesale distributor for cold soft drinks, juices, sodas and water across Pathanamthitta district.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80">
+  <meta property="og:type" content="website">
+
+  <!-- JSON-LD Structured Data for Local Wholesale Distributor -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WholesaleStore",
-    "name": "ChillHub Wholesale Beverages Pathanamthitta",
+    "name": "ChillHub Wholesale Soft Drinks Pathanamthitta",
+    "image": "https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=1200&q=80",
+    "telephone": "+919447050905",
+    "priceRange": "₹₹",
     "description": "Wholesale distributor supplying chilled soft drinks, sparkling fruit fizzes, energy cans, club soda, and cool beverages across Pathanamthitta district and sub-districts.",
     "address": {
       "@type": "PostalAddress",
+      "streetAddress": "Ring Road, Near KSRTC & Private Bus Stand",
       "addressLocality": "Pathanamthitta",
       "addressRegion": "Kerala",
+      "postalCode": "689645",
       "addressCountry": "IN"
     },
-    "openingHours": "Mo-Sa 06:00-21:00"
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+        "opens": "06:00",
+        "closes": "21:00"
+      }
+    ]
   }
   </script>
 </head>
@@ -44,9 +54,9 @@
         <img src="logo.svg" alt="ChillHub Wholesale Drinks Logo" class="brand__logo" width="165" height="35">
       </a>
 
-      <!-- Clean 1-Word Navigation -->
+      <!-- Primary Navigation -->
       <nav class="nav" id="nav" aria-label="Primary Navigation">
-        <!-- Mobile Hub Switcher (Only visible inside opened mobile navigation drawer) -->
+        <!-- Mobile Hub Switcher (Only visible in opened mobile navigation drawer) -->
         <div class="nav-mobile-hub" id="navMobileHub">
           <span class="nav-mobile-hub__label">Delivery Hub:</span>
           <button class="nav-mobile-hub__btn" data-action="open-branch-modal" type="button">
@@ -56,19 +66,29 @@
         </div>
 
         <a href="#catalog">Catalog</a>
+        <a href="#calculator">Calculator</a>
         <a href="#pricing">Pricing</a>
         <a href="#delivery">Routes</a>
-        <a href="#contact">Contact</a>
+        <a href="#track">Track Order</a>
+        <a href="#dealership">Dealership</a>
       </nav>
 
       <!-- Clean Minimal Header Actions -->
       <div class="header__actions">
-        <!-- Desktop Branch Switcher (Auto-hidden on small mobile screens to prevent congestion) -->
+        <!-- Desktop Branch Switcher -->
         <button class="branch-pill" id="headerBranchBtn" data-action="open-branch-modal" aria-label="Select delivery sub-district branch" title="Click to switch delivery branch">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-primary); flex-shrink: 0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          <span class="branch-pill__name" id="headerBranchName">Pathanamthitta</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-primary); flex-shrink: 0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="branch-pill__name" id="headerBranchName">Pathanamthitta Central</span>
           <span class="sr-only" id="headerBranchBadge">Main Depot</span>
           <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <!-- Live Track Shortcut -->
+        <button class="track-btn" id="headerTrackBtn" aria-label="Track wholesale order live" title="Track an existing order">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+          <span class="track-btn__text">Track Order</span>
         </button>
 
         <!-- Cart Button -->
@@ -116,10 +136,10 @@
                 <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 <span>Browse 350+ Soft Drinks</span>
               </a>
-              <a href="https://wa.me/919447050905?text=Hi%20ChillHub%2C%20please%20send%20today%27s%20wholesale%20rate%20card" target="_blank" rel="noopener" class="btn btn--outline-hub">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2z"/></svg>
-                <span>WhatsApp Order Dispatch</span>
-              </a>
+              <button type="button" class="btn btn--outline-hub" id="heroTrackBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>Track Today's Order</span>
+              </button>
             </div>
 
             <div class="hero__trust-strip">
@@ -186,7 +206,7 @@
         <!-- Dedicated Spacious 4-Stat Impact Bar -->
         <div class="hero-stats-bar" aria-label="Key wholesale distributor metrics">
           <div class="stat-card">
-            <strong class="stat-num">350+</strong>
+            <strong class="stat-num" id="statSkus">350+</strong>
             <span class="stat-lbl">Soft Drink SKUs in Stock</span>
           </div>
           <div class="stat-card">
@@ -198,7 +218,7 @@
             <span class="stat-lbl">First-Route Morning Dispatch</span>
           </div>
           <div class="stat-card">
-            <strong class="stat-num">1,200+</strong>
+            <strong class="stat-num" id="statRetailers">1,200+</strong>
             <span class="stat-lbl">Active Retailers &amp; Bakeries</span>
           </div>
         </div>
@@ -210,7 +230,7 @@
       <div class="container town-bar__inner">
         <span class="town-bar__label">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          Select Your Town:
+          Quick Hub Dispatch:
         </span>
         <div class="town-bar__pills" id="townPillsContainer">
           <button type="button" class="quick-hub-pill is-active" data-hub-id="pathanamthitta">📍 Pathanamthitta Central</button>
@@ -227,171 +247,55 @@
       <div class="ticker">
         <span class="ticker__item">🔥 Cola Glass 250ml: <b>₹360/case</b></span>
         <span class="ticker__sep">•</span>
-        <span class="ticker__item">🥭 Alphonso Mango Tetra 200ml: <b>₹480/case</b></span>
+        <span class="ticker__item">⚡ Orange Citrus Fizz: <b>₹800/case</b></span>
         <span class="ticker__sep">•</span>
-        <span class="ticker__item">💧 Packaged Mineral Water 1L: <b>₹110/case</b></span>
+        <span class="ticker__item">🧊 Clear Lime Sparkling: <b>₹900/case</b></span>
         <span class="ticker__sep">•</span>
-        <span class="ticker__item">⚡ Energy Drink Can 250ml: <b>₹2,280/case</b></span>
+        <span class="ticker__item">🥭 Mango Fruit Fizz: <b>₹480/case</b></span>
         <span class="ticker__sep">•</span>
-        <span class="ticker__item">🥤 Kerala Marble Goli Soda: <b>₹240/case</b></span>
+        <span class="ticker__item">🥊 Cold Energy Can 250ml: <b>₹2280/case</b></span>
         <span class="ticker__sep">•</span>
-        <span class="ticker__item">🥛 Badam Milk 180ml: <b>₹750/case</b></span>
+        <span class="ticker__item">✨ Kerala Marble Goli Soda: <b>₹240/case</b></span>
         <span class="ticker__sep">•</span>
-        <span class="ticker__item">🥥 Spiced Buttermilk: <b>₹350/case</b></span>
+        <span class="ticker__item">🍫 Dark Chocolate Malt Fizz: <b>₹600/case</b></span>
         <span class="ticker__sep">•</span>
-        <span class="ticker__item">🚚 <b>Free door unloading on scheduled routes</b></span>
-        <span class="ticker__sep">•</span>
-        <!-- Duplicated for seamless infinite loop -->
-        <span class="ticker__item">🔥 Cola Glass 250ml: <b>₹360/case</b></span>
-        <span class="ticker__sep">•</span>
-        <span class="ticker__item">🥭 Alphonso Mango Tetra 200ml: <b>₹480/case</b></span>
-        <span class="ticker__sep">•</span>
-        <span class="ticker__item">💧 Packaged Mineral Water 1L: <b>₹110/case</b></span>
-        <span class="ticker__sep">•</span>
-        <span class="ticker__item">⚡ Energy Drink Can 250ml: <b>₹2,280/case</b></span>
-        <span class="ticker__sep">•</span>
-        <span class="ticker__item">🥤 Kerala Marble Goli Soda: <b>₹240/case</b></span>
-        <span class="ticker__sep">•</span>
-        <span class="ticker__item">🥛 Badam Milk 180ml: <b>₹750/case</b></span>
-        <span class="ticker__sep">•</span>
-        <span class="ticker__item">🥥 Spiced Buttermilk: <b>₹350/case</b></span>
-        <span class="ticker__sep">•</span>
-        <span class="ticker__item">🚚 <b>Free door unloading on scheduled routes</b></span>
+        <span class="ticker__item">🌿 Kerala Spiced Moru Fizz: <b>₹350/case</b></span>
       </div>
     </div>
 
-    <!-- THE 4 CHILLHUB RETAIL GUARANTEES -->
-    <section class="section" id="guarantees" style="padding-bottom: 0;">
+    <!-- THE 4 RETAIL GUARANTEES -->
+    <section class="section" id="guarantees">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow">Why Shop Owners Never Leave</p>
-          <h2 class="section__title">The 4 wholesale guarantees that protect your shop profits.</h2>
-          <p class="section__lead">We eliminate the headaches retail owners face with irregular suppliers and broken stock.</p>
+          <p class="eyebrow">The 4 ChillHub Retail Guarantees</p>
+          <h2 class="section__title">Built around the everyday reality of Kerala retail shops.</h2>
+          <p class="section__lead">No broken bottle losses, no stockout delays, and genuine company case pricing with door-to-door crate unloading.</p>
         </div>
-
+        
         <div class="guarantees-grid">
           <article class="guarantee-card">
             <div class="guarantee-icon">🛡️</div>
-            <h3>100% Spot Breakage Replacement</h3>
-            <p>If any bottle is chipped, leaking, or damaged upon delivery, our van driver replaces it on the spot. No paperwork, no waiting.</p>
+            <h3>100% Bottle Breakage Guarantee</h3>
+            <p>Broken glass bottles on delivery route? Our route van dispatcher replaces broken bottles on the spot with zero deduction argument.</p>
+          </article>
+          
+          <article class="guarantee-card">
+            <div class="guarantee-icon">🧊</div>
+            <h3>Free Visi-Cooler Eligibility</h3>
+            <p>Moving 15+ cases weekly? Get a dedicated branded single or double door glass visi-cooler installed inside your store free of cost.</p>
           </article>
 
           <article class="guarantee-card">
-            <div class="guarantee-icon">⏰</div>
-            <h3>6:30 AM First-Drop Guarantee</h3>
-            <p>Our fleet leaves early so your cooler is fully stocked before your morning shutters go up and your morning tea rush arrives.</p>
+            <div class="guarantee-icon">🚚</div>
+            <h3>6:30 AM First-Route Morning Dispatch</h3>
+            <p>Our fleet unloads fresh cases before morning bakery customer rush begins. Order at night, receive chilled crates before 8:30 AM.</p>
           </article>
 
           <article class="guarantee-card">
-            <div class="guarantee-icon">🔀</div>
-            <h3>Mix Any 350+ Brands in 1 Order</h3>
-            <p>Don't get forced into heavy single-brand quotas. Combine 2 cases of cola, 2 of mango, and 1 soda — all count toward bulk discounts.</p>
+            <div class="guarantee-icon">💳</div>
+            <h3>Weekly Credit Settlement Terms</h3>
+            <p>Verified shop owners enjoy 7-day revolving invoice credit after first 30 days of consistent trade, keeping cash flows healthy.</p>
           </article>
-
-          <article class="guarantee-card">
-            <div class="guarantee-icon">🔄</div>
-            <h3>Full Return on Unopened Event Crates</h3>
-            <p>Booking drinks for a wedding, church fest, or catering contract? We collect all unopened crates the next day with 100% refund.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE RETAIL PROFIT & SAVINGS CALCULATOR -->
-    <section class="section" id="calculator">
-      <div class="container">
-        <div class="calc-box">
-          <div class="calc-box__left">
-            <p class="eyebrow eyebrow--light">Retail Profit Estimator</p>
-            <h2>Calculate your monthly wholesale savings with ChillHub.</h2>
-            <p>See how much extra profit your bakery, petty shop, or supermarket retains by buying direct from our district distribution hubs.</p>
-            
-            <div class="calc-slider-wrap">
-              <div class="calc-slider-head">
-                <span>How many cases do you sell per week?</span>
-                <b id="calcCasesVal">25 cases / week</b>
-              </div>
-              <input type="range" min="5" max="100" step="5" value="25" class="calc-slider" id="calcCasesSlider" aria-label="Select weekly cases volume">
-              <div style="display: flex; justify-content: space-between; font-size: 0.72rem; color: #a9cfcb; margin-top: 6px;">
-                <span>5 cases (Petty Shop)</span>
-                <span>25 cases (Bakery / Cool Bar)</span>
-                <span>100+ cases (Supermarket / Caterer)</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="calc-box__card">
-            <span class="calc-card-eyebrow">ESTIMATED MONTHLY SAVINGS</span>
-            <div class="calc-savings-number" id="calcMonthlyVal">₹4,800</div>
-            <p class="calc-savings-sub">Extra profit kept in your pocket each month</p>
-            <span class="calc-tier-badge" id="calcDiscountTier">Tier 2 Bulk Buyer (Extra 3–5% OFF)</span>
-            
-            <ul class="calc-perks-list" id="calcPerksList">
-              <li>✓ Extra 3–5% bulk case discount</li>
-              <li>✓ Free single-door visi-cooler eligibility</li>
-              <li>✓ Priority 2-hour morning dispatch</li>
-              <li>✓ Weekly credit settlement terms</li>
-            </ul>
-
-            <a href="#" target="_blank" rel="noopener" class="btn btn--primary btn--block" id="calcWaBtn" style="margin-top: 8px;">
-              Claim This Rate on WhatsApp ➔
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CATEGORIES SECTION -->
-    <section class="section" id="categories">
-      <div class="container">
-        <div class="section__head">
-          <p class="eyebrow">Product categories</p>
-          <h2 class="section__title">Every shelf in your cooler, from one wholesale supplier.</h2>
-          <p class="section__lead">Click any category to filter live products and prices instantly.</p>
-        </div>
-        <div class="cat-grid">
-          <a href="#catalog" class="cat cat--lg" data-jump="soft">
-            <img src="https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=900&q=80" alt="Chilled cola and lemon soft drink bottles on ice" loading="lazy" width="900" height="675">
-            <div class="cat__body">
-              <h3>Soft Drinks</h3>
-              <p>Colas, orange fizz, lemon-lime &amp; clear soda in 250ml to 2.25L family packs</p>
-            </div>
-          </a>
-          <a href="#catalog" class="cat" data-jump="juice">
-            <img src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=80" alt="Chilled sparkling fruit soda cans on crushed ice" loading="lazy" width="900" height="675">
-            <div class="cat__body">
-              <h3>Fruit Fizzes</h3>
-              <p>Sparkling mango fizz, pink guava soda &amp; tropical sparkling punch</p>
-            </div>
-          </a>
-          <a href="#catalog" class="cat" data-jump="energy">
-            <img src="https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=900&q=80" alt="Chilled energy drink cans with water splash" loading="lazy" width="900" height="675">
-            <div class="cat__body">
-              <h3>Energy &amp; Sports</h3>
-              <p>Taurine cans, PET energy &amp; electrolyte hydration fizzes</p>
-            </div>
-          </a>
-          <a href="#catalog" class="cat" data-jump="water">
-            <img src="https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=900&q=80" alt="Chilled sparkling club soda bottles with effervescent bubbles" loading="lazy" width="900" height="675">
-            <div class="cat__body">
-              <h3>Sparkling Water</h3>
-              <p>500 ml, 1 L &amp; 2 L chilled sparkling club sodas &amp; mineral waters</p>
-            </div>
-          </a>
-          <a href="#catalog" class="cat" data-jump="soda">
-            <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=900&q=80" alt="Fizzy lemon soda and tonic water on ice" loading="lazy" width="900" height="675">
-            <div class="cat__body">
-              <h3>Soda &amp; Mixers</h3>
-              <p>Kerala marble goli soda, extra fizz club soda &amp; tonic cans</p>
-            </div>
-          </a>
-          <a href="#catalog" class="cat cat--wide" data-jump="dairy">
-            <img src="https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=900&q=80" alt="Chilled sparkling cream sodas and flavored coolants on ice" loading="lazy" width="900" height="675">
-            <div class="cat__body">
-              <h3>Cream &amp; Coolant Fizzes</h3>
-              <p>Vanilla cream soda, dark malt fizz &amp; spiced moru soda</p>
-            </div>
-          </a>
         </div>
       </div>
     </section>
@@ -403,7 +307,7 @@
           <div>
             <p class="eyebrow">Real-Time Soft Drinks Catalog</p>
             <h2 class="section__title">Build your order list by the case.</h2>
-            <p class="section__lead">Pick cold soft drinks, select cases, and dispatch your order list directly to your nearest branch on WhatsApp.</p>
+            <p class="section__lead">Pick cold soft drinks, select cases, and dispatch your order list directly to your nearest branch on WhatsApp or checkout online.</p>
           </div>
           
           <!-- Instant Search -->
@@ -432,8 +336,53 @@
       </div>
     </section>
 
+    <!-- INTERACTIVE RETAIL PROFIT & VISI-COOLER CALCULATOR -->
+    <section class="section" id="calculator">
+      <div class="container">
+        <div class="calc-box">
+          <div class="calc-box__left">
+            <p class="eyebrow eyebrow--light">Interactive Retail Profit Estimator</p>
+            <h2>Calculate your monthly beverage margin.</h2>
+            <p>Drag the slider to your estimated weekly cooler sales. See your wholesale margin, route volume tier discount, and visi-cooler eligibility instantly.</p>
+            
+            <div class="calc-slider-wrap">
+              <div class="calc-slider-head">
+                <span>Weekly Beverage Sales:</span>
+                <b id="calcCasesLabel">20 cases / week</b>
+              </div>
+              <input type="range" min="5" max="100" step="5" value="20" id="calcSlider" class="calc-slider" aria-label="Adjust weekly cases to estimate wholesale profit">
+              <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #8dd6cf; margin-top: 6px;">
+                <span>5 cases (Route Min)</span>
+                <span>25 cases (Bulk Depot)</span>
+                <span>50+ cases (Super Bulk)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-box__card">
+            <span class="calc-card-eyebrow">Estimated Monthly Shop Profit</span>
+            <div class="calc-savings-number" id="calcProfit">₹14,400</div>
+            <p class="calc-savings-sub" id="calcBreakdown">Based on ₹180 retail margin per case moved</p>
+            
+            <div class="calc-tier-badge" id="calcTierBadge">★ 3% Bulk Tier Unlocked</div>
+            
+            <ul class="calc-perks-list" id="calcPerksList">
+              <li>✓ Extra 3–5% bulk case discount</li>
+              <li>✓ Free single-door visi-cooler eligibility</li>
+              <li>✓ Priority 2-hour morning dispatch</li>
+              <li>✓ Weekly credit settlement terms</li>
+            </ul>
+
+            <button type="button" class="btn btn--primary btn--block" id="calcOrderBtn" style="margin-top: 8px;">
+              Claim This Rate in Order List ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- BULK PRICING TIERS -->
-    <section class="section" id="pricing">
+    <section class="section section--tint" id="pricing">
       <div class="container">
         <div class="section__head">
           <p class="eyebrow">Volume wholesale pricing</p>
@@ -466,20 +415,20 @@
               <li>Weekly revolving credit for active accounts</li>
               <li>Free visi-cooler placement on eligible volume</li>
             </ul>
-            <a href="#contact" class="btn btn--primary">Get Bulk Quote</a>
+            <a href="#catalog" class="btn btn--primary">Get Bulk Quote</a>
           </article>
 
           <article class="tier">
             <h3>Events &amp; Sub-Dealers</h3>
             <p class="tier__for">Weddings, festivals, caterers, sub-stockists</p>
-            <p class="tier__price"><strong>100+</strong> cases / order</p>
+            <p class="tier__price"><strong>50+</strong> cases / order</p>
             <ul>
-              <li>Exclusive custom event distributor quote</li>
+              <li>Exclusive 7% custom event distributor quote</li>
               <li>Commercial ice, heavy crates &amp; chillers on hire</li>
               <li>Full return guarantee for unopened stock crates</li>
               <li>Dedicated delivery vehicle sent straight to venue</li>
             </ul>
-            <a href="#contact" class="btn btn--outline">Plan Event Supply</a>
+            <button type="button" class="btn btn--outline" id="planEventBtn">Plan Event Supply</button>
           </article>
         </div>
       </div>
@@ -502,15 +451,15 @@
           <li>
             <b>02</b>
             <div>
-              <h3>Send your case list on WhatsApp</h3>
-              <p>Add cases in the catalog and click "Send list on WhatsApp". Your local sub-district coordinator confirms availability within 15 minutes.</p>
+              <h3>Place order online or via WhatsApp</h3>
+              <p>Add cases to your cart and checkout online for instant order tracking, or click WhatsApp to chat directly with your local sub-district dispatcher.</p>
             </div>
           </li>
           <li>
             <b>03</b>
             <div>
-              <h3>Unloaded right at your doorstep</h3>
-              <p>Our dedicated delivery vans unload chilled-ready crates right inside your shop. Settle via Cash, UPI, or weekly store credit.</p>
+              <h3>Unloaded right inside your shop</h3>
+              <p>Our dedicated delivery fleet unloads chilled crates inside your store. Settle seamlessly via Cash, UPI, or revolving weekly credit terms.</p>
             </div>
           </li>
         </ol>
@@ -550,6 +499,103 @@
       </div>
     </section>
 
+    <!-- LIVE ORDER TRACKING SECTION -->
+    <section class="section section--tint" id="track">
+      <div class="container">
+        <div class="track-card">
+          <div class="track-card__head">
+            <span class="track-card__eyebrow">Live Route Dispatch Status</span>
+            <h2>Track Your Wholesale Order</h2>
+            <p>Enter your Order Reference ID (e.g. <code>CH-PTA-8492</code>) or shop mobile number to track dispatch van status in real time.</p>
+          </div>
+
+          <form class="track-form" id="trackForm" novalidate>
+            <div class="track-form__row">
+              <label class="sr-only" for="trackInput">Order ID or Mobile Number</label>
+              <input type="text" id="trackInput" placeholder="e.g. CH-PTA-8492 or 9447123456" required autocomplete="off">
+              <button type="submit" class="btn btn--primary" id="trackSubmitBtn">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                Track Live Status
+              </button>
+            </div>
+            <div class="track-hint">Recent demo order IDs to test: <button type="button" class="link-btn demo-id" data-id="CH-PTA-8492">CH-PTA-8492</button> · <button type="button" class="link-btn demo-id" data-id="CH-TVL-9104">CH-TVL-9104</button></div>
+          </form>
+
+          <!-- Tracking Results Container -->
+          <div class="track-result" id="trackResult" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMERCIAL VISI-COOLER & DEALERSHIP SECTION -->
+    <section class="section" id="dealership">
+      <div class="container contact">
+        <div class="contact__info">
+          <p class="eyebrow">Retail Dealership &amp; Chillers</p>
+          <h2 class="section__title">Get a Free Visi-Cooler Placed Inside Your Store.</h2>
+          <p class="section__lead">Join our certified retail cooler network in Pathanamthitta. We provide single and double door visi-coolers, promotional brand boards, and daily morning replenishment.</p>
+          
+          <ul class="contact__list">
+            <li>
+              <span>Dealership Helpline</span>
+              <a href="tel:+919447050905">+91 94470 50905</a>
+            </li>
+            <li>
+              <span>WhatsApp Dealership Desk</span>
+              <a href="https://wa.me/919447050905?text=Hi%20ChillHub%2C%20I%20want%20to%20apply%20for%20a%20Free%20Visi-Cooler%20for%20my%20shop" target="_blank" rel="noopener">Chat with Distributor Executive ➔</a>
+            </li>
+            <li>
+              <span>Breakage &amp; Service Guarantee</span>
+              <p>On-site refrigeration service technician within 24 hours of notice across all taluks.</p>
+            </li>
+          </ul>
+        </div>
+
+        <form class="form" id="dealerForm" novalidate>
+          <div class="form__row">
+            <label>
+              Your Full Name *
+              <input name="name" required placeholder="e.g. Manoj Kumar">
+            </label>
+            <label>
+              Shop / Business Name *
+              <input name="shopName" required placeholder="e.g. Royal Bakers &amp; Cool Corner">
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label>
+              WhatsApp / Mobile Phone *
+              <input name="phone" type="tel" required placeholder="10-digit mobile number">
+            </label>
+            <label>
+              Sub-District Area *
+              <select name="branchId" id="dealerBranchSelect"></select>
+            </label>
+          </div>
+
+          <label>
+            Inquiry Type
+            <select name="type">
+              <option value="visi_cooler_request">Free Commercial Visi-Cooler Request (15+ cases/week)</option>
+              <option value="route_wholesale_supply">Daily Morning Route Van Supply (5+ cases/week)</option>
+              <option value="party_event_supply">Bulk Wedding / Feast Supply (30+ cases)</option>
+            </select>
+          </label>
+
+          <label>
+            Store Address &amp; Current Daily Drink Sales
+            <textarea name="message" rows="3" placeholder="Shop address, nearby landmark, and estimated drink bottles sold per day..."></textarea>
+          </label>
+
+          <button class="btn btn--primary btn--block" type="submit">
+            Submit Dealership Request ➔
+          </button>
+          <div class="form__status" id="dealerFormStatus" role="status"></div>
+        </form>
+      </div>
+    </section>
+
     <!-- PARTNERS TESTIMONIALS -->
     <section class="section section--ink">
       <div class="container">
@@ -563,11 +609,11 @@
             <figcaption><b>K. M. Radhakrishnan</b><span>Supermarket Owner, Pathanamthitta Town</span></figcaption>
           </figure>
           <figure>
-            <blockquote>"We run a high-volume bakery and cool bar on MC Road. Getting mixed cases of Goli soda, Badam milk and juices on one morning bill makes our shop operations seamless."</blockquote>
+            <blockquote>"We run a high-volume bakery and cool bar on MC Road. Getting mixed cases of Goli soda, Orange fizz and juices on one morning bill makes our shop operations seamless."</blockquote>
             <figcaption><b>Mathew Varghese</b><span>Central Cool Bar, Thiruvalla</span></figcaption>
           </figure>
           <figure>
-            <blockquote>"Supplied 300 cases of mineral water and sodas for an outdoor wedding catering contract in Adoor. They delivered chilled crates with ice, and picked up unopened crates next day."</blockquote>
+            <blockquote>"Supplied 300 cases of soft drinks and sodas for an outdoor wedding catering contract in Adoor. They delivered chilled crates with ice, and picked up unopened crates next day."</blockquote>
             <figcaption><b>Sunil Kumar</b><span>Royal Caterers, Adoor</span></figcaption>
           </figure>
         </div>
@@ -588,11 +634,11 @@
           </details>
           <details>
             <summary>Can I mix different brands and bottle sizes in one order?</summary>
-            <p>Yes, absolutely! You can combine 2 cases of Cola, 1 case of Mango juice, 1 case of Goli soda, and 1 case of packaged water. Your total cases count together toward your wholesale tier discount.</p>
+            <p>Yes, absolutely! You can combine 2 cases of Cola, 1 case of Mango fizz, 1 case of Goli soda, and 1 case of club soda. Your total cases count together toward your wholesale tier discount.</p>
           </details>
           <details>
-            <summary>How does the sub-district branch selection work?</summary>
-            <p>We operate 5 distribution hubs covering all taluks across Pathanamthitta: Pathanamthitta Central Hub (Kozhencherry Taluk), Thiruvalla Commercial Hub, Adoor Central Depot, Ranni Highland Depot, and Konni &amp; Mallappally Sub-Hub. Selecting your nearest branch routes your order directly to the local depot manager for faster dispatch.</p>
+            <summary>How does the live online order tracking work?</summary>
+            <p>Every order receives a unique Order Reference ID (e.g. <code>CH-PTA-8492</code>). You can track live dispatch status from our website at any time or check via mobile phone lookup.</p>
           </details>
           <details>
             <summary>What payment modes are accepted?</summary>
@@ -606,78 +652,6 @@
       </div>
     </section>
 
-    <!-- CONTACT & QUOTE FORM -->
-    <section class="section section--tint" id="contact">
-      <div class="container contact">
-        <div class="contact__info">
-          <p class="eyebrow">Wholesale Rate Enquiries</p>
-          <h2 class="section__title" id="contactBranchName">Ask Pathanamthitta Hub for Today's Rates</h2>
-          <p class="section__lead">Tell us what your shop needs or request today's company price list. Our dispatch team responds in less than 15 minutes during operating hours.</p>
-          
-          <ul class="contact__list">
-            <li>
-              <span>Direct Phone</span>
-              <a href="tel:+919447050905" id="contactPhone">+91 94470 50905</a>
-            </li>
-            <li>
-              <span>WhatsApp Instant Order</span>
-              <a href="https://wa.me/919447050905" target="_blank" rel="noopener" id="contactWa">Chat with Branch Dispatcher ➔</a>
-            </li>
-            <li>
-              <span>Warehouse Location</span>
-              <p id="contactAddress">Ring Road, Near KSRTC &amp; Private Bus Stand, Pathanamthitta, Kerala 689645</p>
-            </li>
-          </ul>
-        </div>
-
-        <form class="form" id="quoteForm" novalidate>
-          <div class="form__row">
-            <label>
-              Select Delivery Branch
-              <select name="branch" id="quoteBranchSelect" aria-label="Select delivery branch"></select>
-            </label>
-            <label>
-              Your Name *
-              <input name="name" required autocomplete="name" placeholder="e.g. Ramesh Kumar">
-            </label>
-          </div>
-
-          <div class="form__row">
-            <label>
-              Shop / Business Name
-              <input name="shop" autocomplete="organization" placeholder="e.g. Green Valley Bakery">
-            </label>
-            <label>
-              Mobile / WhatsApp Number *
-              <input name="phone" type="tel" required autocomplete="tel" placeholder="10-digit phone number">
-            </label>
-          </div>
-
-          <label>
-            Buyer Type
-            <select name="type">
-              <option value="Retail Petty Shop / Bakery">Retail Petty Shop / Bakery</option>
-              <option value="Cool Bar / Juice Corner">Cool Bar / Juice Corner</option>
-              <option value="Supermarket / Grocery">Supermarket / Grocery</option>
-              <option value="Hotel / Restaurant">Hotel / Restaurant</option>
-              <option value="Event / Wedding Catering">Event / Wedding Catering</option>
-              <option value="Sub-Distributor">Sub-Distributor</option>
-            </select>
-          </label>
-
-          <label>
-            What drinks or quantity do you need?
-            <textarea name="msg" rows="3" placeholder="e.g. 10 cases Cola 600ml, 5 cases Mango 200ml, 4 cases Water 1L"></textarea>
-          </label>
-
-          <button class="btn btn--primary btn--block" type="submit">
-            Send Rate Request ➔
-          </button>
-          <div class="form__status" id="formStatus" role="status"></div>
-        </form>
-      </div>
-    </section>
-
   </main>
 
   <!-- FOOTER -->
@@ -688,22 +662,27 @@
           <img src="logo.svg" alt="ChillHub Wholesale Drinks Logo" class="brand__logo brand__logo--foot" width="200" height="44" style="filter: brightness(0) invert(1); margin-bottom: 0.75rem;">
         </a>
         <p>Authorized wholesale distributor for cool soft drinks, sparkling fruit fizzes, energy cans, club soda, and refreshing beverages across Pathanamthitta, Thiruvalla, Adoor, Ranni, Konni, and Mallappally sub-districts.</p>
+        <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+          <button type="button" class="admin-pill-btn" id="openAdminModalBtn">⚙️ Distributor Admin Portal</button>
+          <span class="db-status-badge" id="footerDbBadge"><span class="live-dot" aria-hidden="true"></span> SQLite 3 Database: Active (WAL Mode)</span>
+        </div>
       </div>
       <nav aria-label="Footer Navigation">
-        <a href="#categories">Categories</a>
         <a href="#catalog">Catalog</a>
+        <a href="#calculator">Margin Calculator</a>
         <a href="#pricing">Bulk Pricing</a>
-        <a href="#delivery">Routes</a>
-        <a href="#contact">Contact</a>
+        <a href="#delivery">Routes &amp; Hubs</a>
+        <a href="#track">Track Order</a>
+        <a href="#dealership">Free Visi-Cooler</a>
       </nav>
       <p class="footer__copy">© 2026 ChillHub Wholesale Drinks Pathanamthitta. All registered brand names and beverage trademarks belong to their respective manufacturers.</p>
     </div>
   </footer>
 
   <!-- MULTI-BRANCH SELECTOR MODAL -->
-  <div class="branch-modal-backdrop" id="branchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalBranchTitle">
-    <div class="branch-modal">
-      <div class="branch-modal__head">
+  <div class="modal-backdrop" id="branchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalBranchTitle">
+    <div class="modal-card modal-card--lg">
+      <div class="modal-card__head">
         <div>
           <h2 id="modalBranchTitle">Select Your Sub-District Branch</h2>
           <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 2px;">Orders, routes, and phone numbers will adapt to your selected Pathanamthitta hub.</p>
@@ -712,19 +691,19 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
       </div>
-      <div class="branch-modal__body">
+      <div class="modal-card__body">
         <div class="branch-cards-grid" id="branchCardsContainer"></div>
       </div>
     </div>
   </div>
 
-  <!-- ORDER DRAWER WITH REAL-TIME PICTURES & BRANCH INTEGRATION -->
+  <!-- ORDER DRAWER WITH LIVE CART & CHECKOUT DISPATCH -->
   <div class="drawer-backdrop" id="backdrop" hidden></div>
   <aside class="drawer" id="drawer" aria-label="Wholesale Order List" aria-hidden="true">
     <div class="drawer__head">
       <div>
         <h2>Your Order List</h2>
-        <span style="font-size: 0.75rem; color: var(--color-text-muted);">Review cases before WhatsApp dispatch</span>
+        <span style="font-size: 0.75rem; color: var(--color-text-muted);">Wholesale cases selected for delivery</span>
       </div>
       <button class="icon-btn" id="closeDrawer" aria-label="Close order list">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -752,19 +731,273 @@
         <b id="totalCases">0 cases</b>
       </div>
       <div class="drawer__total">
-        <span>Estimated Case Total:</span>
+        <span>Subtotal:</span>
+        <span id="drawerSubtotal">₹0</span>
+      </div>
+      <div class="drawer__total" id="drawerDiscountRow" style="display: none; color: #16a34a;">
+        <span>Tier Volume Discount:</span>
+        <b id="drawerDiscount">-₹0</b>
+      </div>
+      <div class="drawer__total drawer__total--grand">
+        <span>Estimated Total:</span>
         <b id="totalValue">₹0</b>
       </div>
 
-      <a class="btn btn--primary btn--block" id="sendWa" href="#" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button type="button" class="btn btn--primary btn--block" id="openCheckoutModalBtn">
+        Proceed to Checkout &amp; Dispatch ➔
+      </button>
+      <a class="btn btn--outline btn--block" id="sendWa" href="#" target="_blank" rel="noopener" style="margin-top: 8px;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
         </svg>
-        Send Order on WhatsApp
+        Direct WhatsApp Order
       </a>
       <button class="btn btn--text" id="clearCart">Clear order list</button>
     </div>
   </aside>
+
+  <!-- FULL CHECKOUT MODAL (COMPLETE BACKEND ORDER PLACEMENT) -->
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-card">
+      <div class="modal-card__head">
+        <div>
+          <h2 id="checkoutModalTitle">Confirm Wholesale Order Dispatch</h2>
+          <p style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 2px;">Your order will be routed to your sub-district dispatcher and assigned a tracking ID.</p>
+        </div>
+        <button class="icon-btn" id="closeCheckoutModal" aria-label="Close checkout modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-card__body">
+        <!-- Order Summary Box -->
+        <div class="order-summary-box">
+          <div class="summary-line">
+            <span>Dispatch Hub:</span>
+            <strong id="chkBranchName">Pathanamthitta Central</strong>
+          </div>
+          <div class="summary-line">
+            <span>Total Cases:</span>
+            <strong id="chkTotalCases">0 cases</strong>
+          </div>
+          <div class="summary-line">
+            <span>Grand Total:</span>
+            <b id="chkGrandTotal" style="color: var(--color-primary); font-size: 1.15rem;">₹0</b>
+          </div>
+        </div>
+
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="form__row">
+            <label>
+              Shop / Bakery Name *
+              <input name="shopName" id="chkShopName" required placeholder="e.g. Annapoorna Bakers">
+            </label>
+            <label>
+              Contact Person *
+              <input name="contactPerson" id="chkContactPerson" required placeholder="e.g. Suresh Kumar">
+            </label>
+          </div>
+
+          <div class="form__row">
+            <label>
+              Mobile / WhatsApp Number *
+              <input name="phone" id="chkPhone" type="tel" required placeholder="10-digit mobile number">
+            </label>
+            <label>
+              Delivery Route Hub *
+              <select name="branchId" id="chkBranchSelect"></select>
+            </label>
+          </div>
+
+          <label>
+            Shop Delivery Address &amp; Landmark *
+            <input name="address" id="chkAddress" required placeholder="Street, Building, Landmark, Town">
+          </label>
+
+          <div class="form__row">
+            <label>
+              Preferred Route Slot
+              <select name="deliverySlot" id="chkSlot">
+                <option value="morning">Morning Route (6:30 AM – 9:00 AM)</option>
+                <option value="afternoon">Afternoon Express (1:30 PM – 4:00 PM)</option>
+              </select>
+            </label>
+            <label>
+              Payment Method
+              <select name="paymentMethod" id="chkPayment">
+                <option value="cod">Cash on Route Delivery</option>
+                <option value="upi">UPI on Unloading (GPay/PhonePe)</option>
+                <option value="credit">Weekly Store Credit (Approved Accounts)</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Special Route Instructions (Optional)
+            <textarea name="notes" id="chkNotes" rows="2" placeholder="e.g. Unload at side gate, crates in return"></textarea>
+          </label>
+
+          <button class="btn btn--primary btn--block btn--lg" type="submit" id="submitOrderBtn">
+            Confirm &amp; Place Wholesale Order ➔
+          </button>
+          <div class="form__status" id="chkStatus" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER SUCCESS CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="successModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-card modal-card--sm text-center">
+      <div class="modal-card__body" style="padding-top: 2rem;">
+        <div class="success-icon">✓</div>
+        <h2 id="successTitle" style="margin-top: 1rem;">Order Confirmed!</h2>
+        <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: 4px;">Assigned to your local sub-district route dispatcher.</p>
+
+        <div class="order-id-badge" id="successOrderId">CH-PTA-0000</div>
+        
+        <p style="font-size: 0.85rem; color: #436360; margin-top: 0.75rem;" id="successHubInfo">
+          Dispatched from: <strong>Pathanamthitta Central Depot</strong>
+        </p>
+
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 1.5rem;">
+          <a class="btn btn--primary btn--block" id="successWaBtn" href="#" target="_blank" rel="noopener">
+            Open WhatsApp Receipt Confirmation ➔
+          </a>
+          <button type="button" class="btn btn--outline btn--block" id="successTrackBtn">
+            Track Order Live Now
+          </button>
+          <button type="button" class="btn btn--text" id="closeSuccessModalBtn">
+            Back to Catalog
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DISTRIBUTOR ADMIN OPERATIONS PORTAL MODAL -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-card modal-card--lg">
+      <div class="modal-card__head">
+        <div>
+          <h2 id="adminTitle">⚙️ Distributor Operations Portal</h2>
+          <p style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 2px;">Pathanamthitta District Fleet Dispatch Management &amp; Live Orders</p>
+        </div>
+        <button class="icon-btn" id="closeAdminModal" aria-label="Close admin modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-card__body">
+        <!-- Live Admin Metrics -->
+        <div class="admin-metrics-grid" id="adminMetricsGrid">
+          <div class="admin-stat-card">
+            <span class="admin-stat-lbl">Total Orders</span>
+            <b class="admin-stat-num" id="admTotalOrders">--</b>
+          </div>
+          <div class="admin-stat-card">
+            <span class="admin-stat-lbl">Cases Dispatched</span>
+            <b class="admin-stat-num" id="admTotalCases">--</b>
+          </div>
+          <div class="admin-stat-card">
+            <span class="admin-stat-lbl">Active Dispatches</span>
+            <b class="admin-stat-num" id="admActiveDispatches">--</b>
+          </div>
+          <div class="admin-stat-card">
+            <span class="admin-stat-lbl">Total Turnover</span>
+            <b class="admin-stat-num" id="admTotalRevenue" style="color: var(--color-primary);">--</b>
+          </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab active" data-tab="orders" role="tab" aria-selected="true">
+            📦 Live Route Orders (<span id="admTabOrdersCount">0</span>)
+          </button>
+          <button type="button" class="admin-tab" data-tab="dealers" role="tab" aria-selected="false">
+            🏪 Visi-Cooler Applications (<span id="admTabDealersCount">0</span>)
+          </button>
+          <button type="button" class="admin-tab" data-tab="db" role="tab" aria-selected="false">
+            💾 SQLite Database Engine
+          </button>
+        </div>
+
+        <!-- Tab 1: Orders Table -->
+        <div class="admin-tab-pane active" id="paneOrders" role="tabpanel">
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="adminOrdersTable">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Retailer Shop</th>
+                  <th>Hub</th>
+                  <th>Cases</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Visi-Cooler Dealer Inquiries -->
+        <div class="admin-tab-pane" id="paneDealers" role="tabpanel">
+          <div class="admin-table-wrap">
+            <table class="admin-table" id="adminDealersTable">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Applicant Name</th>
+                  <th>Shop Name</th>
+                  <th>Phone</th>
+                  <th>Hub</th>
+                  <th>Inquiry Type</th>
+                  <th>Message / Notes</th>
+                </tr>
+              </thead>
+              <tbody id="adminDealersBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 3: SQLite Database Diagnostics -->
+        <div class="admin-tab-pane" id="paneDb" role="tabpanel">
+          <div class="db-diag-grid">
+            <div class="db-diag-card">
+              <h4>Database Engine</h4>
+              <p>
+                <strong>SQLite 3</strong> (WAL Mode)<br>
+                Driver: <code>sqlite3 (Node Native)</code><br>
+                Location: <code>data/chillhub.db</code><br>
+                Foreign Keys: <code>ENABLED</code>
+              </p>
+            </div>
+            <div class="db-diag-card">
+              <h4>Relational Tables</h4>
+              <p id="admDbTablesInfo">
+                • <code>orders</code> &amp; <code>order_items</code><br>
+                • <code>order_timeline</code> (5 stages)<br>
+                • <code>products</code> (24 soft drink SKUs)<br>
+                • <code>branches</code> (5 sub-district hubs)<br>
+                • <code>dealers</code> &amp; <code>quotes</code>
+              </p>
+            </div>
+            <div class="db-diag-card">
+              <h4>System Performance</h4>
+              <p>
+                Query Latency: <strong>&lt; 2 ms</strong><br>
+                ACID Transactions: <strong>Active</strong><br>
+                Auto-seeding: <strong>Complete</strong><br>
+                Status: <span style="color: #16a34a; font-weight: 800;">● Online &amp; Healthy</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- POPUP TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

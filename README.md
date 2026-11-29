@@ -1,136 +1,87 @@
-# ChillHub Wholesale — Multi-Branch Beverage Distributor Portal
+# ChillHub Wholesale — Enterprise Beverage Distributor Platform
+### Full-Stack B2B Wholesale Portal with SQLite Database & Real-Time Logistics
+**Pathanamthitta District, Kerala**
 
-High-efficiency, responsive wholesale cool drinks distributor web application built for Visual Studio Code. Includes **real-time beverage photography**, **interactive multi-branch routing**, **live search and category filtering**, and **automated WhatsApp order generation**.
-
----
-
-## 🌟 What Was Upgraded & Made More Efficient
-
-1. **Real-Time Drinks Photography:**
-   - Every product card now features authentic, high-resolution chilled beverage photography (Glass bottle colas, PET packs, cans on ice, Alphonso mango juices, energy drinks, packaged water, Kerala marble goli soda, badam milk, chocolate shakes, and spiced buttermilk).
-   - Fast loading with `loading="lazy"` and built-in SVG fallback placeholders so cards never show broken images.
-
-2. **Multi-Branch Support ("with branch"):**
-   - **5 Configured Sub-District Distribution Hubs:**
-     - **Pathanamthitta (Central Hub & Kozhencherry Taluk)** — Central depot, Ring Road & town route.
-     - **Thiruvalla Commercial Hub (Thiruvalla Taluk)** — MC Road express delivery, Pushpagiri medical belt.
-     - **Adoor Central Depot (Adoor Taluk)** — KP Road, Parakode wholesale market & Pandalam.
-     - **Ranni Highland Depot (Ranni Taluk)** — Sabarimala route, highland catering supply.
-     - **Konni & Mallappally Sub-Hub (Konni & Mallappally Taluks)** — Medical College & eastern range fleet.
-   - **Interactive Branch Switching:**
-     - Quick branch selector pill in the header.
-     - Dedicated Branch Selection Modal with route timings, operating hours, and warehouse locations.
-     - Branch selection is saved in `localStorage` so it persists across refreshes.
-   - **Dynamic Synchronization:**
-     - Delivery routes table automatically adapts to show routes for the active branch.
-     - Contact numbers, WhatsApp links, and physical addresses update on the fly.
-     - Order drawer routes WhatsApp messages directly to that branch manager.
-
-3. **Performance & Code Efficiency:**
-   - **Zero Build Tools Required:** Pure semantic HTML5, modern CSS3 variables, and clean vanilla JavaScript.
-   - **Local Storage Cart:** Order items and branch selections are retained even if the browser closes.
-   - **Debounced Instant Search:** Instant filtering across names, packages, categories, and descriptions without lag.
-   - **Volume Tier Progress Bar:** Live visual feedback in the drawer showing cases needed to unlock bulk rates (5+ cases for delivery, 25+ cases for 3–5% discount, 100+ cases for event tier).
+A high-performance, enterprise-grade wholesale soft drinks platform built with **Node.js**, **SQLite 3 (WAL Mode)**, semantic **HTML5**, modern **CSS3 variables**, and vanilla **JavaScript**.
 
 ---
 
-## 🚀 How to Run in Visual Studio Code
+## 🌟 Key Upgrades & Features
 
-### Step 1: Open the Project in VS Code
-1. Open **Visual Studio Code**.
-2. Click **File** > **Open Folder...** (or press `Ctrl + K, Ctrl + O`).
-3. Navigate to:
-   ```
-   C:\Users\rosha\.gemini\antigravity\scratch\chillhub-wholesale
-   ```
-4. Click **Select Folder**.
+### 1. 🗄️ Real SQLite Database Engine (`db.js` & `data/chillhub.db`)
+- **Persistent Relational Storage:** Uses native SQLite 3 in WAL (Write-Ahead Logging) mode with foreign keys enabled.
+- **Relational Tables:**
+  - `branches` — 5 sub-district distribution depots (Pathanamthitta, Thiruvalla, Adoor, Ranni, Konni).
+  - `products` — 24 real-time soft drink SKUs with packaging specs, case pricing, and stock status.
+  - `orders` — Real wholesale orders with subtotal, volume tier discounts, grand total, and delivery slot.
+  - `order_items` — Itemized case quantities and line totals.
+  - `order_timeline` — 5-stage progress tracking (`placed`, `confirmed`, `packed`, `out_for_delivery`, `delivered`).
+  - `dealers` — Commercial visi-cooler applications from local shops and bakeries.
+  - `quotes` — Bulk party, wedding, and event estimates.
+- **Auto-Migration & Seeding:** Automatically creates tables and seeds initial data on startup.
 
-### Step 2: Run with Live Server
-1. In VS Code, open the Extensions tab (`Ctrl + Shift + X`).
-2. Search for **Live Server** (by *Ritwick Dey*) and click **Install** (if not already installed).
-3. Right-click on `index.html` in the file explorer.
-4. Select **"Open with Live Server"** (or click **"Go Live"** in the bottom-right status bar).
-5. The website will open at `http://127.0.0.1:5500`.
+### 2. ⚡ Full-Featured REST API (`server.js`)
+- `GET /api/health` — Database health & connection status.
+- `GET /api/products` — Product catalog with category (`?cat=...`) and search (`?search=...`) filtering.
+- `GET /api/branches` — Sub-district distribution hubs with route schedules.
+- `POST /api/orders` — Create a wholesale order with transactional safety and automated volume tier discount calculation.
+- `GET /api/orders` — List orders with filters (`?phone=...`, `?branchId=...`, `?status=...`).
+- `GET /api/orders/:id` — Live order tracking lookup by Order ID or phone number.
+- `PATCH /api/orders/:id/status` — Real-time order status updater (updates timeline and vehicle assignment).
+- `POST /api/dealers` — Submit commercial visi-cooler application.
+- `GET /api/dealers` — List dealer applications for the admin portal.
+- `POST /api/quote` — Generate bulk event/party quote.
+- `GET /api/admin/metrics` — Live analytics (turnover, order volume, active delivery vans).
 
-*(Alternatively, you can simply double-click `index.html` in Windows File Explorer to open it in Chrome, Edge, or Firefox).*
+### 3. 🎨 Airy, Luminous Frontend Redesign
+- **Zero Congestion in Full-Screen:** Expanded `--container: 1400px` layout with generous spacing.
+- **Strictly Soft Drinks:** Crisply photographed chilled sodas, cans on ice, sparkling fruit fizzes, energy boosters, and club mixers.
+- **Interactive Town Bar:** Switch between Pathanamthitta Central, Thiruvalla, Adoor, Ranni, and Konni.
+- **Retail Profit & Margin Calculator:** Dynamic slider calculating monthly retailer earnings and unlocking volume tiers.
+- **Live Visual Order Tracking:** 5-stage progress stepper with animated progress bar, vehicle registration number, and driver contact.
+- **Distributor Operations Portal:** Modal portal with live metric analytics, order status management, and incoming cooler applications.
+- **Hybrid Offline Fallback:** Works smoothly whether started with `npm start` (SQLite REST API) or static Live Server.
 
 ---
 
-## 📁 File Structure
+## 🚀 How to Run
+
+### Option 1: Full-Stack Mode with SQLite Database (Recommended)
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Start the server
+npm start
+# Server runs at http://localhost:3000
+```
+
+### Option 2: Run End-to-End Test Suite
+```bash
+node test-e2e.js
+# Runs all 11 automated test cases across SQLite, API, orders, tracking, and admin
+```
+
+### Option 3: Static Live Server in VS Code
+Right-click `index.html` and select **"Open with Live Server"**. The client automatically falls back to local storage if the Node.js backend is offline.
+
+---
+
+## 📁 Project Architecture
 
 ```
 chillhub-wholesale/
-│
-├── index.html        # Complete semantic layout (Header, Hero, Categories, Catalog, Pricing, Delivery, FAQ, Contact, Drawer, Branch Modal)
-├── style.css         # Modern design tokens, product card layouts, branch cards, drawer animations, and mobile responsive rules
-├── app.js            # Branch management, drink product database, search/filter engine, cart calculations, and WhatsApp dispatcher
-└── README.md         # Documentation and setup guide
-```
-
----
-
-## ⚙️ How to Customize Branch Details & Products
-
-### Updating Branch Phone Numbers & Addresses
-Open `app.js` and locate the `BRANCHES` array at the top:
-```javascript
-const BRANCHES = [
-  {
-    id: 'ottapalam',
-    name: 'Ottapalam (Central Hub)',
-    phone: '+91 90480 50905',
-    waNumber: '919048050905', // Country code without '+' or dashes
-    address: 'Main Road, Near Bus Stand, Ottapalam, Kerala 679101',
-    // ...
-  },
-  // Add or edit other branches here
-];
-```
-
-### Adding New Drinks or Adjusting Prices
-In `app.js`, look for the `PRODUCTS` array:
-```javascript
-{
-  id: 'new-drink-id',
-  cat: 'soft', // soft | juice | energy | water | soda | dairy
-  name: 'Drink Name',
-  pack: '600 ml × 24 bottles',
-  price: 750, // Wholesale case rate in ₹
-  tag: 'Best seller', // Optional badge
-  stock: 'In stock',
-  image: 'https://images.unsplash.com/...',
-  desc: 'Short product description for retailers.'
-}
-```
-
----
-
-## 📱 WhatsApp Order Message Preview
-When a retailer adds cases and clicks **"Send Order on WhatsApp"**, it automatically generates a formatted message:
-
-```text
-*CHILLHUB WHOLESALE ORDER REQUEST*
-----------------------------------------
-📍 *Dispatch Branch:* Ottapalam (Central Hub)
-🏢 *Branch Address:* Main Road, Near Bus Stand, Ottapalam, Kerala 679101
-📞 *Branch Phone:* +91 90480 50905
-----------------------------------------
-*ORDERED ITEMS:*
-1. *10 × Cola Glass Bottle (Chilled)* (250 ml × 24 bottles) = ₹3,600
-2. *5 × Alphonso Mango Tetra Drink* (200 ml × 30 packs) = ₹2,400
-3. *4 × Packaged Mineral Water 1L* (1 L × 12 bottles) = ₹440
-
-----------------------------------------
-📦 *Total Quantity:* 19 cases
-💰 *Estimated Total:* ₹6,440
-🏷️ *Volume Tier:* Retail Route Rate (Tier 1)
-
-----------------------------------------
-*CUSTOMER / BUSINESS DETAILS:*
-Shop / Business Name: 
-Location / Landmark: 
-Contact Person & Phone: 
-Preferred Delivery Slot: Today / Tomorrow Morning
-
-_Please confirm live stock and today's final company price list._
+├── data/
+│   ├── chillhub.db          # SQLite 3 Database File
+│   ├── branches.json        # Seed: 5 taluk distribution depots
+│   ├── products.json        # Seed: 24 chilled soft drinks
+│   └── orders.json          # Seed: initial route orders
+├── db.js                    # SQLite database connector & auto-migration engine
+├── server.js                # Node.js HTTP server & REST API
+├── test-e2e.js              # Automated end-to-end test suite
+├── index.html               # Semantic, accessible HTML5 layout
+├── style.css                # Responsive, spacious full-screen CSS3
+├── app.js                   # Client controller with API integration & fallback
+├── package.json             # NPM scripts & dependencies
+└── README.md                # Documentation & setup guide
 ```

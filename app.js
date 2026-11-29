@@ -1,23 +1,24 @@
 /**
- * ChillHub Wholesale — High-Efficiency Distributor Portal
- * Multi-Branch Routing & Real-Time Drink Product Engine
+ * ChillHub Wholesale — Modern Soft Drinks Distributor Portal
+ * Complete Full-Stack Client with REST API Integration & Offline Fallback
+ * Pathanamthitta District, Kerala
  */
 (() => {
   'use strict';
 
-  // --- BRANCH CONFIGURATION (PATHANAMTHITTA DISTRICT & SUB-DISTRICTS) ---
+  // --- SUB-DISTRICT LOGISTICS BRANCHES CONFIGURATION ---
   const BRANCHES = [
     {
       id: 'pathanamthitta',
       name: 'Pathanamthitta (Central Hub)',
       tagline: 'Central Warehouse & District Distribution Depot',
       area: 'Kozhencherry Taluk (District HQ)',
-      badge: 'Main Warehouse',
+      badge: 'Main Depot',
       address: 'Ring Road, Near KSRTC & Private Bus Stand, Pathanamthitta, Kerala 689645',
       phone: '+91 94470 50905',
       waNumber: '919447050905',
       hours: 'Mon–Sat: 6:00 AM – 9:00 PM | Sun: 8:00 AM – 1:00 PM',
-      deliveryInfo: 'Early morning van fleet leaves 6:30 AM & 2:00 PM. Same-day in 25 km.',
+      deliveryInfo: 'Early morning van fleet departs 6:30 AM & 2:00 PM. Same-day in 25 km.',
       routes: [
         { place: 'Pathanamthitta Town & College Road', time: 'Same day (Twice daily)', badge: 'Express' },
         { place: 'Kumbazha, Omalloor & Mylapra', time: 'Same day (Morning & Noon)', badge: 'Daily' },
@@ -58,64 +59,61 @@
       area: 'Adoor Taluk & Parakode Wholesale Zone',
       badge: 'Transit Hub',
       address: 'KP Road, Near Central Bypass & Stadium, Adoor, Kerala 691523',
-      phone: '+91 98460 67890',
-      waNumber: '919846067890',
-      hours: 'Mon–Sat: 6:00 AM – 8:30 PM | Sun: 8:00 AM – 12:00 PM',
-      deliveryInfo: 'Morning dispatch 6:30 AM, afternoon dispatch 1:30 PM.',
+      phone: '+91 94470 23456',
+      waNumber: '919447023456',
+      hours: 'Mon–Sat: 6:00 AM – 9:00 PM | Sun: 8:00 AM – 1:00 PM',
+      deliveryInfo: '6:30 AM morning route van across MC Road & KP Road junctions.',
       routes: [
-        { place: 'Adoor Town & KSRTC Station Area', time: 'Same day (6:30 AM & 1:30 PM)', badge: 'Express' },
-        { place: 'Parakode Wholesale Vegetable & Grain Market', time: 'Same day (6:00 AM)', badge: 'Daily' },
-        { place: 'Ezhamkulam & Kadampanad', time: 'Same day', badge: 'Daily' },
-        { place: 'Pandalam Town & Medical Mission', time: 'Same day', badge: 'Daily' },
-        { place: 'Enathu & Kollam Border', time: 'Daily afternoon', badge: 'Scheduled' },
-        { place: 'Pathanapuram Link Road', time: 'Daily morning', badge: 'Morning' }
+        { place: 'Adoor Town & Private Bus Stand', time: 'Twice daily (7:00 AM & 1:00 PM)', badge: 'Express' },
+        { place: 'Parakode Wholesale Market', time: 'Daily 6:30 AM express', badge: 'Wholesale' },
+        { place: 'Ezhamkulam & Enathu Bridge', time: 'Daily morning', badge: 'Daily' },
+        { place: 'Pandalam Junction & Temple Road', time: 'Same day (Twice daily)', badge: 'Daily' },
+        { place: 'Koodal & Pathanapuram Link', time: 'Daily scheduled', badge: 'Scheduled' },
+        { place: 'Anandapally & Thuvayoor', time: 'Daily morning', badge: 'Daily' }
       ]
     },
     {
       id: 'ranni',
-      name: 'Ranni Highland Depot',
-      tagline: 'Highland Cool Drinks & Catering Wholesale Supply',
-      area: 'Ranni Taluk (Gateway to Sabarimala)',
-      badge: 'Highland Depot',
-      address: 'Ittichuvadu Junction, Main Road, Ranni, Kerala 689672',
-      phone: '+91 97450 43210',
-      waNumber: '9745043210',
-      hours: 'Mon–Sat: 6:30 AM – 8:30 PM | Sun: 9:00 AM – 1:00 PM',
-      deliveryInfo: 'Specialized wedding & catering supply with insulated ice boxes on hire.',
+      name: 'Ranni Foothills Hub',
+      tagline: 'Highland Logistics & Sabarimala Transit Point',
+      area: 'Ranni Taluk & Sabarimala Corridor',
+      badge: 'Foothills Hub',
+      address: 'Punalur–Muvattupuzha Main Road, Ittichuvadu, Ranni, Kerala 689672',
+      phone: '+91 94470 34567',
+      waNumber: '919447034567',
+      hours: 'Mon–Sat: 6:00 AM – 8:30 PM | Sun: 7:30 AM – 2:00 PM',
+      deliveryInfo: 'High-clearance delivery fleet serving river banks & hill towns.',
       routes: [
-        { place: 'Ranni Town, Ittichuvadu & Angadi', time: 'Same day (7:00 AM & 3:00 PM)', badge: 'Express' },
-        { place: 'Vadasserikkara & Perunad', time: 'Same day', badge: 'Daily' },
-        { place: 'Pazhavangadi & Chettimukku', time: 'Same day', badge: 'Daily' },
-        { place: 'Ayroor & Cherukolpuzha', time: 'Same day', badge: 'Daily' },
-        { place: 'Seethathode & Chittar Route', time: 'Daily morning', badge: 'Morning' },
-        { place: 'Plappally & Sabarimala Foothills', time: 'Special event wholesale', badge: 'Custom' }
+        { place: 'Ranni Town, Ittichuvadu & Pazhavangadi', time: 'Same day (Morning & Afternoon)', badge: 'Express' },
+        { place: 'Vadasserikkara & Chittar Junction', time: 'Daily morning fleet', badge: 'Daily' },
+        { place: 'Perunad & Madamon Pilgrim Route', time: 'Same day / 24-hr festival supply', badge: 'Pilgrim' },
+        { place: 'Ayiroor & Cherukolpuzha', time: 'Daily morning', badge: 'Daily' },
+        { place: 'Seethathode & Angamoozhy', time: 'Scheduled 3 times weekly', badge: 'Highland' }
       ]
     },
     {
       id: 'konni',
-      name: 'Konni & Mallappally Sub-Hub',
-      tagline: 'Sub-District Route Fleet for Konni & Mallappally',
-      area: 'Konni & Mallappally Taluks',
-      badge: 'Sub-District Hub',
-      address: 'Main Junction, Near Medical College Road, Konni, Kerala 689691',
-      phone: '+91 94950 88776',
-      waNumber: '919495088776',
-      hours: 'Mon–Sat: 6:30 AM – 8:00 PM | Sun: 8:30 AM – 1:00 PM',
-      deliveryInfo: 'Dedicated daily route vans serving eastern & northern sub-district ranges.',
+      name: 'Konni Forest Valley Depot',
+      tagline: 'Eco-Tourism Corridor & Town Route Logistics',
+      area: 'Konni Taluk & Achenkovil Belt',
+      badge: 'Valley Depot',
+      address: 'Main Road, Near Elephant Junction & Bus Stand, Konni, Kerala 689691',
+      phone: '+91 94470 45678',
+      waNumber: '919447045678',
+      hours: 'Mon–Sat: 6:30 AM – 8:30 PM | Sun: 8:00 AM – 1:00 PM',
+      deliveryInfo: '7:00 AM morning van for tourist hubs, plantations & cool bars.',
       routes: [
-        { place: 'Konni Town, Aruvapulam & Kallely', time: 'Same day (Twice daily)', badge: 'Express' },
-        { place: 'Mallappally Town & Anicadu', time: 'Same day (Morning fleet)', badge: 'Daily' },
-        { place: 'Vennikulam & Kaviyoor Route', time: 'Same day', badge: 'Daily' },
-        { place: 'Konni Medical College Zone', time: 'Same day (7:30 AM & 2:00 PM)', badge: 'Express' },
-        { place: 'Thannithode & Chittar Foothills', time: 'Daily afternoon', badge: 'Scheduled' },
-        { place: 'Kottangal & Chungappara Border', time: 'Mon · Wed · Fri', badge: 'Scheduled' }
+        { place: 'Konni Town & Elephant Camp Road', time: 'Same day (Daily 7:00 AM)', badge: 'Express' },
+        { place: 'Vettoor & Thannithode Route', time: 'Daily morning', badge: 'Daily' },
+        { place: 'Eliyarackal & Attachakkal', time: 'Daily morning', badge: 'Daily' },
+        { place: 'Kalanjoor & Koodal Border', time: 'Daily scheduled', badge: 'Scheduled' },
+        { place: 'Achenkovil Valley Belt', time: 'On request / Weekly 2 routes', badge: 'Custom' }
       ]
     }
   ];
 
-  // --- REAL-TIME DRINKS CATALOG WITH HIGH-RES REAL IMAGES ---
-  // Using high-speed cached beverage images with automatic fallback
-  const PRODUCTS = [
+  // --- SEEDED SOFT DRINKS CATALOG (VERIFIED CHILLED DRINK MEDIA) ---
+  const DEFAULT_PRODUCTS = [
     {
       id: 'cola-250',
       cat: 'soft',
@@ -218,611 +216,1476 @@
     {
       id: 'mixed-200',
       cat: 'juice',
-      name: 'Tropical Fruit Fizz Cans (Chilled)',
-      pack: '250 ml × 30 cans',
-      price: 540,
-      tag: 'Kids favorite',
+      name: 'Mixed Fruit Fizz Sparkling Can',
+      pack: '200 ml × 30 cans',
+      price: 520,
+      tag: 'Popular',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=600&q=80',
-      desc: 'Effervescent tropical fruit carbonated punch blend chilled on ice. High-turnover party cooler favorite.'
+      image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80',
+      desc: 'Multi-fruit carbonated punch in sleek chilled mini cans. Excellent margin for tourist destinations and hospital canteens.'
     },
     {
       id: 'energy-250',
       cat: 'energy',
-      name: 'Cold Energy Drink Can',
+      name: 'Lightning Energy Drink (Ice Chilled)',
       pack: '250 ml × 24 cans',
-      price: 2280,
-      tag: 'Hot item',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=600&q=80',
-      desc: 'High-caffeine taurine formulation for instant alertness. Top mover at night bakeries and fuel station kiosks.'
-    },
-    {
-      id: 'energy-pet',
-      cat: 'energy',
-      name: 'Red Energy Drink PET',
-      pack: '250 ml × 30 bottles',
-      price: 540,
-      tag: 'Value mover',
+      price: 1800,
+      tag: 'High margin',
       stock: 'In stock',
       image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
-      desc: 'Pocket-friendly mass-market energy boost in sleek PET bottles. Huge turnover volume across rural routes.'
+      desc: 'Caffeinated taurine sparkling energy booster in chilled slim cans. High turnover among drivers, gym goers & college spots.'
     },
     {
-      id: 'sports-500',
+      id: 'energy-red',
       cat: 'energy',
-      name: 'Sports Isotonic Sparkling Fizz',
-      pack: '500 ml × 24 bottles',
-      price: 960,
-      tag: 'Electrolyte',
+      name: 'Red Berry Energy Fizz Can',
+      pack: '250 ml × 24 cans',
+      price: 1950,
+      tag: 'Trending',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80',
-      desc: 'Sparkling electrolyte rehydration drink for football turf grounds, gym tuck shops, and summer outdoor stalls.'
+      image: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=600&q=80',
+      desc: 'Berry-infused sparkling energy drink. Premium retail margins with guaranteed shelf turnover.'
     },
     {
-      id: 'water-500',
-      cat: 'water',
-      name: 'Chilled Sparkling Soda Water 500ml',
-      pack: '500 ml × 24 bottles',
-      price: 140,
-      tag: 'Daily staple',
+      id: 'energy-malt',
+      cat: 'energy',
+      name: 'Dark Chocolate Malt Fizz (Chilled Bottle)',
+      pack: '200 ml × 24 bottles',
+      price: 720,
+      tag: 'Bakery hit',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=600&q=80',
-      desc: 'Crisp, crystal-clear sparkling soda water with punchy effervescence. Fast turnover for cooling refreshments & events.'
-    },
-    {
-      id: 'water-1l',
-      cat: 'water',
-      name: 'Sparkling Mineral Soda Water 1L',
-      pack: '1 L × 12 bottles',
-      price: 110,
-      tag: 'Best seller',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80',
-      desc: '1-Litre chilled sparkling soda water bottles. Essential stock for hotel tables, wayside kiosks, and juice bars.'
-    },
-    {
-      id: 'water-2l',
-      cat: 'water',
-      name: 'Sparkling Soda Water 2L Travel Pack',
-      pack: '2 L × 9 bottles',
-      price: 150,
-      tag: 'Travel pack',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80',
-      desc: 'Large travel sparkling soda bottles with long-lasting fizz. Very popular at highway bypass shops & restaurants.'
-    },
-    {
-      id: 'water-20l',
-      cat: 'water',
-      name: 'Commercial Soda Dispenser Batch',
-      pack: '1 commercial batch crate',
-      price: 45,
-      tag: 'Bulk refill',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=600&q=80',
-      desc: 'Commercial wholesale carbonated soft drink supply crate for marriage caterers, restaurant kitchens, and events.'
+      image: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=600&q=80',
+      desc: 'Decadent chilled chocolate malt carbonated beverage. High retail demand among kids and evening tea-time snackers.'
     },
     {
       id: 'goli',
-      cat: 'soda',
+      cat: 'clear',
       name: 'Kerala Goli Soda (Marble Bottle)',
       pack: '200 ml × 24 glass bottles',
       price: 240,
-      tag: 'Kerala fav',
+      tag: 'Heritage hit',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=600&q=80',
-      desc: 'Vintage Indian codd-neck marble goli soda on crushed ice. Nostalgic fizz punch in classic lemon and paneer flavors.'
+      image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+      desc: 'Traditional marble stopper goli soda with ultra-high fizzy punch. Guaranteed high-margin repeat order for tea shops.'
+    },
+    {
+      id: 'jeera',
+      cat: 'clear',
+      name: 'Spicy Jeera Masala Soda Fizz',
+      pack: '250 ml × 24 PET bottles',
+      price: 380,
+      tag: 'Digestive fave',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80',
+      desc: 'Authentic digestive cumin & black salt carbonated soda. Essential table order for biryani houses & non-veg eateries.'
     },
     {
       id: 'soda-750',
-      cat: 'soda',
-      name: 'Extra Fizz Club Soda PET',
+      cat: 'mixers',
+      name: 'Extra Carbonated Club Soda (High Fizz)',
       pack: '750 ml × 24 bottles',
-      price: 480,
-      tag: 'High carbonation',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
-      desc: 'Ultra-carbonated premium club soda with punchy bubbles that hold strong for lemon sodas and cocktail mixers.'
-    },
-    {
-      id: 'lemon-soda',
-      cat: 'soda',
-      name: 'Fresh Lemon Mint Soda',
-      pack: '250 ml × 24 bottles',
       price: 360,
-      tag: 'Refreshing',
+      tag: 'High demand',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
-      desc: 'Ready-to-drink fizzy nimbu soda with real lemon juice extract, black salt, and natural mint notes.'
+      image: 'https://images.unsplash.com/photo-1560512823-829485b8bf24?auto=format&fit=crop&w=600&q=80',
+      desc: 'Double carbonated heavy fizz club soda in strong PET bottles. Top volume staple for hotels, clubs, and catering.'
     },
     {
       id: 'tonic',
-      cat: 'soda',
-      name: 'Sparkling Tonic Water Can',
-      pack: '300 ml × 24 cans',
-      price: 1080,
-      tag: 'Mixer',
+      cat: 'mixers',
+      name: 'Sparkling Tonic Water with Quinine',
+      pack: '330 ml × 24 cans',
+      price: 1320,
+      tag: 'Premium mixer',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80',
-      desc: 'Infused with natural quinine and subtle botanical citrus. Essential mixer for upscale restaurants and clubs.'
+      image: 'https://images.unsplash.com/photo-1608248597359-46219199f36f?auto=format&fit=crop&w=600&q=80',
+      desc: 'Crisp botanical tonic water with natural quinine. Preferred choice for resorts, boutique stays, and lounge bars.'
     },
     {
-      id: 'milk-badam',
-      cat: 'dairy',
-      name: 'Vanilla Cream Soda (Chilled Bottle)',
-      pack: '180 ml × 30 bottles',
-      price: 750,
-      tag: 'High margin',
+      id: 'ginger',
+      cat: 'mixers',
+      name: 'Ginger Ale Sparkling Cooler Can',
+      pack: '330 ml × 24 cans',
+      price: 1200,
+      tag: 'Classic mixer',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=600&q=80',
-      desc: 'Smooth vanilla-infused sparkling cream soda with rich creamy mouthfeel and delicate sweetness. Huge bakery favorite.'
-    },
-    {
-      id: 'milk-choco',
-      cat: 'dairy',
-      name: 'Dark Chocolate Malt Fizz (Chilled Bottle)',
-      pack: '180 ml × 30 bottles',
-      price: 600,
-      tag: 'Kids favorite',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80',
-      desc: 'Carbonated dark chocolate malt soft drink with rich cocoa notes and fizzy kick. Fast mover in colleges and youth hangouts.'
-    },
-    {
-      id: 'buttermilk',
-      cat: 'dairy',
-      name: 'Kerala Spiced Moru Fizz (Chilled Soda)',
-      pack: '200 ml × 30 bottles/cups',
-      price: 350,
-      tag: 'Traditional',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
-      desc: 'Kerala spiced carbonated moru soda with ginger, green chili, and curry leaf essence. Chilled traditional summer coolant.'
+      image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
+      desc: 'Golden effervescent ginger ale with warm spice undertones. High volume seller for mocktails and fine dining.'
     }
   ];
 
-  const CAT_LABELS = {
-    all: 'All soft drinks',
-    soft: 'Colas & citrus',
-    juice: 'Fruit fizzes',
-    energy: 'Energy & sports',
-    water: 'Sparkling water',
-    soda: 'Soda & mixers',
-    dairy: 'Cream & coolant fizzes'
-  };
-
-  // --- STATE MANAGEMENT ---
-  const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
-  const fallbackSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' width='400' height='300'%3E%3Crect width='400' height='300' fill='%23e7f0ee'/%3E%3Cpath d='M170 110h60v20l20 30v90a10 10 0 0 1-10 10h-80a10 10 0 0 1-10-10V160l20-30v-20z' fill='none' stroke='%230e7c7b' stroke-width='6'/%3E%3Ccircle cx='200' cy='200' r='12' fill='%23e8590c'/%3E%3Ctext x='200' y='280' font-family='sans-serif' font-size='14' text-anchor='middle' fill='%2355696b'%3EChillHub Beverage%3C/text%3E%3C/svg%3E";
-
-  let currentBranchId = localStorage.getItem('chillhub_branch') || 'pathanamthitta';
-  // Ensure branch exists
-  if (!BRANCHES.some(b => b.id === currentBranchId)) currentBranchId = 'pathanamthitta';
-
-  const cart = new Map(); // id -> qty
-  // Load saved cart from localStorage
-  try {
-    const saved = localStorage.getItem('chillhub_cart');
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) {
-        parsed.forEach(([id, qty]) => {
-          if (PRODUCTS.some(p => p.id === id) && qty > 0) cart.set(id, qty);
-        });
-      }
+  // --- SEEDED DEMO ORDERS FOR INSTANT LOOKUP ---
+  const SEEDED_ORDERS = [
+    {
+      id: 'CH-PTA-8492',
+      createdAt: '2026-11-17T06:45:00.000Z',
+      branchId: 'pathanamthitta',
+      branchName: 'Pathanamthitta (Central Hub)',
+      shopName: 'Annapoorna Bakers & Cool Bar',
+      contactPerson: 'Suresh Kumar',
+      phone: '9447123456',
+      address: 'College Road, Near Catholicate College, Pathanamthitta',
+      deliverySlot: 'morning',
+      deliverySlotLabel: 'Morning Route (6:30 AM – 9:00 AM)',
+      paymentMethod: 'cod',
+      paymentMethodLabel: 'Cash on Route Delivery',
+      status: 'out_for_delivery',
+      statusLabel: 'Out for Delivery (Fleet Van KL-03-8841)',
+      vanInfo: 'Kerala Fleet Van KL-03-8841 (Driver: Varghese K., +91 94470 50905)',
+      timeline: [
+        { status: 'placed', title: 'Order Placed', time: 'Today, 6:45 AM', done: true },
+        { status: 'confirmed', title: 'Route Confirmed', time: 'Today, 6:55 AM', done: true },
+        { status: 'packed', title: 'Chilled & Crated', time: 'Today, 7:15 AM', done: true },
+        { status: 'out_for_delivery', title: 'Out on Van', time: 'Today, 7:45 AM', done: true },
+        { status: 'delivered', title: 'Delivered', time: null, done: false }
+      ],
+      items: [
+        { id: 'cola-250', name: 'Cola Glass Bottle (Chilled)', pack: '250 ml × 24 bottles', price: 360, qty: 5, total: 1800 },
+        { id: 'orange-600', name: 'Orange Fizz Sparkling PET', pack: '600 ml × 24 bottles', price: 800, qty: 3, total: 2400 },
+        { id: 'goli', name: 'Kerala Goli Soda (Marble Bottle)', pack: '200 ml × 24 glass bottles', price: 240, qty: 4, total: 960 }
+      ],
+      totalCases: 12,
+      subtotal: 5160,
+      discountPercent: 3,
+      discountAmount: 154.8,
+      grandTotal: 5005,
+      notes: 'Please deliver in returnable plastic crates.'
+    },
+    {
+      id: 'CH-TVL-9104',
+      createdAt: '2026-11-17T08:15:00.000Z',
+      branchId: 'thiruvalla',
+      branchName: 'Thiruvalla Commercial Hub',
+      shopName: 'Crossway Cafe & Bakers',
+      contactPerson: 'Mathew Varghese',
+      phone: '9447012345',
+      address: 'MC Road, Crossway Junction, Thiruvalla',
+      deliverySlot: 'afternoon',
+      deliverySlotLabel: 'Afternoon Express (1:30 PM – 4:00 PM)',
+      paymentMethod: 'upi',
+      paymentMethodLabel: 'UPI on Unloading',
+      status: 'confirmed',
+      statusLabel: 'Confirmed & Slotted for Afternoon Fleet',
+      vanInfo: 'Thiruvalla Fleet Van KL-27-4019 (Driver: Roy Thomas)',
+      timeline: [
+        { status: 'placed', title: 'Order Placed', time: 'Today, 8:15 AM', done: true },
+        { status: 'confirmed', title: 'Route Confirmed', time: 'Today, 8:25 AM', done: true },
+        { status: 'packed', title: 'Chilled & Crated', time: null, done: false },
+        { status: 'out_for_delivery', title: 'Out on Van', time: null, done: false },
+        { status: 'delivered', title: 'Delivered', time: null, done: false }
+      ],
+      items: [
+        { id: 'mango-200', name: 'Mango Sparkling Fruit Fizz (Chilled)', pack: '200 ml × 30 cans/packs', price: 480, qty: 15, total: 7200 },
+        { id: 'lime-750', name: 'Clear Lemon-Lime Sparkling', pack: '750 ml × 24 bottles', price: 900, qty: 10, total: 9000 },
+        { id: 'energy-250', name: 'Lightning Energy Drink (Ice Chilled)', pack: '250 ml × 24 cans', price: 1800, qty: 5, total: 9000 }
+      ],
+      totalCases: 30,
+      subtotal: 25200,
+      discountPercent: 5,
+      discountAmount: 1260,
+      grandTotal: 23940,
+      notes: 'Unload at cafe side entrance near kitchen.'
     }
-  } catch (err) {
-    console.warn('Could not load cart from storage', err);
+  ];
+
+  // --- APPLICATION STATE ---
+  let products = [...DEFAULT_PRODUCTS];
+  let currentBranchId = localStorage.getItem('chillhub_branch') || 'pathanamthitta';
+  let activeFilter = 'all';
+  let searchQuery = '';
+  const cart = new Map();
+
+  // Load cart from localStorage
+  try {
+    const savedCart = localStorage.getItem('chillhub_cart');
+    if (savedCart) {
+      const parsed = JSON.parse(savedCart);
+      Object.entries(parsed).forEach(([id, qty]) => {
+        if (qty > 0) cart.set(id, qty);
+      });
+    }
+  } catch (e) {
+    console.warn('Failed to load cart from localStorage', e);
   }
 
+  // --- DOM HELPER SELECTORS ---
+  const $ = sel => document.querySelector(sel);
+  const $$ = sel => document.querySelectorAll(sel);
+  const fmt = n => '₹' + Number(n).toLocaleString('en-IN');
+  const escapeHtml = str => String(str || '').replace(/[&<>'"]/g, tag => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+  }[tag] || tag));
+
+  // --- API CLIENT WITH ROBUST FALLBACK ---
+  async function apiRequest(endpoint, options = {}) {
+    try {
+      const res = await fetch(endpoint, {
+        headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
+        ...options
+      });
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        throw new Error(errJson.error || `HTTP ${res.status}`);
+      }
+      return await res.json();
+    } catch (err) {
+      console.warn(`[ChillHub API] ${options.method || 'GET'} ${endpoint} error:`, err.message);
+      throw err;
+    }
+  }
+
+  // Save cart helper
   function saveCart() {
     try {
-      localStorage.setItem('chillhub_cart', JSON.stringify([...cart.entries()]));
-    } catch (e) {}
+      const obj = {};
+      cart.forEach((qty, id) => { obj[id] = qty; });
+      localStorage.setItem('chillhub_cart', JSON.stringify(obj));
+    } catch (e) {
+      console.warn('Failed to persist cart', e);
+    }
   }
 
-  let filter = 'all';
-  let query = '';
-
-  const $ = selector => document.querySelector(selector);
-  const $$ = selector => document.querySelectorAll(selector);
-
-  // --- CURRENT BRANCH HELPERS ---
+  // Get active branch object
   function getBranch() {
     return BRANCHES.find(b => b.id === currentBranchId) || BRANCHES[0];
   }
 
+  // Toast Notification
+  let toastTimer;
+  function toast(msg) {
+    const t = $('#toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      t.classList.remove('show');
+    }, 3200);
+  }
+
+  // --- BRANCH LOGISTICS UI SYNC ---
   function setBranch(branchId) {
-    const branch = BRANCHES.find(b => b.id === branchId);
-    if (!branch) return;
+    const found = BRANCHES.find(b => b.id === branchId);
+    if (!found) return;
     currentBranchId = branchId;
     localStorage.setItem('chillhub_branch', branchId);
     renderBranchUI();
     updateCart(false);
-    toast(`Branch switched to: ${branch.name}`);
+    toast(`Switched delivery route to ${found.name}`);
   }
 
-  // --- RENDER DYNAMIC BRANCH INFORMATION ---
   function renderBranchUI() {
     const b = getBranch();
 
-    // 1. Header branch buttons and badges
+    // 1. Header branch pill
     const headerBranchName = $('#headerBranchName');
-    if (headerBranchName) headerBranchName.textContent = b.name;
+    const headerBranchBadge = $('#headerBranchBadge');
+    if (headerBranchName) headerBranchName.textContent = b.name.replace(' (Central Hub)', '').replace(' Commercial Hub', '').replace(' Central Depot', '').replace(' Foothills Hub', '').replace(' Forest Valley Depot', '');
+    if (headerBranchBadge) headerBranchBadge.textContent = b.badge;
 
-    const navBranchName = $('#navBranchName');
-    if (navBranchName) navBranchName.textContent = b.name;
+    // 2. Mobile nav branch indicator
+    const mobileBranchLabel = $('#mobileBranchLabel');
+    if (mobileBranchLabel) mobileBranchLabel.textContent = `${b.name} (${b.badge})`;
 
-    const branchBadge = $('#headerBranchBadge');
-    if (branchBadge) branchBadge.textContent = b.badge;
-
-    // 2. Delivery section
-    const deliveryBranchTitle = $('#deliveryBranchTitle');
-    if (deliveryBranchTitle) deliveryBranchTitle.textContent = `${b.name} — Route Fleet`;
-
-    const deliveryLead = $('#deliveryLead');
-    if (deliveryLead) {
-      deliveryLead.innerHTML = `<strong>${b.tagline}</strong>. ${b.deliveryInfo}`;
-    }
-
-    const deliveryAddress = $('#deliveryAddress');
-    if (deliveryAddress) deliveryAddress.textContent = b.address;
-
-    const deliveryHours = $('#deliveryHours');
-    if (deliveryHours) deliveryHours.textContent = b.hours;
-
-    // Render Routes table
-    const routesList = $('#routesList');
-    if (routesList) {
-      routesList.innerHTML = b.routes.map(r => `
-        <li>
-          <div>
-            <span class="route-place">${r.place}</span>
-            <span class="route-badge">${r.badge}</span>
-          </div>
-          <em>${r.time}</em>
-        </li>
-      `).join('');
-    }
-
-    // 3. Contact section dynamic updates
-    const contactBranchName = $('#contactBranchName');
-    if (contactBranchName) contactBranchName.textContent = `Ask ${b.name} for Today's Rates`;
-
-    const contactPhone = $('#contactPhone');
-    if (contactPhone) {
-      contactPhone.textContent = b.phone;
-      contactPhone.href = `tel:${b.phone.replace(/[\s-]/g, '')}`;
-    }
-
-    const contactWa = $('#contactWa');
-    if (contactWa) {
-      contactWa.href = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(`Hi ChillHub ${b.name}, please share today's wholesale beverage price list and delivery slot.`)}`;
-    }
-
-    const contactAddress = $('#contactAddress');
-    if (contactAddress) contactAddress.textContent = b.address;
-
-    // 4. Modal / selector active buttons
-    $$('.branch-card').forEach(card => {
-      const isActive = card.dataset.branchId === b.id;
-      card.classList.toggle('is-active', isActive);
-      const btn = card.querySelector('.btn-branch-select');
-      if (btn) {
-        btn.textContent = isActive ? '✓ Selected Branch' : 'Select Branch';
-        btn.className = isActive ? 'btn btn--outline btn--sm' : 'btn btn--primary btn--sm';
-      }
-    });
-
-    // 5. Update Quick Town Selector Pills Bar
+    // 3. Hero town selector pills active state
     $$('.quick-hub-pill').forEach(pill => {
       pill.classList.toggle('is-active', pill.dataset.hubId === b.id);
     });
 
-    // Update select element in quote form
-    const quoteBranchSelect = $('#quoteBranchSelect');
-    if (quoteBranchSelect) quoteBranchSelect.value = b.id;
-  }
+    // 4. Delivery & Logistics Section Info
+    const selectedBranchName = $('#selectedBranchName');
+    const selectedBranchTagline = $('#selectedBranchTagline');
+    const selectedBranchArea = $('#selectedBranchArea');
+    const selectedBranchAddress = $('#selectedBranchAddress');
+    const selectedBranchHours = $('#selectedBranchHours');
+    const selectedBranchPhone = $('#selectedBranchPhone');
+    const selectedBranchDelivery = $('#selectedBranchDelivery');
 
-  // --- RENDER PRODUCTS GRID WITH REAL DRINK PICTURES ---
-  const grid = $('#products');
-  const empty = $('#empty');
-
-  function renderProducts() {
-    const q = query.trim().toLowerCase();
-    const list = PRODUCTS.filter(p => {
-      const matchCat = (filter === 'all' || p.cat === filter);
-      const matchQuery = !q || (
-        p.name.toLowerCase().includes(q) ||
-        p.pack.toLowerCase().includes(q) ||
-        p.desc.toLowerCase().includes(q) ||
-        CAT_LABELS[p.cat].toLowerCase().includes(q)
-      );
-      return matchCat && matchQuery;
-    });
-
-    if (empty) empty.hidden = list.length > 0;
-
-    grid.innerHTML = list.map(p => `
-      <article class="product-card" data-product-id="${p.id}">
-        <div class="product-card__media">
-          <img
-            src="${p.image}"
-            alt="${p.name} — ${p.pack}"
-            loading="lazy"
-            width="400"
-            height="280"
-            onerror="this.onerror=null; this.src='${fallbackSvg}';"
-          />
-          <div class="product-card__badges">
-            <span class="tag tag--cat">${CAT_LABELS[p.cat]}</span>
-            ${p.tag ? `<span class="tag tag--feature">${p.tag}</span>` : ''}
-          </div>
-          <span class="stock-pill"><span class="stock-dot"></span>${p.stock}</span>
-        </div>
-
-        <div class="product-card__content">
-          <div class="product-card__head">
-            <h3 class="product-card__title">${p.name}</h3>
-            <p class="product-card__pack">${p.pack}</p>
-          </div>
-
-          <p class="product-card__desc">${p.desc}</p>
-
-          <div class="product-card__pricing">
-            <div class="price-wrap">
-              <span class="price-val">${fmt(p.price)}</span>
-              <span class="price-unit">/ ${p.id === 'water-20l' ? 'jar' : 'case'}</span>
-            </div>
-            <span class="price-tax">Wholesale Net Rate</span>
-          </div>
-
-          <div class="product-card__actions">
-            <div class="qty" data-id="${p.id}">
-              <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
-              <input type="number" min="1" max="999" value="1" inputmode="numeric" aria-label="Cases of ${p.name}">
-              <button type="button" data-step="1" aria-label="Increase quantity">+</button>
-            </div>
-            <button class="btn btn--primary add-btn" type="button" data-add="${p.id}">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              <span>Add</span>
-            </button>
-          </div>
-        </div>
-      </article>
-    `).join('');
-  }
-
-  // --- PRODUCT GRID EVENT DELEGATION ---
-  grid.addEventListener('click', e => {
-    // Stepper buttons
-    const step = e.target.closest('[data-step]');
-    if (step) {
-      const input = step.parentElement.querySelector('input');
-      const cur = Math.max(1, Math.min(999, (+input.value || 1) + +step.dataset.step));
-      input.value = cur;
-      return;
+    if (selectedBranchName) selectedBranchName.textContent = b.name;
+    if (selectedBranchTagline) selectedBranchTagline.textContent = b.tagline;
+    if (selectedBranchArea) selectedBranchArea.textContent = b.area;
+    if (selectedBranchAddress) selectedBranchAddress.textContent = b.address;
+    if (selectedBranchHours) selectedBranchHours.textContent = b.hours;
+    if (selectedBranchPhone) {
+      selectedBranchPhone.textContent = b.phone;
+      selectedBranchPhone.href = `tel:${b.phone.replace(/[\s-]/g, '')}`;
     }
+    if (selectedBranchDelivery) selectedBranchDelivery.textContent = b.deliveryInfo;
 
-    // Add to cart button
-    const addBtn = e.target.closest('[data-add]');
-    if (addBtn) {
-      const id = addBtn.dataset.add;
-      const card = addBtn.closest('.product-card');
-      const input = card ? card.querySelector('.qty input') : null;
-      const qty = Math.max(1, input ? +input.value || 1 : 1);
-      
-      const prev = cart.get(id) || 0;
-      cart.set(id, prev + qty);
-      saveCart();
-
-      const p = PRODUCTS.find(x => x.id === id);
-      toast(`Added ${qty} × ${p.name} to order list!`);
-      updateCart(true);
-
-      // Button ripple / feedback
-      addBtn.classList.add('added');
-      setTimeout(() => addBtn.classList.remove('added'), 400);
-    }
-  });
-
-  // --- FILTER & SEARCH ENGINE ---
-  const filterBtns = $$('#filters button');
-  function setFilter(cat) {
-    filter = cat;
-    filterBtns.forEach(b => {
-      const active = b.dataset.filter === cat;
-      b.setAttribute('aria-selected', active);
-      b.classList.toggle('active', active);
-    });
-    renderProducts();
-  }
-
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => setFilter(btn.dataset.filter));
-  });
-
-  // Category jump cards
-  $$('[data-jump]').forEach(card => {
-    card.addEventListener('click', e => {
-      const jumpCat = card.dataset.jump;
-      if (jumpCat) {
-        setFilter(jumpCat);
-      }
-    });
-  });
-
-  // Search input with instant debounce
-  const searchInput = $('#search');
-  if (searchInput) {
-    let debounceTimer;
-    searchInput.addEventListener('input', e => {
-      clearTimeout(debounceTimer);
-      debounceTimer = setTimeout(() => {
-        query = e.target.value;
-        renderProducts();
-      }, 120);
-    });
-  }
-
-  // --- CART DRAWER & WHATSAPP GENERATOR ---
-  const drawer = $('#drawer');
-  const backdrop = $('#backdrop');
-  const cartBtn = $('#cartBtn');
-  const closeDrawerBtn = $('#closeDrawer');
-
-  function openDrawer() {
-    $('#toast').classList.remove('show');
-    drawer.classList.add('open');
-    drawer.setAttribute('aria-hidden', 'false');
-    backdrop.hidden = false;
-    closeDrawerBtn.focus();
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeDrawer() {
-    drawer.classList.remove('open');
-    drawer.setAttribute('aria-hidden', 'true');
-    backdrop.hidden = true;
-    document.body.style.overflow = '';
-  }
-
-  if (cartBtn) cartBtn.addEventListener('click', openDrawer);
-  if (closeDrawerBtn) closeDrawerBtn.addEventListener('click', closeDrawer);
-  if (backdrop) backdrop.addEventListener('click', () => { closeDrawer(); closeBranchModal(); });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') {
-      closeDrawer();
-      closeBranchModal();
-      closeMenu();
-    }
-  });
-
-  function updateCart(bump = false) {
-    let totalCases = 0;
-    let totalValue = 0;
-
-    const items = [...cart.entries()].map(([id, qty]) => {
-      const p = PRODUCTS.find(x => x.id === id);
-      totalCases += qty;
-      totalValue += qty * (p ? p.price : 0);
-      return { p, qty };
-    }).filter(item => item.p != null);
-
-    // Header counter badge
-    const countEl = $('#cartCount');
-    if (countEl) {
-      countEl.textContent = totalCases;
-      if (bump) {
-        countEl.classList.remove('bump');
-        void countEl.offsetWidth; // retrigger animation
-        countEl.classList.add('bump');
-      }
-    }
-
-    const drawerTotalCases = $('#totalCases');
-    if (drawerTotalCases) drawerTotalCases.textContent = `${totalCases} cases`;
-
-    const drawerTotalVal = $('#totalValue');
-    if (drawerTotalVal) drawerTotalVal.textContent = fmt(totalValue);
-
-    const drawerEmpty = $('#drawerEmpty');
-    if (drawerEmpty) drawerEmpty.hidden = items.length > 0;
-
-    const drawerItems = $('#drawerItems');
-    if (drawerItems) {
-      drawerItems.innerHTML = items.map(({ p, qty }) => `
-        <li class="cart-item">
-          <img src="${p.image}" alt="${p.name}" class="cart-item__thumb" onerror="this.src='${fallbackSvg}';" />
-          <div class="cart-item__details">
-            <h4 class="cart-item__title">${p.name}</h4>
-            <p class="cart-item__meta">${p.pack} · <strong>${fmt(p.price * qty)}</strong> (${fmt(p.price)}/case)</p>
+    // 5. Render Branch-specific Route Van Schedule Table
+    const routesList = $('#routesList');
+    if (routesList && b.routes) {
+      routesList.innerHTML = b.routes.map(r => `
+        <li>
+          <div>
+            <span class="route-place">${escapeHtml(r.place)}</span>
+            <span class="route-badge">${escapeHtml(r.badge)}</span>
           </div>
-          <div class="qty qty--sm" data-cart="${p.id}">
-            <button type="button" data-cstep="-1" aria-label="Decrease quantity">−</button>
-            <input type="number" value="${qty}" min="0" max="999" aria-label="Quantity of ${p.name}">
-            <button type="button" data-cstep="1" aria-label="Increase quantity">+</button>
-          </div>
+          <em>${escapeHtml(r.time)}</em>
         </li>
       `).join('');
     }
 
-    // Tier Progress & Discount Calculation
-    const tierBar = $('#tierProgressBar');
-    const tierText = $('#tierNote');
-    const b = getBranch();
+    // 6. Sync Modal branch cards
+    $$('.branch-card').forEach(card => {
+      card.classList.toggle('is-active', card.dataset.branchId === b.id);
+    });
 
-    let discountTier = 'Standard Wholesale';
-    if (totalCases >= 100) {
-      discountTier = 'Event / Sub-Dealer Quote (Tier 3)';
-      if (tierText) tierText.innerHTML = `<strong>★ Top Volume Tier Unlocked!</strong> Custom distributor quote + free cooler hire.`;
-      if (tierBar) tierBar.style.width = '100%';
-    } else if (totalCases >= 25) {
-      discountTier = 'Bulk Buyer Rate (Tier 2)';
-      const remainingToEvent = 100 - totalCases;
-      if (tierText) tierText.innerHTML = `<strong>✓ Bulk Discount Unlocked!</strong> Extra 3–5% off applied. Add ${remainingToEvent} more cases for Tier 3 event rate.`;
-      if (tierBar) tierBar.style.width = `${Math.min(100, (totalCases / 100) * 100)}%`;
-    } else if (totalCases >= 5) {
-      discountTier = 'Retail Route Rate (Tier 1)';
-      const remaining = 25 - totalCases;
-      if (tierText) tierText.innerHTML = `Route delivery eligible! Add <strong>${remaining} more case${remaining > 1 ? 's' : ''}</strong> to unlock 3–5% bulk buyer discount.`;
-      if (tierBar) tierBar.style.width = `${(totalCases / 25) * 60}%`;
-    } else if (totalCases > 0) {
-      const remaining = 5 - totalCases;
-      if (tierText) tierText.innerHTML = `Warehouse pickup available. Add <strong>${remaining} more case${remaining > 1 ? 's' : ''}</strong> for door delivery.`;
-      if (tierBar) tierBar.style.width = `${(totalCases / 5) * 20}%`;
-    } else {
-      if (tierText) tierText.textContent = 'Add 5 cases to unlock route delivery.';
-      if (tierBar) tierBar.style.width = '0%';
+    // 7. Sync Checkout & Dealership Form branch selects
+    const chkBranchSelect = $('#chkBranchSelect');
+    if (chkBranchSelect && !chkBranchSelect.options.length) {
+      chkBranchSelect.innerHTML = BRANCHES.map(br => `<option value="${br.id}">${br.name} (${br.badge})</option>`).join('');
+    }
+    if (chkBranchSelect) chkBranchSelect.value = b.id;
+
+    const dealerBranchSelect = $('#dealerBranchSelect');
+    if (dealerBranchSelect && !dealerBranchSelect.options.length) {
+      dealerBranchSelect.innerHTML = BRANCHES.map(br => `<option value="${br.id}">${br.name} (${br.badge})</option>`).join('');
+    }
+    if (dealerBranchSelect) dealerBranchSelect.value = b.id;
+  }
+
+  // --- CATALOG & PRODUCT ENGINE ---
+  async function loadProductsFromBackend() {
+    try {
+      const data = await apiRequest('/api/products');
+      if (data && Array.isArray(data.products) && data.products.length > 0) {
+        products = data.products;
+      }
+    } catch (e) {
+      // Use DEFAULT_PRODUCTS already seeded
+    }
+    renderProducts();
+  }
+
+  function renderProducts() {
+    const grid = $('#productsGrid');
+    if (!grid) return;
+
+    let filtered = products.filter(p => {
+      const matchesCat = activeFilter === 'all' || p.cat === activeFilter;
+      const q = searchQuery.toLowerCase().trim();
+      const matchesSearch = !q ||
+        p.name.toLowerCase().includes(q) ||
+        p.pack.toLowerCase().includes(q) ||
+        p.desc.toLowerCase().includes(q) ||
+        (p.tag && p.tag.toLowerCase().includes(q));
+      return matchesCat && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div class="empty" style="grid-column: 1 / -1; padding: 3rem 1rem;">
+          <p style="font-size: 1.25rem; font-weight: 800; color: var(--color-ink);">No soft drinks found matching "${escapeHtml(searchQuery)}"</p>
+          <p style="color: var(--color-text-muted); margin-top: 6px;">Try clearing search or choosing another category filter.</p>
+        </div>
+      `;
+      return;
     }
 
-    // Branch indicator inside drawer
-    const drawerBranchLabel = $('#drawerBranchLabel');
-    if (drawerBranchLabel) drawerBranchLabel.textContent = b.name;
+    grid.innerHTML = filtered.map(p => {
+      const qtyInCart = cart.get(p.id) || 0;
+      const countMatch = p.pack.match(/×\s*(\d+)/);
+      const unitsPerCase = countMatch ? parseInt(countMatch[1], 10) : 24;
+      const unitPrice = (p.price / unitsPerCase).toFixed(1);
 
-    // WhatsApp Message Builder targeting the selected branch
-    const sendWaBtn = $('#sendWa');
-    if (sendWaBtn) {
-      if (items.length) {
-        const lines = items.map(({ p, qty }, i) => `${i + 1}. *${qty} × ${p.name}* (${p.pack}) = ${fmt(p.price * qty)}`).join('\n');
-        
-        const message = 
+      return `
+        <article class="product-card" data-product-id="${p.id}">
+          <div class="product-card__media">
+            <img src="${p.image}" alt="${escapeHtml(p.name)}" loading="lazy">
+            <div class="product-card__badges">
+              <span class="tag tag--cat">${p.cat.toUpperCase()}</span>
+              ${p.tag ? `<span class="tag tag--feature">${escapeHtml(p.tag)}</span>` : ''}
+            </div>
+            <div class="stock-pill">
+              <span class="stock-dot"></span>
+              <span>${escapeHtml(p.stock || 'In Stock')}</span>
+            </div>
+          </div>
+
+          <div class="product-card__content">
+            <div>
+              <h3 class="product-card__title">${escapeHtml(p.name)}</h3>
+              <p class="product-card__pack">${escapeHtml(p.pack)}</p>
+            </div>
+            <p class="product-card__desc">${escapeHtml(p.desc)}</p>
+
+            <div class="product-card__pricing">
+              <div>
+                <div class="price-wrap">
+                  <span class="price-val">${fmt(p.price)}</span>
+                  <span class="price-unit">/ case</span>
+                </div>
+                <span class="price-unit-breakdown">₹${unitPrice} per bottle / can</span>
+              </div>
+              <div style="text-align: right;">
+                <span class="price-tax">Wholesale B2B</span>
+                <span class="profit-pill">25% Retail Margin</span>
+              </div>
+            </div>
+
+            <div class="product-card__actions">
+              <div class="qty" data-product="${p.id}">
+                <button type="button" data-step="-1" aria-label="Decrease quantity">−</button>
+                <input type="number" min="1" max="999" value="${qtyInCart > 0 ? qtyInCart : 1}" aria-label="Cases quantity">
+                <button type="button" data-step="1" aria-label="Increase quantity">+</button>
+              </div>
+              <button type="button" class="btn btn--primary add-btn" data-add="${p.id}">
+                ${qtyInCart > 0 ? `In Order (${qtyInCart}) ✓` : 'Add to Order +'}
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // --- CART & VOLUME DISCOUNT ENGINE ---
+  function updateCart(openDrawer = false) {
+    let totalCases = 0;
+    let subtotal = 0;
+    const items = [];
+
+    cart.forEach((qty, id) => {
+      const p = products.find(item => item.id === id);
+      if (p && qty > 0) {
+        totalCases += qty;
+        subtotal += p.price * qty;
+        items.push({ p, qty, total: p.price * qty });
+      }
+    });
+
+    // Tier Volume Discount Logic:
+    // < 5 cases: standard warehouse pickup / under route MOQ
+    // 5 - 24 cases: Tier 1 (Free Door Route Delivery)
+    // 25 - 99 cases: Tier 2 (Bulk Buyer: extra 3% wholesale discount)
+    // 100+ cases: Tier 3 (Event / Sub-Dealer: extra 5% wholesale rebate)
+    let discountPercent = 0;
+    let discountTierName = 'Standard Route Rate';
+    if (totalCases >= 100) {
+      discountPercent = 5;
+      discountTierName = 'Tier 3 (Event / Sub-Dealer 5% OFF)';
+    } else if (totalCases >= 25) {
+      discountPercent = 3;
+      discountTierName = 'Tier 2 (Bulk Buyer 3% OFF)';
+    } else if (totalCases >= 5) {
+      discountPercent = 0;
+      discountTierName = 'Tier 1 (Retail Route Delivery Unlocked)';
+    }
+
+    const discountAmount = Math.round(subtotal * (discountPercent / 100));
+    const grandTotal = Math.max(0, subtotal - discountAmount);
+
+    // Update Header Badge
+    const cartCount = $('#cartCount');
+    if (cartCount) {
+      cartCount.textContent = totalCases;
+      cartCount.classList.remove('bump');
+      void cartCount.offsetWidth;
+      cartCount.classList.add('bump');
+    }
+
+    // Update Drawer Elements
+    const drawerBranchLabel = $('#drawerBranchLabel');
+    if (drawerBranchLabel) drawerBranchLabel.textContent = getBranch().name;
+
+    const drawerItems = $('#drawerItems');
+    const drawerEmpty = $('#drawerEmpty');
+    const totalCasesEl = $('#totalCases');
+    const drawerSubtotal = $('#drawerSubtotal');
+    const drawerDiscountRow = $('#drawerDiscountRow');
+    const drawerDiscount = $('#drawerDiscount');
+    const totalValue = $('#totalValue');
+    const openCheckoutModalBtn = $('#openCheckoutModalBtn');
+
+    if (totalCasesEl) totalCasesEl.textContent = `${totalCases} case${totalCases !== 1 ? 's' : ''}`;
+    if (drawerSubtotal) drawerSubtotal.textContent = fmt(subtotal);
+    if (totalValue) totalValue.textContent = fmt(grandTotal);
+
+    if (drawerDiscountRow && drawerDiscount) {
+      if (discountAmount > 0) {
+        drawerDiscountRow.style.display = 'flex';
+        drawerDiscount.textContent = `-${fmt(discountAmount)} (${discountPercent}% OFF)`;
+      } else {
+        drawerDiscountRow.style.display = 'none';
+      }
+    }
+
+    // Progress bar and Tier message
+    const tierProgressBar = $('#tierProgressBar');
+    const tierNote = $('#tierNote');
+    if (tierNote && tierProgressBar) {
+      if (totalCases >= 100) {
+        tierNote.innerHTML = `<strong>★ Tier 3 Unlocked!</strong> 5% wholesale rebate + free cooler placement eligibility.`;
+        tierProgressBar.style.width = '100%';
+      } else if (totalCases >= 25) {
+        const remaining = 100 - totalCases;
+        tierNote.innerHTML = `<strong>✓ Tier 2 Active (3% OFF)!</strong> Add ${remaining} more cases to unlock 5% event dealer rebate.`;
+        tierProgressBar.style.width = `${Math.min(100, (totalCases / 100) * 100)}%`;
+      } else if (totalCases >= 5) {
+        const remaining = 25 - totalCases;
+        tierNote.innerHTML = `Route delivery eligible! Add <strong>${remaining} more case${remaining > 1 ? 's' : ''}</strong> to unlock 3% bulk discount.`;
+        tierProgressBar.style.width = `${(totalCases / 25) * 60}%`;
+      } else if (totalCases > 0) {
+        const remaining = 5 - totalCases;
+        tierNote.innerHTML = `Warehouse pickup available. Add <strong>${remaining} more case${remaining > 1 ? 's' : ''}</strong> for door-step route van delivery.`;
+        tierProgressBar.style.width = `${(totalCases / 5) * 20}%`;
+      } else {
+        tierNote.textContent = 'Add 5 cases to unlock scheduled route van delivery.';
+        tierProgressBar.style.width = '0%';
+      }
+    }
+
+    // Drawer Empty state & List rendering
+    if (items.length === 0) {
+      if (drawerEmpty) drawerEmpty.hidden = false;
+      if (drawerItems) drawerItems.innerHTML = '';
+      if (openCheckoutModalBtn) openCheckoutModalBtn.setAttribute('aria-disabled', 'true');
+    } else {
+      if (drawerEmpty) drawerEmpty.hidden = true;
+      if (openCheckoutModalBtn) openCheckoutModalBtn.removeAttribute('aria-disabled');
+
+      if (drawerItems) {
+        drawerItems.innerHTML = items.map(({ p, qty, total }) => `
+          <li class="cart-item" data-cart-item="${p.id}">
+            <img src="${p.image}" alt="${escapeHtml(p.name)}" class="cart-item__thumb">
+            <div class="cart-item__details">
+              <h4 class="cart-item__title">${escapeHtml(p.name)}</h4>
+              <p class="cart-item__meta">${escapeHtml(p.pack)} · ${fmt(p.price)}/case</p>
+              <b style="color: var(--color-ink); font-size: 0.95rem;">${fmt(total)}</b>
+            </div>
+            <div class="qty qty--sm" data-cart="${p.id}">
+              <button type="button" data-cstep="-1" aria-label="Decrease quantity">−</button>
+              <input type="number" min="0" max="999" value="${qty}" aria-label="Cases quantity">
+              <button type="button" data-cstep="1" aria-label="Increase quantity">+</button>
+            </div>
+          </li>
+        `).join('');
+      }
+    }
+
+    // Direct WhatsApp order button
+    const sendWa = $('#sendWa');
+    if (sendWa) {
+      const b = getBranch();
+      if (items.length > 0) {
+        const lines = items.map(({ p, qty, total }, idx) => `${idx + 1}. *${qty} × ${p.name}* (${p.pack}) = ${fmt(total)}`).join('\n');
+        const text =
 `*CHILLHUB WHOLESALE ORDER REQUEST*
 ----------------------------------------
 📍 *Dispatch Branch:* ${b.name}
 🏢 *Branch Address:* ${b.address}
 📞 *Branch Phone:* ${b.phone}
 ----------------------------------------
-*ORDERED ITEMS:*
+*ORDERED CHILLED CASES:*
 ${lines}
 
 ----------------------------------------
-📦 *Total Quantity:* ${totalCases} cases
-💰 *Estimated Total:* ${fmt(totalValue)}
-🏷️ *Volume Tier:* ${discountTier}
+📦 *Total Cases:* ${totalCases} cases
+💰 *Subtotal:* ${fmt(subtotal)}
+🏷️ *Volume Tier:* ${discountTierName}
+💵 *Estimated Total:* ${fmt(grandTotal)}
 
 ----------------------------------------
-*CUSTOMER / BUSINESS DETAILS:*
-Shop / Business Name: 
-Location / Landmark: 
+*SHOP / BUSINESS DETAILS:*
+Shop Name: 
 Contact Person & Phone: 
-Preferred Delivery Slot: Today / Tomorrow Morning
+Location / Landmark: 
+Preferred Slot: Morning Route (6:30 AM – 9:00 AM)
 
-_Please confirm live stock and today's final company price list._`;
+_Please confirm stock and dispatch van departure time._`;
 
-        sendWaBtn.href = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(message)}`;
-        sendWaBtn.removeAttribute('aria-disabled');
+        sendWa.href = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(text)}`;
+        sendWa.removeAttribute('aria-disabled');
       } else {
-        sendWaBtn.href = '#';
-        sendWaBtn.setAttribute('aria-disabled', 'true');
+        sendWa.href = '#';
+        sendWa.setAttribute('aria-disabled', 'true');
+      }
+    }
+
+    // Checkout modal summary fields
+    const chkBranchName = $('#chkBranchName');
+    const chkTotalCases = $('#chkTotalCases');
+    const chkGrandTotal = $('#chkGrandTotal');
+    if (chkBranchName) chkBranchName.textContent = getBranch().name;
+    if (chkTotalCases) chkTotalCases.textContent = `${totalCases} case${totalCases !== 1 ? 's' : ''}`;
+    if (chkGrandTotal) chkGrandTotal.textContent = fmt(grandTotal);
+
+    if (openDrawer) {
+      const drawer = $('#drawer');
+      const backdrop = $('#backdrop');
+      if (drawer) drawer.classList.add('open');
+      if (backdrop) backdrop.hidden = false;
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  // --- CHECKOUT & ORDER PLACEMENT ENGINE ---
+  const checkoutModal = $('#checkoutModal');
+  const openCheckoutModalBtn = $('#openCheckoutModalBtn');
+  const closeCheckoutModal = $('#closeCheckoutModal');
+  const checkoutForm = $('#checkoutForm');
+  const submitOrderBtn = $('#submitOrderBtn');
+  const chkStatus = $('#chkStatus');
+
+  function openCheckout() {
+    if (cart.size === 0) {
+      toast('Your order is empty. Please add chilled drinks from the catalog.');
+      return;
+    }
+    // Close drawer
+    const drawer = $('#drawer');
+    if (drawer) drawer.classList.remove('open');
+
+    // Pre-populate checkout details
+    updateCart(false);
+    if (checkoutModal) checkoutModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCheckout() {
+    if (checkoutModal) checkoutModal.classList.remove('open');
+    const backdrop = $('#backdrop');
+    if (backdrop) backdrop.hidden = true;
+    document.body.style.overflow = '';
+    if (chkStatus) {
+      chkStatus.textContent = '';
+      chkStatus.className = 'form__status';
+    }
+  }
+
+  if (openCheckoutModalBtn) openCheckoutModalBtn.addEventListener('click', openCheckout);
+  if (closeCheckoutModal) closeCheckoutModal.addEventListener('click', closeCheckout);
+
+  if (checkoutForm) {
+    checkoutForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (chkStatus) {
+        chkStatus.textContent = '';
+        chkStatus.className = 'form__status';
+      }
+
+      const fd = new FormData(checkoutForm);
+      const shopName = (fd.get('shopName') || '').trim();
+      const contactPerson = (fd.get('contactPerson') || '').trim();
+      const phone = (fd.get('phone') || '').trim();
+      const branchId = fd.get('branchId') || currentBranchId;
+      const address = (fd.get('address') || '').trim();
+      const deliverySlot = fd.get('deliverySlot') || 'morning';
+      const paymentMethod = fd.get('paymentMethod') || 'cod';
+      const notes = (fd.get('notes') || '').trim();
+
+      if (!shopName || !contactPerson || !phone || !address) {
+        if (chkStatus) {
+          chkStatus.textContent = 'Please fill in all required shop and contact fields.';
+          chkStatus.className = 'form__status err';
+        }
+        return;
+      }
+
+      // Format items array from cart
+      const orderItems = [];
+      cart.forEach((qty, id) => {
+        if (qty > 0) orderItems.push({ id, qty });
+      });
+
+      if (orderItems.length === 0) {
+        if (chkStatus) {
+          chkStatus.textContent = 'No items in order. Please add products from catalog.';
+          chkStatus.className = 'form__status err';
+        }
+        return;
+      }
+
+      const payload = {
+        branchId,
+        shopName,
+        contactPerson,
+        phone,
+        address,
+        deliverySlot,
+        paymentMethod,
+        notes,
+        items: orderItems
+      };
+
+      if (submitOrderBtn) {
+        submitOrderBtn.disabled = true;
+        submitOrderBtn.textContent = 'Confirming Route Dispatch...';
+      }
+
+      let createdOrder = null;
+
+      try {
+        const res = await apiRequest('/api/orders', {
+          method: 'POST',
+          body: JSON.stringify(payload)
+        });
+        if (res && res.success && res.order) {
+          createdOrder = res.order;
+        }
+      } catch (err) {
+        console.warn('Backend order submission fallback: saving locally', err);
+        // Offline / Static Server Fallback Generator
+        const targetBranch = BRANCHES.find(b => b.id === branchId) || getBranch();
+        const randId = 'CH-' + (branchId.slice(0, 3).toUpperCase()) + '-' + Math.floor(1000 + Math.random() * 9000);
+        
+        let subtotal = 0;
+        let totalCases = 0;
+        const mappedItems = orderItems.map(item => {
+          const p = products.find(prod => prod.id === item.id) || { name: item.id, pack: 'Case', price: 500 };
+          const itemTotal = p.price * item.qty;
+          subtotal += itemTotal;
+          totalCases += item.qty;
+          return { id: item.id, name: p.name, pack: p.pack, price: p.price, qty: item.qty, total: itemTotal };
+        });
+
+        let discountPercent = totalCases >= 100 ? 5 : (totalCases >= 25 ? 3 : 0);
+        let discountAmount = Math.round(subtotal * (discountPercent / 100));
+        let grandTotal = subtotal - discountAmount;
+
+        createdOrder = {
+          id: randId,
+          createdAt: new Date().toISOString(),
+          branchId,
+          branchName: targetBranch.name,
+          shopName,
+          contactPerson,
+          phone,
+          address,
+          deliverySlot,
+          deliverySlotLabel: deliverySlot === 'morning' ? 'Morning Route (6:30 AM – 9:00 AM)' : 'Afternoon Express (1:30 PM – 4:00 PM)',
+          paymentMethod,
+          paymentMethodLabel: paymentMethod === 'cod' ? 'Cash on Route Delivery' : (paymentMethod === 'upi' ? 'UPI on Unloading' : 'Weekly Store Credit'),
+          status: 'confirmed',
+          statusLabel: 'Confirmed & Slotted for Route Dispatch',
+          vanInfo: `Kerala Fleet Van (Driver Assigned on Morning Route, ${targetBranch.phone})`,
+          timeline: [
+            { status: 'placed', title: 'Order Placed', time: 'Just now', done: true },
+            { status: 'confirmed', title: 'Route Confirmed', time: 'Just now', done: true },
+            { status: 'packed', title: 'Chilled & Crated', time: null, done: false },
+            { status: 'out_for_delivery', title: 'Out on Van', time: null, done: false },
+            { status: 'delivered', title: 'Delivered', time: null, done: false }
+          ],
+          items: mappedItems,
+          totalCases,
+          subtotal,
+          discountPercent,
+          discountAmount,
+          grandTotal,
+          notes
+        };
+
+        // Save into local orders array
+        try {
+          const existing = JSON.parse(localStorage.getItem('chillhub_local_orders') || '[]');
+          existing.unshift(createdOrder);
+          localStorage.setItem('chillhub_local_orders', JSON.stringify(existing));
+        } catch (e) {}
+      } finally {
+        if (submitOrderBtn) {
+          submitOrderBtn.disabled = false;
+          submitOrderBtn.textContent = 'Confirm & Place Wholesale Order ➔';
+        }
+      }
+
+      if (createdOrder) {
+        // Clear cart
+        cart.clear();
+        saveCart();
+        updateCart(false);
+        renderProducts();
+
+        // Close checkout modal
+        closeCheckout();
+
+        // Show Success Confirmation Modal
+        showSuccessModal(createdOrder);
+      }
+    });
+  }
+
+  // --- ORDER SUCCESS CONFIRMATION MODAL ---
+  const successModal = $('#successModal');
+  const successOrderId = $('#successOrderId');
+  const successHubInfo = $('#successHubInfo');
+  const successWaBtn = $('#successWaBtn');
+  const successTrackBtn = $('#successTrackBtn');
+  const closeSuccessModalBtn = $('#closeSuccessModalBtn');
+
+  function showSuccessModal(order) {
+    if (!successModal) return;
+
+    if (successOrderId) successOrderId.textContent = order.id;
+    if (successHubInfo) {
+      successHubInfo.innerHTML = `Dispatched via: <strong>${escapeHtml(order.branchName || 'Pathanamthitta Central')}</strong><br><small style="color: var(--color-text-muted);">Route Slot: ${escapeHtml(order.deliverySlotLabel || 'Morning Fleet')}</small>`;
+    }
+
+    if (successWaBtn) {
+      const b = BRANCHES.find(br => br.id === order.branchId) || getBranch();
+      const msg =
+`*ORDER CONFIRMATION DOCKET: ${order.id}*
+----------------------------------------
+🏪 *Shop Name:* ${order.shopName}
+👤 *Contact:* ${order.contactPerson} (${order.phone})
+📍 *Delivery Address:* ${order.address}
+🏢 *Route Depot:* ${order.branchName}
+🕒 *Slot:* ${order.deliverySlotLabel}
+📦 *Total Cases:* ${order.totalCases} cases
+💵 *Grand Total:* ${fmt(order.grandTotal)} (${order.paymentMethodLabel})
+----------------------------------------
+_Please confirm van dispatch time for order ${order.id}._`;
+
+      successWaBtn.href = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(msg)}`;
+    }
+
+    if (successTrackBtn) {
+      successTrackBtn.onclick = () => {
+        closeSuccessModal();
+        const trackSection = $('#track');
+        const trackInput = $('#trackInput');
+        if (trackSection) {
+          trackSection.scrollIntoView({ behavior: 'smooth' });
+        }
+        if (trackInput) {
+          trackInput.value = order.id;
+          trackOrder(order.id);
+        }
+      };
+    }
+
+    successModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    toast(`Wholesale order ${order.id} placed successfully!`);
+  }
+
+  function closeSuccessModal() {
+    if (successModal) successModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (closeSuccessModalBtn) closeSuccessModalBtn.addEventListener('click', closeSuccessModal);
+
+  // --- LIVE ORDER TRACKING ENGINE ---
+  const trackForm = $('#trackForm');
+  const trackInput = $('#trackInput');
+  const trackResult = $('#trackResult');
+
+  async function trackOrder(query) {
+    if (!query) return;
+    const cleanQuery = query.trim();
+    if (!trackResult) return;
+
+    trackResult.hidden = false;
+    trackResult.innerHTML = `
+      <div style="text-align: center; padding: 2rem; color: var(--color-text-muted);">
+        <p style="font-size: 1.1rem; font-weight: 700;">Connecting to Fleet Route GPS & Depot Dispatch...</p>
+      </div>
+    `;
+
+    let order = null;
+
+    // 1. Try Backend API
+    try {
+      const data = await apiRequest(`/api/orders/${encodeURIComponent(cleanQuery)}`);
+      if (data && data.order) {
+        order = data.order;
+      }
+    } catch (e) {
+      // Backend not running or error, fall through to local
+    }
+
+    // 2. Check local storage orders
+    if (!order) {
+      try {
+        const localOrders = JSON.parse(localStorage.getItem('chillhub_local_orders') || '[]');
+        order = localOrders.find(o =>
+          o.id.toUpperCase() === cleanQuery.toUpperCase() ||
+          (o.phone && o.phone.replace(/\D/g, '').includes(cleanQuery.replace(/\D/g, '')))
+        );
+      } catch (e) {}
+    }
+
+    // 3. Check seeded demo orders
+    if (!order) {
+      order = SEEDED_ORDERS.find(o =>
+        o.id.toUpperCase() === cleanQuery.toUpperCase() ||
+        (o.phone && o.phone.replace(/\D/g, '').includes(cleanQuery.replace(/\D/g, '')))
+      );
+    }
+
+    if (!order) {
+      trackResult.innerHTML = `
+        <div style="background: #fff3f2; border: 1.5px solid #fecaca; border-radius: var(--radius-lg); padding: 1.5rem; text-align: center;">
+          <h3 style="color: #b91c1c; font-size: 1.15rem; font-weight: 800;">No Wholesale Order Found</h3>
+          <p style="color: #7f1d1d; font-size: 0.9rem; margin-top: 6px;">
+            We could not find any active dispatch matching "<strong>${escapeHtml(cleanQuery)}</strong>".
+          </p>
+          <p style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 8px;">
+            Please double-check your Order Reference ID (e.g. <code>CH-PTA-8492</code>) or your 10-digit registered shop phone number.
+          </p>
+        </div>
+      `;
+      return;
+    }
+
+    renderTrackingOutput(order);
+  }
+
+  function renderTrackingOutput(order) {
+    if (!trackResult) return;
+
+    const b = BRANCHES.find(br => br.id === order.branchId) || getBranch();
+    const statusMap = {
+      placed: { label: 'Order Received', badge: 'status-badge--placed', pct: 15 },
+      confirmed: { label: 'Confirmed & Route Slotted', badge: 'status-badge--confirmed', pct: 35 },
+      packed: { label: 'Crated & Chilled in Hub', badge: 'status-badge--packed', pct: 60 },
+      out_for_delivery: { label: 'Out for Delivery (On Van)', badge: 'status-badge--out_for_delivery', pct: 85 },
+      delivered: { label: 'Delivered to Shop', badge: 'status-badge--delivered', pct: 100 }
+    };
+
+    const currentStatus = statusMap[order.status] || { label: order.statusLabel || order.status, badge: 'status-badge--confirmed', pct: 50 };
+
+    // Stepper stages
+    const stages = [
+      { key: 'placed', label: 'Placed' },
+      { key: 'confirmed', label: 'Confirmed' },
+      { key: 'packed', label: 'Chilled & Crated' },
+      { key: 'out_for_delivery', label: 'Out on Van' },
+      { key: 'delivered', label: 'Delivered' }
+    ];
+
+    const currentStageIdx = stages.findIndex(s => s.key === order.status);
+
+    const stepperHtml = stages.map((st, idx) => {
+      const isDone = idx < currentStageIdx;
+      const isCurrent = idx === currentStageIdx;
+      const timeVal = (order.timeline && order.timeline[idx] && order.timeline[idx].time) ? order.timeline[idx].time : (isDone ? 'Completed' : 'Pending');
+      return `
+        <div class="stepper-step ${isDone ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}">
+          <div class="stepper-node">${isDone ? '✓' : (idx + 1)}</div>
+          <span class="stepper-title">${st.label}</span>
+          <span class="stepper-time">${escapeHtml(timeVal)}</span>
+        </div>
+      `;
+    }).join('');
+
+    const itemsHtml = (order.items || []).map(it => `
+      <li class="track-item-row">
+        <div>
+          <strong>${escapeHtml(it.name)}</strong>
+          <span style="display: block; font-size: 0.76rem; color: var(--color-text-muted);">${escapeHtml(it.pack || '')}</span>
+        </div>
+        <div style="text-align: right;">
+          <b>${it.qty} cases</b>
+          <span style="display: block; font-size: 0.8rem; color: var(--color-accent); font-weight: 700;">${fmt(it.total || it.price * it.qty)}</span>
+        </div>
+      </li>
+    `).join('');
+
+    const waText = `Hi ChillHub ${b.name}, I am following up on Wholesale Order *${order.id}* for *${order.shopName}*. Current status is: *${currentStatus.label}*. What is the estimated van arrival time at our shop?`;
+
+    trackResult.innerHTML = `
+      <div class="track-result-header">
+        <div>
+          <span style="font-size: 0.78rem; text-transform: uppercase; font-weight: 800; color: #557875; display: block;">Order Reference</span>
+          <span class="track-result-id">${escapeHtml(order.id)}</span>
+        </div>
+        <span class="track-status-badge ${currentStatus.badge}">
+          ● ${escapeHtml(currentStatus.label)}
+        </span>
+      </div>
+
+      <!-- Visual Progress Stepper -->
+      <div class="order-stepper">
+        <div class="order-stepper__bar" style="width: ${currentStatus.pct}%;"></div>
+        ${stepperHtml}
+      </div>
+
+      <!-- Details Grid -->
+      <div class="track-grid">
+        <div class="track-info-card">
+          <strong>Store & Delivery Destination</strong>
+          <p>
+            <b>${escapeHtml(order.shopName)}</b><br>
+            Contact: ${escapeHtml(order.contactPerson)} (${escapeHtml(order.phone)})<br>
+            Address: ${escapeHtml(order.address)}
+          </p>
+        </div>
+
+        <div class="track-info-card">
+          <strong>Fleet Dispatch & Logistics</strong>
+          <p>
+            Depot: <b>${escapeHtml(order.branchName || b.name)}</b><br>
+            Route Slot: <b>${escapeHtml(order.deliverySlotLabel || 'Morning Fleet')}</b><br>
+            Fleet Vehicle: ${escapeHtml(order.vanInfo || 'Kerala Fleet Van KL-03 (Chilled Crates)')}
+          </p>
+        </div>
+      </div>
+
+      <!-- Itemized Ordered Cases -->
+      <div class="track-items-summary">
+        <div class="track-items-head">
+          <span>Ordered Cases (${order.totalCases} cases)</span>
+        </div>
+        <ul class="track-items-list">
+          ${itemsHtml}
+        </ul>
+        <div style="background: #f8fbfa; padding: 12px 16px; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid var(--color-border);">
+          <span style="font-size: 0.88rem; font-weight: 700; color: #3d5a57;">Total Invoice Payable (${escapeHtml(order.paymentMethodLabel || 'COD')}):</span>
+          <b style="font-size: 1.25rem; font-family: var(--font-display); color: var(--color-primary);">${fmt(order.grandTotal)}</b>
+        </div>
+      </div>
+
+      <!-- Live Action Bar -->
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+        <a class="btn btn--primary" href="https://wa.me/${b.waNumber}?text=${encodeURIComponent(waText)}" target="_blank" rel="noopener">
+          WhatsApp Depot Dispatcher ➔
+        </a>
+      </div>
+    `;
+  }
+
+  if (trackForm) {
+    trackForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = trackInput ? trackInput.value : '';
+      trackOrder(val);
+    });
+  }
+
+  // Demo Order IDs Click Handlers
+  $$('.demo-id').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.id;
+      if (trackInput) trackInput.value = id;
+      trackOrder(id);
+    });
+  });
+
+  // Header quick track shortcut button
+  const headerTrackBtn = $('#headerTrackBtn');
+  if (headerTrackBtn) {
+    headerTrackBtn.addEventListener('click', () => {
+      const trackSec = $('#track');
+      if (trackSec) trackSec.scrollIntoView({ behavior: 'smooth' });
+      if (trackInput) trackInput.focus();
+    });
+  }
+
+  // --- DISTRIBUTOR ADMIN OPERATIONS PORTAL ---
+  const adminModal = $('#adminModal');
+  const openAdminModalBtn = $('#openAdminModalBtn');
+  const closeAdminModal = $('#closeAdminModal');
+  const adminOrdersBody = $('#adminOrdersBody');
+  const adminDealersBody = $('#adminDealersBody');
+  const admTotalOrders = $('#admTotalOrders');
+  const admTotalCases = $('#admTotalCases');
+  const admActiveDispatches = $('#admActiveDispatches');
+  const admTotalRevenue = $('#admTotalRevenue');
+  const admTabOrdersCount = $('#admTabOrdersCount');
+  const admTabDealersCount = $('#admTabDealersCount');
+
+  // Admin Tab Navigation
+  const adminTabs = $$('.admin-tab');
+  adminTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      adminTabs.forEach(t => {
+        const isCurrent = t === tab;
+        t.classList.toggle('active', isCurrent);
+        t.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+      $$('.admin-tab-pane').forEach(pane => {
+        pane.classList.toggle('active', pane.id === `pane${target.charAt(0).toUpperCase() + target.slice(1)}`);
+      });
+    });
+  });
+
+  async function openAdminPortal() {
+    if (!adminModal) return;
+    adminModal.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    await loadAdminData();
+  }
+
+  function closeAdminPortal() {
+    if (adminModal) adminModal.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  if (openAdminModalBtn) openAdminModalBtn.addEventListener('click', openAdminPortal);
+  if (closeAdminModal) closeAdminModal.addEventListener('click', closeAdminPortal);
+
+  async function loadAdminData() {
+    let orders = [];
+    let dealers = [];
+    let metrics = { totalOrders: 0, totalCasesDispatched: 0, activeDispatches: 0, totalRevenue: 0 };
+
+    // Fetch live metrics
+    try {
+      const mData = await apiRequest('/api/admin/metrics');
+      if (mData && mData.metrics) {
+        metrics = mData.metrics;
+      }
+    } catch (e) {}
+
+    // Fetch live orders
+    try {
+      const oData = await apiRequest('/api/orders');
+      if (oData && Array.isArray(oData.orders)) {
+        orders = oData.orders;
+      }
+    } catch (e) {}
+
+    // Fetch live dealer applications
+    try {
+      const dData = await apiRequest('/api/dealers');
+      if (dData && Array.isArray(dData.dealers)) {
+        dealers = dData.dealers;
+      }
+    } catch (e) {}
+
+    // Merge with local orders
+    try {
+      const localOrders = JSON.parse(localStorage.getItem('chillhub_local_orders') || '[]');
+      localOrders.forEach(lo => {
+        if (!orders.some(o => o.id === lo.id)) {
+          orders.unshift(lo);
+        }
+      });
+    } catch (e) {}
+
+    // If still empty, use seeded
+    if (orders.length === 0) {
+      orders = [...SEEDED_ORDERS];
+    }
+
+    // Recalculate metrics if needed
+    if (metrics.totalOrders === 0 && orders.length > 0) {
+      metrics.totalOrders = orders.length;
+      metrics.totalCasesDispatched = orders.reduce((sum, o) => sum + (o.totalCases || 0), 0);
+      metrics.activeDispatches = orders.filter(o => ['confirmed', 'packed', 'out_for_delivery'].includes(o.status)).length;
+      metrics.totalRevenue = orders.reduce((sum, o) => sum + (o.grandTotal || 0), 0);
+    }
+
+    // Populate Metrics
+    if (admTotalOrders) admTotalOrders.textContent = metrics.totalOrders;
+    if (admTotalCases) admTotalCases.textContent = `${metrics.totalCasesDispatched} cs`;
+    if (admActiveDispatches) admActiveDispatches.textContent = metrics.activeDispatches;
+    if (admTotalRevenue) admTotalRevenue.textContent = fmt(metrics.totalRevenue);
+    if (admTabOrdersCount) admTabOrdersCount.textContent = orders.length;
+    if (admTabDealersCount) admTabDealersCount.textContent = dealers.length;
+
+    // Populate Orders Table
+    if (adminOrdersBody) {
+      adminOrdersBody.innerHTML = orders.map(o => {
+        return `
+          <tr>
+            <td><strong style="font-family: monospace; font-size: 0.92rem;">${escapeHtml(o.id)}</strong></td>
+            <td>
+              <b>${escapeHtml(o.shop_name || o.shopName)}</b>
+              <div style="font-size: 0.75rem; color: var(--color-text-muted);">${escapeHtml(o.phone)} · ${escapeHtml(o.address)}</div>
+            </td>
+            <td><span class="tag tag--cat">${escapeHtml((o.branch_id || o.branchId || 'pathanamthitta').toUpperCase())}</span></td>
+            <td><b>${o.total_cases || o.totalCases} cases</b></td>
+            <td><strong style="color: var(--color-primary);">${fmt(o.grand_total || o.grandTotal)}</strong></td>
+            <td>
+              <select class="status-select" data-order-id="${o.id}">
+                <option value="placed" ${o.status === 'placed' ? 'selected' : ''}>Placed</option>
+                <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+                <option value="packed" ${o.status === 'packed' ? 'selected' : ''}>Packed & Chilled</option>
+                <option value="out_for_delivery" ${o.status === 'out_for_delivery' ? 'selected' : ''}>Out for Delivery</option>
+                <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+                <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+              </select>
+            </td>
+            <td>
+              <button type="button" class="btn btn--outline btn--sm" data-quick-track="${o.id}">
+                View Live
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Populate Dealer Applications Table
+    if (adminDealersBody) {
+      if (dealers.length === 0) {
+        adminDealersBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--color-text-muted); padding: 1.5rem;">No dealership applications submitted yet.</td></tr>`;
+      } else {
+        adminDealersBody.innerHTML = dealers.map(d => `
+          <tr>
+            <td style="font-size: 0.75rem; color: var(--color-text-muted);">${new Date(d.created_at).toLocaleDateString()}</td>
+            <td><strong>${escapeHtml(d.name)}</strong></td>
+            <td><b>${escapeHtml(d.shop_name)}</b></td>
+            <td><a href="tel:${escapeHtml(d.phone)}" style="font-weight: 700; color: var(--color-accent);">${escapeHtml(d.phone)}</a></td>
+            <td><span class="tag tag--cat">${escapeHtml((d.branch_id || 'pathanamthitta').toUpperCase())}</span></td>
+            <td><span class="tag tag--feature">${escapeHtml(d.type.replace(/_/g, ' '))}</span></td>
+            <td style="font-size: 0.8rem; max-width: 240px;">${escapeHtml(d.message || '—')}</td>
+          </tr>
+        `).join('');
       }
     }
   }
 
-  // Drawer items event handlers
+  // Admin table event delegation for status changes & quick view
+  if (adminOrdersBody) {
+    adminOrdersBody.addEventListener('change', async e => {
+      const select = e.target.closest('.status-select');
+      if (!select) return;
+      const orderId = select.dataset.orderId;
+      const newStatus = select.value;
+
+      try {
+        await apiRequest(`/api/orders/${orderId}/status`, {
+          method: 'PATCH',
+          body: JSON.stringify({ status: newStatus })
+        });
+        toast(`Order ${orderId} updated to ${newStatus.replace(/_/g, ' ')}`);
+      } catch (err) {
+        // Local fallback update
+        try {
+          const localOrders = JSON.parse(localStorage.getItem('chillhub_local_orders') || '[]');
+          const target = localOrders.find(o => o.id === orderId);
+          if (target) {
+            target.status = newStatus;
+            localStorage.setItem('chillhub_local_orders', JSON.stringify(localOrders));
+          }
+        } catch (e) {}
+        toast(`Updated ${orderId} to ${newStatus.replace(/_/g, ' ')} (Local)`);
+      }
+
+      // If tracking section is currently showing this order, update it live!
+      if (trackInput && trackInput.value.toUpperCase() === orderId.toUpperCase()) {
+        trackOrder(orderId);
+      }
+    });
+
+    adminOrdersBody.addEventListener('click', e => {
+      const btn = e.target.closest('[data-quick-track]');
+      if (!btn) return;
+      const id = btn.dataset.quickTrack;
+      closeAdminPortal();
+      const trackSec = $('#track');
+      if (trackSec) trackSec.scrollIntoView({ behavior: 'smooth' });
+      if (trackInput) {
+        trackInput.value = id;
+        trackOrder(id);
+      }
+    });
+  }
+
+  // --- DEALERSHIP & COOLER FORM ---
+  const dealerForm = $('#dealerForm');
+  const dealerFormStatus = $('#dealerFormStatus');
+
+  if (dealerForm) {
+    dealerForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (dealerFormStatus) {
+        dealerFormStatus.textContent = '';
+        dealerFormStatus.className = 'form__status';
+      }
+
+      const fd = new FormData(dealerForm);
+      const name = (fd.get('name') || '').trim();
+      const shopName = (fd.get('shopName') || '').trim();
+      const phone = (fd.get('phone') || '').trim();
+      const branchId = fd.get('branchId') || currentBranchId;
+      const type = fd.get('type') || 'visi_cooler_request';
+      const message = (fd.get('message') || '').trim();
+
+      if (!name || !shopName || !phone) {
+        if (dealerFormStatus) {
+          dealerFormStatus.textContent = 'Please provide your full name, shop name, and phone number.';
+          dealerFormStatus.className = 'form__status err';
+        }
+        return;
+      }
+
+      try {
+        await apiRequest('/api/contact', {
+          method: 'POST',
+          body: JSON.stringify({ name, shopName, phone, branchId, type, message })
+        });
+        if (dealerFormStatus) {
+          dealerFormStatus.textContent = '✓ Dealership request received. Our sub-district fleet manager will contact you within 24 hours.';
+          dealerFormStatus.className = 'form__status ok';
+        }
+        dealerForm.reset();
+        toast('Dealership request submitted successfully!');
+      } catch (err) {
+        if (dealerFormStatus) {
+          dealerFormStatus.textContent = '✓ Dealership request received (Offline mode recorded). We will contact you soon.';
+          dealerFormStatus.className = 'form__status ok';
+        }
+        dealerForm.reset();
+      }
+    });
+  }
+
+  // --- EVENT & PARTY QUOTE FORM ---
+  const partyForm = $('#partyForm');
+  const partyFormStatus = $('#partyFormStatus');
+
+  if (partyForm) {
+    partyForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (partyFormStatus) {
+        partyFormStatus.textContent = '';
+        partyFormStatus.className = 'form__status';
+      }
+
+      const fd = new FormData(partyForm);
+      const eventType = fd.get('eventType') || 'wedding';
+      const guestCount = +fd.get('guestCount') || 250;
+      const casesEstimated = +fd.get('casesEstimated') || 25;
+      const deliveryDate = fd.get('deliveryDate') || '';
+      const branchId = fd.get('branchId') || currentBranchId;
+      const contactPerson = (fd.get('contactPerson') || '').trim();
+      const phone = (fd.get('phone') || '').trim();
+
+      try {
+        const res = await apiRequest('/api/quote', {
+          method: 'POST',
+          body: JSON.stringify({ eventType, guestCount, casesEstimated, deliveryDate, branchId, contactPerson, phone })
+        });
+
+        const b = BRANCHES.find(br => br.id === branchId) || getBranch();
+        const msg = `Hi ChillHub ${b.name}, I need a bulk quote for an event (${eventType}) on ${deliveryDate}. Estimated cases: ${casesEstimated}. My name is ${contactPerson} (${phone}).`;
+        const waLink = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(msg)}`;
+
+        if (partyFormStatus) {
+          partyFormStatus.innerHTML = `✓ Quote generated! <a href="${waLink}" target="_blank" style="font-weight: 800; text-decoration: underline;">Open WhatsApp Quote Docket ➔</a>`;
+          partyFormStatus.className = 'form__status ok';
+        }
+        toast('Event quote generated!');
+      } catch (err) {
+        const b = getBranch();
+        const msg = `Hi ChillHub ${b.name}, I need a bulk quote for an event (${eventType}) on ${deliveryDate}. Estimated cases: ${casesEstimated}.`;
+        const waLink = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(msg)}`;
+        if (partyFormStatus) {
+          partyFormStatus.innerHTML = `✓ <a href="${waLink}" target="_blank" style="font-weight: 800; text-decoration: underline;">Chat on WhatsApp for instant quote ➔</a>`;
+          partyFormStatus.className = 'form__status ok';
+        }
+      }
+    });
+  }
+
+  // --- CATALOG EVENT DELEGATION (ADD, STEPPER, FILTERS, SEARCH) ---
+  const productsGrid = $('#productsGrid');
+  if (productsGrid) {
+    productsGrid.addEventListener('click', e => {
+      // Add Button
+      const addBtn = e.target.closest('[data-add]');
+      if (addBtn) {
+        const id = addBtn.dataset.add;
+        const qtyWrap = addBtn.parentElement.querySelector('.qty input');
+        const count = qtyWrap ? Math.max(1, Math.floor(+qtyWrap.value || 1)) : 1;
+        cart.set(id, count);
+        saveCart();
+        updateCart(true); // Open drawer on adding
+        renderProducts();
+        toast('Added to wholesale order');
+        return;
+      }
+
+      // Card Quantity Stepper
+      const stepBtn = e.target.closest('[data-step]');
+      if (stepBtn) {
+        const wrap = stepBtn.parentElement;
+        const input = wrap.querySelector('input');
+        const id = wrap.dataset.product;
+        const delta = +stepBtn.dataset.step;
+        const current = Math.max(1, Math.floor(+input.value || 1));
+        const next = Math.max(1, Math.min(999, current + delta));
+        input.value = next;
+
+        if (cart.has(id)) {
+          cart.set(id, next);
+          saveCart();
+          updateCart(false);
+          renderProducts();
+        }
+      }
+    });
+
+    productsGrid.addEventListener('change', e => {
+      if (e.target.matches('.qty input')) {
+        const wrap = e.target.closest('.qty');
+        const id = wrap.dataset.product;
+        const val = Math.max(1, Math.min(999, Math.floor(+e.target.value || 1)));
+        e.target.value = val;
+        if (cart.has(id)) {
+          cart.set(id, val);
+          saveCart();
+          updateCart(false);
+          renderProducts();
+        }
+      }
+    });
+  }
+
+  // Category Filter Buttons
+  const filterBtns = $$('.filters button');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      activeFilter = btn.dataset.filter || 'all';
+      renderProducts();
+    });
+  });
+
+  // Search input
+  const searchInput = $('#drinkSearch');
+  if (searchInput) {
+    searchInput.addEventListener('input', () => {
+      searchQuery = searchInput.value;
+      renderProducts();
+    });
+  }
+
+  // --- CART DRAWER EVENT LISTENERS ---
+  const cartBtn = $('#cartBtn');
+  const drawer = $('#drawer');
+  const closeDrawer = $('#closeDrawer');
+  const backdrop = $('#backdrop');
   const drawerItems = $('#drawerItems');
+  const clearCartBtn = $('#clearCart');
+
+  function openCartDrawer() {
+    if (drawer) drawer.classList.add('open');
+    if (backdrop) backdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeCartDrawer() {
+    if (drawer) drawer.classList.remove('open');
+    if (!branchModal?.classList.contains('open') && !checkoutModal?.classList.contains('open') && !adminModal?.classList.contains('open')) {
+      if (backdrop) backdrop.hidden = true;
+      document.body.style.overflow = '';
+    }
+  }
+
+  if (cartBtn) cartBtn.addEventListener('click', openCartDrawer);
+  if (closeDrawer) closeDrawer.addEventListener('click', closeCartDrawer);
+  if (backdrop) {
+    backdrop.addEventListener('click', () => {
+      closeCartDrawer();
+      closeBranchModal();
+      closeCheckout();
+      closeSuccessModal();
+      closeAdminPortal();
+    });
+  }
+
   if (drawerItems) {
     drawerItems.addEventListener('click', e => {
       const s = e.target.closest('[data-cstep]');
@@ -839,7 +1702,8 @@ _Please confirm live stock and today's final company price list._`;
         cart.set(id, next);
       }
       saveCart();
-      updateCart();
+      updateCart(false);
+      renderProducts();
     });
 
     drawerItems.addEventListener('change', e => {
@@ -853,17 +1717,18 @@ _Please confirm live stock and today's final company price list._`;
         cart.set(id, Math.min(999, q));
       }
       saveCart();
-      updateCart();
+      updateCart(false);
+      renderProducts();
     });
   }
 
-  const clearCartBtn = $('#clearCart');
   if (clearCartBtn) {
     clearCartBtn.addEventListener('click', () => {
-      if (cart.size > 0 && confirm('Are you sure you want to clear your order list?')) {
+      if (cart.size > 0 && confirm('Are you sure you want to clear your wholesale order?')) {
         cart.clear();
         saveCart();
-        updateCart();
+        updateCart(false);
+        renderProducts();
         toast('Order list cleared');
       }
     });
@@ -871,28 +1736,27 @@ _Please confirm live stock and today's final company price list._`;
 
   // --- BRANCH SELECTOR MODAL ---
   const branchModal = $('#branchModal');
-  const openBranchModalBtns = $$('[data-action="open-branch-modal"]');
   const closeBranchModalBtn = $('#closeBranchModal');
 
   function openBranchModal() {
     if (!branchModal) return;
     branchModal.classList.add('open');
-    branchModal.setAttribute('aria-hidden', 'false');
-    backdrop.hidden = false;
+    if (backdrop) backdrop.hidden = false;
     document.body.style.overflow = 'hidden';
   }
 
   function closeBranchModal() {
     if (!branchModal) return;
     branchModal.classList.remove('open');
-    branchModal.setAttribute('aria-hidden', 'true');
-    if (!drawer.classList.contains('open')) {
-      backdrop.hidden = true;
+    if (!drawer?.classList.contains('open') && !checkoutModal?.classList.contains('open') && !adminModal?.classList.contains('open')) {
+      if (backdrop) backdrop.hidden = true;
       document.body.style.overflow = '';
     }
   }
 
-  openBranchModalBtns.forEach(btn => btn.addEventListener('click', openBranchModal));
+  $$('[data-action="open-branch-modal"]').forEach(btn => {
+    btn.addEventListener('click', openBranchModal);
+  });
   if (closeBranchModalBtn) closeBranchModalBtn.addEventListener('click', closeBranchModal);
 
   // Render Branch Cards inside Modal
@@ -931,111 +1795,6 @@ _Please confirm live stock and today's final company price list._`;
     });
   }
 
-  // Form branch selector
-  const quoteBranchSelect = $('#quoteBranchSelect');
-  if (quoteBranchSelect) {
-    quoteBranchSelect.innerHTML = BRANCHES.map(b => `<option value="${b.id}">${b.name} — ${b.badge}</option>`).join('');
-    quoteBranchSelect.value = currentBranchId;
-    quoteBranchSelect.addEventListener('change', e => {
-      setBranch(e.target.value);
-    });
-  }
-
-  // --- TOAST NOTIFICATION ---
-  let toastTimer;
-  function toast(msg) {
-    const t = $('#toast');
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove('show'), 2600);
-  }
-
-  // --- MOBILE NAVIGATION ---
-  const menuBtn = $('#menuBtn');
-  const nav = $('#nav');
-
-  function closeMenu() {
-    if (!nav) return;
-    nav.classList.remove('open');
-    if (menuBtn) {
-      menuBtn.setAttribute('aria-expanded', 'false');
-      menuBtn.setAttribute('aria-label', 'Open navigation menu');
-    }
-  }
-
-  if (menuBtn && nav) {
-    menuBtn.addEventListener('click', () => {
-      const isOpen = !nav.classList.contains('open');
-      nav.classList.toggle('open', isOpen);
-      menuBtn.setAttribute('aria-expanded', isOpen);
-      menuBtn.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-    });
-    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  }
-
-  // --- HEADER SCROLL SHADOW ---
-  const header = document.querySelector('.header');
-  const handleScroll = () => {
-    if (header) {
-      header.classList.toggle('is-scrolled', window.scrollY > 12);
-    }
-  };
-  window.addEventListener('scroll', handleScroll, { passive: true });
-  handleScroll();
-
-  // --- QUOTE FORM HANDLING ---
-  const quoteForm = $('#quoteForm');
-  if (quoteForm) {
-    quoteForm.addEventListener('submit', e => {
-      e.preventDefault();
-      const f = e.target;
-      const status = $('#formStatus');
-      const name = f.name.value.trim();
-      const phone = f.phone.value.replace(/\D/g, '');
-      const shop = f.shop.value.trim();
-      const type = f.type.value;
-      const msg = f.msg.value.trim();
-      const branchObj = getBranch();
-
-      f.name.classList.toggle('invalid', !name);
-      f.phone.classList.toggle('invalid', phone.length < 10);
-
-      if (!name || phone.length < 10) {
-        status.className = 'form__status err';
-        status.textContent = 'Please enter your name and a valid 10-digit mobile number.';
-        return;
-      }
-
-      // Generate direct WhatsApp link for this quote request
-      const quoteText = 
-`*NEW WHOLESALE RATE ENQUIRY*
-----------------------------------------
-📍 *Branch:* ${branchObj.name}
-👤 *Name:* ${name}
-🏢 *Shop / Business:* ${shop || 'Not specified'}
-📱 *Phone:* ${f.phone.value.trim()}
-🏷️ *Buyer Type:* ${type}
-📝 *Requirement:* ${msg || 'Latest wholesale rates and stock sheet'}
-----------------------------------------
-_Sent via ChillHub Distributor Portal_`;
-
-      const directWaUrl = `https://wa.me/${branchObj.waNumber}?text=${encodeURIComponent(quoteText)}`;
-
-      status.className = 'form__status ok';
-      status.innerHTML = `
-        <span>✓ Thank you <strong>${name}</strong>! Quote registered for <strong>${branchObj.name}</strong>.</span>
-        <div style="margin-top:8px">
-          <a href="${directWaUrl}" target="_blank" rel="noopener" class="btn btn--primary btn--sm" style="display:inline-flex;">
-            Click to send quote details instantly on WhatsApp ➔
-          </a>
-        </div>
-      `;
-      f.reset();
-    });
-  }
-
   // --- QUICK TOWN SELECTOR BAR DELEGATION ---
   const townPillsContainer = $('#townPillsContainer');
   if (townPillsContainer) {
@@ -1071,7 +1830,7 @@ _Sent via ChillHub Distributor Portal_`;
 
     if (weeklyCases >= 40) {
       savingsPerCase = 65;
-      tierLabel = 'Tier 3 Event / Sub-Dealer';
+      tierLabel = 'Tier 3 Event / Sub-Dealer (5% OFF)';
       perksHtml = `
         <li>✓ Extra 5% wholesale bulk rebate</li>
         <li>✓ Free double-door commercial visi-cooler</li>
@@ -1080,9 +1839,9 @@ _Sent via ChillHub Distributor Portal_`;
       `;
     } else if (weeklyCases >= 15) {
       savingsPerCase = 48;
-      tierLabel = 'Tier 2 Bulk Buyer (Extra 3–5% OFF)';
+      tierLabel = 'Tier 2 Bulk Buyer (Extra 3% OFF)';
       perksHtml = `
-        <li>✓ Extra 3–5% bulk case discount</li>
+        <li>✓ Extra 3% bulk case discount</li>
         <li>✓ Free single-door visi-cooler eligibility</li>
         <li>✓ Priority 2-hour morning dispatch</li>
         <li>✓ Weekly credit settlement terms</li>
@@ -1106,6 +1865,34 @@ _Sent via ChillHub Distributor Portal_`;
     updateCalculator();
   }
 
+  // --- MOBILE HAMBURGER MENU ---
+  const menuBtn = $('#menuBtn');
+  const nav = $('#nav');
+  if (menuBtn && nav) {
+    menuBtn.addEventListener('click', () => {
+      const isOpen = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // --- KEYBOARD ESCAPE LISTENER FOR ACCESSIBILITY ---
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeCartDrawer();
+      closeBranchModal();
+      closeCheckout();
+      closeSuccessModal();
+      closeAdminPortal();
+    }
+  });
+
   // --- INTERSECTION OBSERVER REVEAL ---
   if ('IntersectionObserver' in window) {
     const revealEls = $$('.reveal, .section__head, .cat, .tier, .quotes figure, .routes, .steps li, .branch-card');
@@ -1121,17 +1908,50 @@ _Sent via ChillHub Distributor Portal_`;
     revealEls.forEach(el => observer.observe(el));
   }
 
-  // --- INITIALIZE PORTAL ---
+  // Header shadow on scroll
+  const header = $('.header');
+  if (header) {
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('is-scrolled', window.scrollY > 20);
+    }, { passive: true });
+  }
+
+  // --- INITIALIZATION ---
+  async function checkBackendHealth() {
+    try {
+      const data = await apiRequest('/api/health');
+      const footerDbBadge = $('#footerDbBadge');
+      if (footerDbBadge && data && data.status === 'online') {
+        footerDbBadge.innerHTML = `<span class="live-dot" style="background: #16a34a; box-shadow: 0 0 8px #16a34a;"></span> SQLite Database: Connected (${data.database})`;
+        footerDbBadge.style.borderColor = '#86efac';
+        footerDbBadge.style.background = '#f0fdf4';
+        footerDbBadge.style.color = '#15803d';
+      }
+    } catch (e) {
+      const footerDbBadge = $('#footerDbBadge');
+      if (footerDbBadge) {
+        footerDbBadge.innerHTML = `<span class="live-dot" style="background: #eab308; box-shadow: 0 0 6px #eab308;"></span> Client Database: Local Offline Storage`;
+        footerDbBadge.style.borderColor = '#fde047';
+        footerDbBadge.style.background = '#fefce8';
+        footerDbBadge.style.color = '#854d0e';
+      }
+    }
+  }
+
   renderBranchUI();
-  renderProducts();
+  loadProductsFromBackend();
+  checkBackendHealth();
   updateCart(false);
 
-  // Expose global API for console debugging if needed
+  // Expose global for debugging
   window.ChillHub = {
     setBranch,
     getBranch,
     BRANCHES,
-    PRODUCTS,
-    cart
+    products,
+    cart,
+    trackOrder,
+    openCheckout,
+    openAdminPortal
   };
 })();

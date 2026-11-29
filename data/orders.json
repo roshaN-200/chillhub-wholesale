@@ -1,0 +1,70 @@
+[
+  {
+    "id": "CH-PTA-8492",
+    "createdAt": "2026-11-17T06:45:00.000Z",
+    "branchId": "pathanamthitta",
+    "branchName": "Pathanamthitta (Central Hub)",
+    "shopName": "Annapoorna Bakers & Cool Bar",
+    "contactPerson": "Suresh Kumar",
+    "phone": "+91 94471 23456",
+    "address": "College Road, Near Catholicate College, Pathanamthitta",
+    "deliverySlot": "morning",
+    "deliverySlotLabel": "Morning Fleet (6:30 AM – 9:00 AM)",
+    "paymentMethod": "cod",
+    "paymentMethodLabel": "Cash on Route Delivery",
+    "status": "out_for_delivery",
+    "statusLabel": "Out for Delivery (Fleet Vehicle #KL-03-8841)",
+    "timeline": [
+      { "status": "placed", "title": "Order Placed", "time": "2026-11-17T06:45:00.000Z", "done": true },
+      { "status": "confirmed", "title": "Wholesale Rate Confirmed", "time": "2026-11-17T06:55:00.000Z", "done": true },
+      { "status": "packed", "title": "Cases Inspected & Chilled", "time": "2026-11-17T07:15:00.000Z", "done": true },
+      { "status": "out_for_delivery", "title": "Out on Route Van", "time": "2026-11-17T07:45:00.000Z", "done": true },
+      { "status": "delivered", "title": "Delivered to Store", "time": null, "done": false }
+    ],
+    "items": [
+      { "id": "cola-250", "name": "Cola Glass Bottle (Chilled)", "pack": "250 ml × 24 bottles", "price": 360, "qty": 5, "total": 1800 },
+      { "id": "orange-600", "name": "Orange Fizz Sparkling PET", "pack": "600 ml × 24 bottles", "price": 800, "qty": 3, "total": 2400 },
+      { "id": "goli", "name": "Kerala Goli Soda (Marble Bottle)", "pack": "200 ml × 24 glass bottles", "price": 240, "qty": 4, "total": 960 }
+    ],
+    "totalCases": 12,
+    "subtotal": 5160,
+    "discountPercent": 3,
+    "discountAmount": 154.8,
+    "grandTotal": 5005,
+    "notes": "Please deliver glass bottles in wooden crates."
+  },
+  {
+    "id": "CH-TVL-9104",
+    "createdAt": "2026-11-17T08:10:00.000Z",
+    "branchId": "thiruvalla",
+    "branchName": "Thiruvalla Commercial Hub",
+    "shopName": "Crossway Cafe & Bakers",
+    "contactPerson": "Mathew Varghese",
+    "phone": "+91 98472 88990",
+    "address": "Pushpagiri Junction, MC Road, Thiruvalla",
+    "deliverySlot": "afternoon",
+    "deliverySlotLabel": "Afternoon Route (1:30 PM – 4:00 PM)",
+    "paymentMethod": "upi",
+    "paymentMethodLabel": "UPI on Dispatch Receipt",
+    "status": "confirmed",
+    "statusLabel": "Confirmed & Assigned to Thiruvalla Route #2",
+    "timeline": [
+      { "status": "placed", "title": "Order Placed", "time": "2026-11-17T08:10:00.000Z", "done": true },
+      { "status": "confirmed", "title": "Wholesale Rate Confirmed", "time": "2026-11-17T08:20:00.000Z", "done": true },
+      { "status": "packed", "title": "Cases Inspected & Chilled", "time": null, "done": false },
+      { "status": "out_for_delivery", "title": "Out on Route Van", "time": null, "done": false },
+      { "status": "delivered", "title": "Delivered to Store", "time": null, "done": false }
+    ],
+    "items": [
+      { "id": "can-300", "name": "Assorted Soft Drink Cans", "pack": "300 ml × 24 sleek cans", "price": 840, "qty": 6, "total": 5040 },
+      { "id": "energy-250", "name": "Cold Energy Drink Can", "pack": "250 ml × 24 cans", "price": 2280, "qty": 2, "total": 4560 },
+      { "id": "lime-750", "name": "Clear Lemon-Lime Sparkling", "pack": "750 ml × 24 bottles", "price": 900, "qty": 4, "total": 3600 }
+    ],
+    "totalCases": 12,
+    "subtotal": 13200,
+    "discountPercent": 3,
+    "discountAmount": 396,
+    "grandTotal": 12804,
+    "notes": "Pre-chilled cans preferred."
+  }
+]

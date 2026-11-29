@@ -1,0 +1,14 @@
+[
+  {
+    "id": "INQ-2026-101",
+    "createdAt": "2026-11-16T10:30:00.000Z",
+    "name": "Kiran George",
+    "shopName": "Green Valley Cool Spot",
+    "phone": "+91 94472 34567",
+    "branchId": "adoor",
+    "type": "visi_cooler_request",
+    "typeLabel": "Free Commercial Visi-Cooler Request",
+    "message": "We have 15 cases daily turnover on KP Road. Looking for single-door visi-cooler dealership.",
+    "status": "contacted"
+  }
+]

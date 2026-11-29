@@ -1,0 +1,14 @@
+[
+  {
+    "id": "QTE-2026-501",
+    "createdAt": "2026-11-16T14:20:00.000Z",
+    "name": "Biju V. Thomas",
+    "event": "Wedding Reception (500 Guests)",
+    "phone": "+91 97451 98765",
+    "branchId": "ranni",
+    "estimatedCases": 35,
+    "selectedCategories": ["soft", "soda", "water"],
+    "estimatedTotal": 14200,
+    "status": "quoted"
+  }
+]

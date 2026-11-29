@@ -1338,15 +1338,20 @@ _Please confirm van dispatch time for order ${order.id}._`;
     });
   });
 
-  // Header quick track shortcut button
-  const headerTrackBtn = $('#headerTrackBtn');
-  if (headerTrackBtn) {
-    headerTrackBtn.addEventListener('click', () => {
-      const trackSec = $('#track');
-      if (trackSec) trackSec.scrollIntoView({ behavior: 'smooth' });
-      if (trackInput) trackInput.focus();
+  // Quick track buttons & navigation shortcuts
+  const trackTriggers = $$('a[href="#track"], #heroTrackBtn, #headerTrackBtn');
+  trackTriggers.forEach(btn => {
+    btn.addEventListener('click', e => {
+      const href = btn.getAttribute('href');
+      if (href === '#track' || btn.id === 'heroTrackBtn' || btn.id === 'headerTrackBtn') {
+        const trackSec = $('#track');
+        if (trackSec) {
+          trackSec.scrollIntoView({ behavior: 'smooth' });
+          if (trackInput) setTimeout(() => trackInput.focus(), 400);
+        }
+      }
     });
-  }
+  });
 
   // --- DISTRIBUTOR ADMIN OPERATIONS PORTAL ---
   const adminModal = $('#adminModal');

@@ -216,101 +216,167 @@
     {
       id: 'mixed-200',
       cat: 'juice',
-      name: 'Mixed Fruit Fizz Sparkling Can',
-      pack: '200 ml × 30 cans',
-      price: 520,
-      tag: 'Popular',
+      name: 'Tropical Fruit Fizz Cans (Chilled)',
+      pack: '250 ml × 30 cans',
+      price: 540,
+      tag: 'Kids favorite',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80',
-      desc: 'Multi-fruit carbonated punch in sleek chilled mini cans. Excellent margin for tourist destinations and hospital canteens.'
+      image: 'https://images.unsplash.com/photo-1581636625402-29b2a704ef13?auto=format&fit=crop&w=600&q=80',
+      desc: 'Effervescent tropical fruit carbonated punch blend chilled on ice. High-turnover party cooler favorite.'
     },
     {
       id: 'energy-250',
       cat: 'energy',
-      name: 'Lightning Energy Drink (Ice Chilled)',
+      name: 'Cold Energy Drink Can',
       pack: '250 ml × 24 cans',
-      price: 1800,
-      tag: 'High margin',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
-      desc: 'Caffeinated taurine sparkling energy booster in chilled slim cans. High turnover among drivers, gym goers & college spots.'
-    },
-    {
-      id: 'energy-red',
-      cat: 'energy',
-      name: 'Red Berry Energy Fizz Can',
-      pack: '250 ml × 24 cans',
-      price: 1950,
-      tag: 'Trending',
+      price: 2280,
+      tag: 'Hot item',
       stock: 'In stock',
       image: 'https://images.unsplash.com/photo-1622543925917-763c34d1a86e?auto=format&fit=crop&w=600&q=80',
-      desc: 'Berry-infused sparkling energy drink. Premium retail margins with guaranteed shelf turnover.'
+      desc: 'High-caffeine taurine formulation for instant alertness. Top mover at night bakeries and fuel station kiosks.'
     },
     {
-      id: 'energy-malt',
+      id: 'energy-pet',
       cat: 'energy',
-      name: 'Dark Chocolate Malt Fizz (Chilled Bottle)',
-      pack: '200 ml × 24 bottles',
-      price: 720,
-      tag: 'Bakery hit',
+      name: 'Red Energy Drink PET',
+      pack: '250 ml × 30 bottles',
+      price: 540,
+      tag: 'Value mover',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1541658016709-82535e94bc69?auto=format&fit=crop&w=600&q=80',
-      desc: 'Decadent chilled chocolate malt carbonated beverage. High retail demand among kids and evening tea-time snackers.'
+      image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
+      desc: 'Pocket-friendly mass-market energy boost in sleek PET bottles. Huge turnover volume across rural routes.'
+    },
+    {
+      id: 'sports-500',
+      cat: 'energy',
+      name: 'Sports Isotonic Sparkling Fizz',
+      pack: '500 ml × 24 bottles',
+      price: 960,
+      tag: 'Electrolyte',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80',
+      desc: 'Sparkling electrolyte rehydration drink for football turf grounds, gym tuck shops, and summer outdoor stalls.'
+    },
+    {
+      id: 'water-500',
+      cat: 'water',
+      name: 'Chilled Sparkling Soda Water 500ml',
+      pack: '500 ml × 24 bottles',
+      price: 140,
+      tag: 'Daily staple',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=600&q=80',
+      desc: 'Crisp, crystal-clear sparkling soda water with punchy effervescence. Fast turnover for cooling refreshments & events.'
+    },
+    {
+      id: 'water-1l',
+      cat: 'water',
+      name: 'Sparkling Mineral Soda Water 1L',
+      pack: '1 L × 12 bottles',
+      price: 110,
+      tag: 'Best seller',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80',
+      desc: '1-Litre chilled sparkling soda water bottles. Essential stock for hotel tables, wayside kiosks, and juice bars.'
+    },
+    {
+      id: 'water-2l',
+      cat: 'water',
+      name: 'Sparkling Soda Water 2L Travel Pack',
+      pack: '2 L × 9 bottles',
+      price: 150,
+      tag: 'Travel pack',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1523362628745-0c100150b504?auto=format&fit=crop&w=600&q=80',
+      desc: 'Large travel sparkling soda bottles with long-lasting fizz. Very popular at highway bypass shops & restaurants.'
+    },
+    {
+      id: 'water-20l',
+      cat: 'water',
+      name: 'Commercial Soda Dispenser Batch',
+      pack: '1 commercial batch crate',
+      price: 45,
+      tag: 'Bulk refill',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=600&q=80',
+      desc: 'Commercial wholesale carbonated soft drink supply crate for marriage caterers, restaurant kitchens, and events.'
     },
     {
       id: 'goli',
-      cat: 'clear',
+      cat: 'soda',
       name: 'Kerala Goli Soda (Marble Bottle)',
       pack: '200 ml × 24 glass bottles',
       price: 240,
-      tag: 'Heritage hit',
+      tag: 'Kerala fav',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
-      desc: 'Traditional marble stopper goli soda with ultra-high fizzy punch. Guaranteed high-margin repeat order for tea shops.'
-    },
-    {
-      id: 'jeera',
-      cat: 'clear',
-      name: 'Spicy Jeera Masala Soda Fizz',
-      pack: '250 ml × 24 PET bottles',
-      price: 380,
-      tag: 'Digestive fave',
-      stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80',
-      desc: 'Authentic digestive cumin & black salt carbonated soda. Essential table order for biryani houses & non-veg eateries.'
+      image: 'https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=600&q=80',
+      desc: 'Vintage Indian codd-neck marble goli soda on crushed ice. Nostalgic fizz punch in classic lemon and paneer flavors.'
     },
     {
       id: 'soda-750',
-      cat: 'mixers',
-      name: 'Extra Carbonated Club Soda (High Fizz)',
+      cat: 'soda',
+      name: 'Extra Fizz Club Soda PET',
       pack: '750 ml × 24 bottles',
-      price: 360,
-      tag: 'High demand',
+      price: 480,
+      tag: 'High carbonation',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1560512823-829485b8bf24?auto=format&fit=crop&w=600&q=80',
-      desc: 'Double carbonated heavy fizz club soda in strong PET bottles. Top volume staple for hotels, clubs, and catering.'
+      image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
+      desc: 'Ultra-carbonated premium club soda with punchy bubbles that hold strong for lemon sodas and cocktail mixers.'
+    },
+    {
+      id: 'lemon-soda',
+      cat: 'soda',
+      name: 'Fresh Lemon Mint Soda',
+      pack: '250 ml × 24 bottles',
+      price: 360,
+      tag: 'Refreshing',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=600&q=80',
+      desc: 'Ready-to-drink fizzy nimbu soda with real lemon juice extract, black salt, and natural mint notes.'
     },
     {
       id: 'tonic',
-      cat: 'mixers',
-      name: 'Sparkling Tonic Water with Quinine',
-      pack: '330 ml × 24 cans',
-      price: 1320,
-      tag: 'Premium mixer',
+      cat: 'soda',
+      name: 'Sparkling Tonic Water Can',
+      pack: '300 ml × 24 cans',
+      price: 1080,
+      tag: 'Mixer',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1608248597359-46219199f36f?auto=format&fit=crop&w=600&q=80',
-      desc: 'Crisp botanical tonic water with natural quinine. Preferred choice for resorts, boutique stays, and lounge bars.'
+      image: 'https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=600&q=80',
+      desc: 'Infused with natural quinine and subtle botanical citrus. Essential mixer for upscale restaurants and clubs.'
     },
     {
-      id: 'ginger',
-      cat: 'mixers',
-      name: 'Ginger Ale Sparkling Cooler Can',
-      pack: '330 ml × 24 cans',
-      price: 1200,
-      tag: 'Classic mixer',
+      id: 'milk-badam',
+      cat: 'dairy',
+      name: 'Vanilla Cream Soda (Chilled Bottle)',
+      pack: '180 ml × 30 bottles',
+      price: 750,
+      tag: 'High margin',
       stock: 'In stock',
-      image: 'https://images.unsplash.com/photo-1551024709-8f23befc6f87?auto=format&fit=crop&w=600&q=80',
-      desc: 'Golden effervescent ginger ale with warm spice undertones. High volume seller for mocktails and fine dining.'
+      image: 'https://images.unsplash.com/photo-1554866585-cd94860890b7?auto=format&fit=crop&w=600&q=80',
+      desc: 'Smooth vanilla-infused sparkling cream soda with rich creamy mouthfeel and delicate sweetness. Huge bakery favorite.'
+    },
+    {
+      id: 'milk-choco',
+      cat: 'dairy',
+      name: 'Dark Chocolate Malt Fizz (Chilled Bottle)',
+      pack: '180 ml × 30 bottles',
+      price: 600,
+      tag: 'Kids favorite',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=600&q=80',
+      desc: 'Carbonated dark chocolate malt soft drink with rich cocoa notes and fizzy kick. Fast mover in colleges and youth hangouts.'
+    },
+    {
+      id: 'buttermilk',
+      cat: 'dairy',
+      name: 'Kerala Spiced Moru Fizz (Chilled Soda)',
+      pack: '200 ml × 24 bottles',
+      price: 360,
+      tag: 'Summer special',
+      stock: 'In stock',
+      image: 'https://images.unsplash.com/photo-1560023907-5f339617ea30?auto=format&fit=crop&w=600&q=80',
+      desc: 'Traditional ginger, green chilli, and curry leaf tempered sparkling spiced coolant. High volume noon orders.'
     }
   ];
 
@@ -484,7 +550,7 @@
     if (headerBranchBadge) headerBranchBadge.textContent = b.badge;
 
     // 2. Mobile nav branch indicator
-    const mobileBranchLabel = $('#mobileBranchLabel');
+    const mobileBranchLabel = $('#mobileBranchLabel') || $('#navBranchName');
     if (mobileBranchLabel) mobileBranchLabel.textContent = `${b.name} (${b.badge})`;
 
     // 3. Hero town selector pills active state
@@ -559,8 +625,10 @@
   }
 
   function renderProducts() {
-    const grid = $('#productsGrid');
+    const grid = $('#products') || $('#productsGrid');
     if (!grid) return;
+
+    const emptyEl = $('#empty');
 
     let filtered = products.filter(p => {
       const matchesCat = activeFilter === 'all' || p.cat === activeFilter;
@@ -574,14 +642,21 @@
     });
 
     if (filtered.length === 0) {
-      grid.innerHTML = `
-        <div class="empty" style="grid-column: 1 / -1; padding: 3rem 1rem;">
-          <p style="font-size: 1.25rem; font-weight: 800; color: var(--color-ink);">No soft drinks found matching "${escapeHtml(searchQuery)}"</p>
-          <p style="color: var(--color-text-muted); margin-top: 6px;">Try clearing search or choosing another category filter.</p>
-        </div>
-      `;
+      if (emptyEl) {
+        emptyEl.hidden = false;
+        grid.innerHTML = '';
+      } else {
+        grid.innerHTML = `
+          <div class="empty" style="grid-column: 1 / -1; padding: 3rem 1rem;">
+            <p style="font-size: 1.25rem; font-weight: 800; color: var(--color-ink);">No soft drinks found matching "${escapeHtml(searchQuery)}"</p>
+            <p style="color: var(--color-text-muted); margin-top: 6px;">Try clearing search or choosing another category filter.</p>
+          </div>
+        `;
+      }
       return;
     }
+
+    if (emptyEl) emptyEl.hidden = true;
 
     grid.innerHTML = filtered.map(p => {
       const qtyInCart = cart.get(p.id) || 0;
@@ -1575,7 +1650,7 @@ _Please confirm van dispatch time for order ${order.id}._`;
   }
 
   // --- CATALOG EVENT DELEGATION (ADD, STEPPER, FILTERS, SEARCH) ---
-  const productsGrid = $('#productsGrid');
+  const productsGrid = $('#products') || $('#productsGrid');
   if (productsGrid) {
     productsGrid.addEventListener('click', e => {
       // Add Button
@@ -1644,7 +1719,7 @@ _Please confirm van dispatch time for order ${order.id}._`;
   });
 
   // Search input
-  const searchInput = $('#drinkSearch');
+  const searchInput = $('#search') || $('#drinkSearch');
   if (searchInput) {
     searchInput.addEventListener('input', () => {
       searchQuery = searchInput.value;

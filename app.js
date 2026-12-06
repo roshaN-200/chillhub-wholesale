@@ -1338,17 +1338,14 @@ _Please confirm van dispatch time for order ${order.id}._`;
     });
   });
 
-  // Quick track buttons & navigation shortcuts
-  const trackTriggers = $$('a[href="#track"], #heroTrackBtn, #headerTrackBtn');
+  // Quick track navigation shortcuts
+  const trackTriggers = $$('a[href="#track"]');
   trackTriggers.forEach(btn => {
-    btn.addEventListener('click', e => {
-      const href = btn.getAttribute('href');
-      if (href === '#track' || btn.id === 'heroTrackBtn' || btn.id === 'headerTrackBtn') {
-        const trackSec = $('#track');
-        if (trackSec) {
-          trackSec.scrollIntoView({ behavior: 'smooth' });
-          if (trackInput) setTimeout(() => trackInput.focus(), 400);
-        }
+    btn.addEventListener('click', () => {
+      const trackSec = $('#track');
+      if (trackSec) {
+        trackSec.scrollIntoView({ behavior: 'smooth' });
+        if (trackInput) setTimeout(() => trackInput.focus(), 400);
       }
     });
   });

@@ -128,9 +128,24 @@ async function runTests() {
     const metrics = await request('GET', '/api/admin/metrics');
     assert(metrics.status === 200 && metrics.data.metrics.totalOrders >= 3, `GET /api/admin/metrics calculates live orders (${metrics.data.metrics.totalOrders}) and revenue (₹${metrics.data.metrics.totalRevenue})`);
 
-    // 10. Static page load
+    // 10. Static page & sub-page loads
     const page = await request('GET', '/');
     assert(page.status === 200 && page.text.includes('ChillHub Wholesale'), 'GET / serves frontend index.html');
+
+    const subPages = [
+      { path: '/catalog.html', marker: 'Cold Soft Drinks Wholesale Catalog' },
+      { path: '/track.html', marker: 'Live Wholesale Order Tracking' },
+      { path: '/pricing.html', marker: 'Wholesale Pricing &amp; Margin Calculator' },
+      { path: '/routes.html', marker: 'Pathanamthitta Delivery Routes' },
+      { path: '/dealership.html', marker: 'Free Visi-Coolers' },
+      { path: '/admin.html', marker: 'Distributor Operations Portal' },
+      { path: '/track', marker: 'Live Wholesale Order Tracking' }
+    ];
+
+    for (const sp of subPages) {
+      const res = await request('GET', sp.path);
+      assert(res.status === 200 && res.text && res.text.includes(sp.marker), `GET ${sp.path} serves dedicated sub-page`);
+    }
 
     console.log(`\n========================================`);
     console.log(`TEST RESULTS: ${passed} / ${total} PASSED`);

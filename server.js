@@ -70,8 +70,12 @@ function serveStatic(req, res, pathname) {
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      // Fallback for SPA routing to index.html if requested
       if (!path.extname(pathname)) {
+        const htmlCandidate = pathname.replace(/\/+$/, '') + '.html';
+        const htmlFullPath = path.join(__dirname, htmlCandidate.replace(/^\/+/, ''));
+        if (fs.existsSync(htmlFullPath) && fs.statSync(htmlFullPath).isFile()) {
+          return serveStatic(req, res, htmlCandidate);
+        }
         return serveStatic(req, res, '/index.html');
       }
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });

@@ -559,6 +559,10 @@
     });
 
     // 4. Delivery & Logistics Section Info
+    const deliveryBranchTitle = $('#deliveryBranchTitle');
+    const deliveryLead = $('#deliveryLead');
+    const deliveryAddress = $('#deliveryAddress');
+    const deliveryHours = $('#deliveryHours');
     const selectedBranchName = $('#selectedBranchName');
     const selectedBranchTagline = $('#selectedBranchTagline');
     const selectedBranchArea = $('#selectedBranchArea');
@@ -567,6 +571,10 @@
     const selectedBranchPhone = $('#selectedBranchPhone');
     const selectedBranchDelivery = $('#selectedBranchDelivery');
 
+    if (deliveryBranchTitle) deliveryBranchTitle.textContent = `${b.name} — Route Fleet`;
+    if (deliveryLead) deliveryLead.textContent = b.deliveryInfo;
+    if (deliveryAddress) deliveryAddress.textContent = b.address;
+    if (deliveryHours) deliveryHours.textContent = b.hours;
     if (selectedBranchName) selectedBranchName.textContent = b.name;
     if (selectedBranchTagline) selectedBranchTagline.textContent = b.tagline;
     if (selectedBranchArea) selectedBranchArea.textContent = b.area;
@@ -589,6 +597,32 @@
           </div>
           <em>${escapeHtml(r.time)}</em>
         </li>
+      `).join('');
+    }
+
+    // 5b. Render Hub Directory Grid on routes.html if present
+    const allHubsGrid = $('#allHubsGrid');
+    if (allHubsGrid) {
+      allHubsGrid.innerHTML = BRANCHES.map(br => `
+        <article class="branch-card ${br.id === b.id ? 'is-active' : ''}" data-hub-card="${br.id}">
+          <div class="branch-card__head">
+            <div>
+              <span class="branch-badge">${escapeHtml(br.badge)}</span>
+              <h3 class="branch-card__title">${escapeHtml(br.name)}</h3>
+              <p class="branch-card__area">${escapeHtml(br.area)}</p>
+            </div>
+            <span class="branch-check" aria-hidden="true">✓</span>
+          </div>
+          <p class="branch-card__address">📍 ${escapeHtml(br.address)}</p>
+          <p class="branch-card__meta">⏰ ${escapeHtml(br.hours)}</p>
+          <p class="branch-card__meta">🚚 ${escapeHtml(br.deliveryInfo)}</p>
+          <div class="branch-card__foot">
+            <a href="tel:${br.phone.replace(/[\s-]/g, '')}" class="branch-phone">${escapeHtml(br.phone)}</a>
+            <button type="button" class="btn ${br.id === b.id ? 'btn--outline' : 'btn--primary'} btn--sm" data-switch-hub="${br.id}">
+              ${br.id === b.id ? '✓ Active Hub' : 'Set Active Hub'}
+            </button>
+          </div>
+        </article>
       `).join('');
     }
 
@@ -658,7 +692,10 @@
 
     if (emptyEl) emptyEl.hidden = true;
 
-    grid.innerHTML = filtered.map(p => {
+    const maxItems = parseInt(grid.dataset.limit || '0', 10);
+    const itemsToRender = maxItems > 0 ? filtered.slice(0, maxItems) : filtered;
+
+    grid.innerHTML = itemsToRender.map(p => {
       const qtyInCart = cart.get(p.id) || 0;
       const countMatch = p.pack.match(/×\s*(\d+)/);
       const unitsPerCase = countMatch ? parseInt(countMatch[1], 10) : 24;
@@ -1119,12 +1156,12 @@ _Please confirm van dispatch time for order ${order.id}._`;
         closeSuccessModal();
         const trackSection = $('#track');
         const trackInput = $('#trackInput');
-        if (trackSection) {
+        if (trackSection && trackInput) {
           trackSection.scrollIntoView({ behavior: 'smooth' });
-        }
-        if (trackInput) {
           trackInput.value = order.id;
           trackOrder(order.id);
+        } else {
+          window.location.href = `track.html?id=${encodeURIComponent(order.id)}`;
         }
       };
     }
@@ -1423,13 +1460,17 @@ _Please confirm van dispatch time for order ${order.id}._`;
       }
     } catch (e) {}
 
-    // Merge with local orders
+    // Merge with local orders & local dealer applications
     try {
       const localOrders = JSON.parse(localStorage.getItem('chillhub_local_orders') || '[]');
       localOrders.forEach(lo => {
         if (!orders.some(o => o.id === lo.id)) {
           orders.unshift(lo);
         }
+      });
+      const localDealers = JSON.parse(localStorage.getItem('chillhub_local_dealers') || '[]');
+      localDealers.forEach(ld => {
+        dealers.unshift(ld);
       });
     } catch (e) {}
 
@@ -1546,10 +1587,12 @@ _Please confirm van dispatch time for order ${order.id}._`;
       const id = btn.dataset.quickTrack;
       closeAdminPortal();
       const trackSec = $('#track');
-      if (trackSec) trackSec.scrollIntoView({ behavior: 'smooth' });
-      if (trackInput) {
+      if (trackSec && trackInput) {
+        trackSec.scrollIntoView({ behavior: 'smooth' });
         trackInput.value = id;
         trackOrder(id);
+      } else {
+        window.location.href = `track.html?id=${encodeURIComponent(id)}`;
       }
     });
   }
@@ -1583,7 +1626,7 @@ _Please confirm van dispatch time for order ${order.id}._`;
       }
 
       try {
-        await apiRequest('/api/contact', {
+        await apiRequest('/api/dealers', {
           method: 'POST',
           body: JSON.stringify({ name, shopName, phone, branchId, type, message })
         });
@@ -1594,6 +1637,19 @@ _Please confirm van dispatch time for order ${order.id}._`;
         dealerForm.reset();
         toast('Dealership request submitted successfully!');
       } catch (err) {
+        try {
+          const localDealers = JSON.parse(localStorage.getItem('chillhub_local_dealers') || '[]');
+          localDealers.unshift({
+            created_at: new Date().toISOString(),
+            name,
+            shop_name: shopName,
+            phone,
+            branch_id: branchId,
+            type,
+            message
+          });
+          localStorage.setItem('chillhub_local_dealers', JSON.stringify(localDealers));
+        } catch (e) {}
         if (dealerFormStatus) {
           dealerFormStatus.textContent = '✓ Dealership request received (Offline mode recorded). We will contact you soon.';
           dealerFormStatus.className = 'form__status ok';
@@ -1883,51 +1939,67 @@ _Please confirm van dispatch time for order ${order.id}._`;
     });
   }
 
+  // --- HUB DIRECTORY DELEGATION (routes.html) ---
+  const allHubsGridEl = $('#allHubsGrid');
+  if (allHubsGridEl) {
+    allHubsGridEl.addEventListener('click', e => {
+      const btn = e.target.closest('[data-switch-hub]');
+      if (btn && btn.dataset.switchHub) {
+        setBranch(btn.dataset.switchHub);
+      }
+    });
+  }
+
   // --- INTERACTIVE RETAIL PROFIT & SAVINGS CALCULATOR ---
-  const calcSlider = $('#calcCasesSlider');
-  const calcCasesVal = $('#calcCasesVal');
-  const calcMonthlyVal = $('#calcMonthlyVal');
-  const calcDiscountTier = $('#calcDiscountTier');
+  const calcSlider = $('#calcSlider') || $('#calcCasesSlider');
+  const calcCasesLabel = $('#calcCasesLabel') || $('#calcCasesVal');
+  const calcProfit = $('#calcProfit') || $('#calcMonthlyVal');
+  const calcBreakdown = $('#calcBreakdown');
+  const calcTierBadge = $('#calcTierBadge') || $('#calcDiscountTier');
   const calcPerksList = $('#calcPerksList');
+  const calcOrderBtn = $('#calcOrderBtn');
   const calcWaBtn = $('#calcWaBtn');
+  const planEventBtn = $('#planEventBtn');
 
   function updateCalculator() {
     if (!calcSlider) return;
     const weeklyCases = +calcSlider.value;
-    if (calcCasesVal) calcCasesVal.textContent = `${weeklyCases} cases / week`;
+    if (calcCasesLabel) calcCasesLabel.textContent = `${weeklyCases} cases / week`;
 
     const monthlyCases = weeklyCases * 4;
-    let savingsPerCase = 35;
-    let tierLabel = 'Standard Route Rate';
+    let marginPerCase = 180;
+    let tierLabel = 'Standard Route Rate (5+ cases)';
     let perksHtml = `
+      <li>✓ Standard wholesale distributor case rate</li>
       <li>✓ Free morning door delivery on route</li>
-      <li>✓ 100% instant bottle breakage cover</li>
-      <li>✓ Mix any brands in every case</li>
+      <li>✓ 100% instant bottle breakage replacement</li>
+      <li>✓ Mix any soft drink brands in every case</li>
     `;
 
-    if (weeklyCases >= 40) {
-      savingsPerCase = 65;
-      tierLabel = 'Tier 3 Event / Sub-Dealer (5% OFF)';
+    if (weeklyCases >= 50) {
+      marginPerCase = 215;
+      tierLabel = '★ 5% Super Bulk / Event Tier Unlocked';
       perksHtml = `
-        <li>✓ Extra 5% wholesale bulk rebate</li>
+        <li>✓ Extra 5% wholesale bulk case rebate</li>
         <li>✓ Free double-door commercial visi-cooler</li>
         <li>✓ 14-day revolving credit line</li>
-        <li>✓ Dedicated festival/wedding delivery van</li>
+        <li>✓ Dedicated festival / catering delivery van</li>
       `;
-    } else if (weeklyCases >= 15) {
-      savingsPerCase = 48;
-      tierLabel = 'Tier 2 Bulk Buyer (Extra 3% OFF)';
+    } else if (weeklyCases >= 20) {
+      marginPerCase = 195;
+      tierLabel = '★ 3% Bulk Tier Unlocked';
       perksHtml = `
-        <li>✓ Extra 3% bulk case discount</li>
+        <li>✓ Extra 3–5% bulk case discount</li>
         <li>✓ Free single-door visi-cooler eligibility</li>
         <li>✓ Priority 2-hour morning dispatch</li>
         <li>✓ Weekly credit settlement terms</li>
       `;
     }
 
-    const estimatedSavings = monthlyCases * savingsPerCase;
-    if (calcMonthlyVal) calcMonthlyVal.textContent = fmt(estimatedSavings);
-    if (calcDiscountTier) calcDiscountTier.textContent = tierLabel;
+    const estimatedMonthlyProfit = monthlyCases * marginPerCase;
+    if (calcProfit) calcProfit.textContent = fmt(estimatedMonthlyProfit);
+    if (calcBreakdown) calcBreakdown.textContent = `Based on ₹${marginPerCase} retail margin per case across ${monthlyCases} cases / month`;
+    if (calcTierBadge) calcTierBadge.textContent = tierLabel;
     if (calcPerksList) calcPerksList.innerHTML = perksHtml;
 
     if (calcWaBtn) {
@@ -1940,6 +2012,16 @@ _Please confirm van dispatch time for order ${order.id}._`;
   if (calcSlider) {
     calcSlider.addEventListener('input', updateCalculator);
     updateCalculator();
+  }
+  if (calcOrderBtn) {
+    calcOrderBtn.addEventListener('click', () => {
+      window.location.href = 'catalog.html';
+    });
+  }
+  if (planEventBtn) {
+    planEventBtn.addEventListener('click', () => {
+      window.location.href = 'dealership.html#event-quote';
+    });
   }
 
   // --- MOBILE HAMBURGER MENU ---
@@ -2015,10 +2097,37 @@ _Please confirm van dispatch time for order ${order.id}._`;
     }
   }
 
+  // Read deep-link URL params for sub-pages (catalog.html?cat=..., track.html?id=...)
+  const urlParams = new URLSearchParams(window.location.search);
+  const paramCat = urlParams.get('cat');
+  if (paramCat && filterBtns.length) {
+    const matchBtn = Array.from(filterBtns).find(b => b.dataset.filter === paramCat);
+    if (matchBtn) {
+      filterBtns.forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      matchBtn.classList.add('active');
+      matchBtn.setAttribute('aria-selected', 'true');
+      activeFilter = paramCat;
+    }
+  }
+
   renderBranchUI();
   loadProductsFromBackend();
   checkBackendHealth();
   updateCart(false);
+
+  const paramOrderId = urlParams.get('id');
+  if (paramOrderId && trackInput && trackResult) {
+    trackInput.value = paramOrderId;
+    trackOrder(paramOrderId);
+  }
+
+  // Auto-load Admin Portal data when viewing standalone admin.html
+  if ($('#adminOrdersBody') && !$('#adminModal')) {
+    loadAdminData();
+  }
 
   // Expose global for debugging
   window.ChillHub = {
@@ -2029,6 +2138,7 @@ _Please confirm van dispatch time for order ${order.id}._`;
     cart,
     trackOrder,
     openCheckout,
-    openAdminPortal
+    openAdminPortal,
+    loadAdminData
   };
 })();

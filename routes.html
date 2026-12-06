@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Delivery Routes &amp; Taluk Hubs — ChillHub Wholesale Pathanamthitta</title>
+  <meta name="description" content="Check Pathanamthitta district delivery routes, morning 6:30 AM dispatch timetables, and sub-district hub locations.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+
+  <header class="header" id="top">
+    <div class="container header__inner">
+      <a href="index.html" class="brand" aria-label="ChillHub Wholesale Soft Drinks Home">
+        <img src="logo.svg" alt="ChillHub Wholesale Drinks Logo" class="brand__logo" width="165" height="35">
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Primary Navigation">
+        <div class="nav-mobile-hub" id="navMobileHub">
+          <span class="nav-mobile-hub__label">Delivery Hub:</span>
+          <button class="nav-mobile-hub__btn" data-action="open-branch-modal" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span id="navBranchName">Pathanamthitta</span> ▾
+          </button>
+        </div>
+
+        <a href="catalog.html">Catalog</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="routes.html" class="active">Routes</a>
+        <a href="track.html">Track Order</a>
+        <a href="dealership.html">Dealership</a>
+      </nav>
+
+      <div class="header__actions">
+        <button class="branch-pill" id="headerBranchBtn" data-action="open-branch-modal" aria-label="Select delivery sub-district branch" title="Click to switch delivery branch">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--color-primary); flex-shrink: 0;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span class="branch-pill__name" id="headerBranchName">Pathanamthitta</span>
+          <span class="sr-only" id="headerBranchBadge">Main Warehouse</span>
+          <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <button class="cart-btn" id="cartBtn" aria-label="Open wholesale order list">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7h18l-2 12H5L3 7z"/>
+            <path d="M8 7V5a4 4 0 0 1 8 0v2"/>
+          </svg>
+          <span class="cart-btn__text">Cart</span>
+          <b class="cart-count" id="cartCount">0</b>
+        </button>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <div class="page-hero__top">
+          <div>
+            <div class="page-hero__breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Routes &amp; Hubs</span></div>
+            <h1 class="page-hero__title">Pathanamthitta Delivery Routes &amp; Hubs</h1>
+            <p class="page-hero__lead">Switch between our 5 Taluk hubs to inspect morning &amp; afternoon route schedules, depot addresses, and direct dispatch contacts.</p>
+          </div>
+          <span class="page-hero__badge">🚐 Daily 6:30 AM &amp; 2:00 PM Vans</span>
+        </div>
+      </div>
+    </section>
+
+    <nav class="town-bar" aria-label="Quick Delivery Hub Selector">
+      <div class="container town-bar__inner">
+        <span class="town-bar__label">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Select Route Hub:
+        </span>
+        <div class="town-bar__pills" id="townPillsContainer">
+          <button type="button" class="quick-hub-pill is-active" data-hub-id="pathanamthitta">📍 Pathanamthitta Central</button>
+          <button type="button" class="quick-hub-pill" data-hub-id="thiruvalla">📍 Thiruvalla (MC Road)</button>
+          <button type="button" class="quick-hub-pill" data-hub-id="adoor">📍 Adoor (Central Bypass)</button>
+          <button type="button" class="quick-hub-pill" data-hub-id="ranni">📍 Ranni (Highland)</button>
+          <button type="button" class="quick-hub-pill" data-hub-id="konni">📍 Konni &amp; Mallappally</button>
+        </div>
+      </div>
+    </nav>
+
+    <section class="section" id="delivery">
+      <div class="container delivery">
+        <div>
+          <p class="eyebrow">Active Hub Fleet</p>
+          <h2 class="section__title" id="deliveryBranchTitle">Pathanamthitta (Central Hub) — Route Fleet</h2>
+          <p class="section__lead" id="deliveryLead">Early morning van fleet leaves 6:30 AM &amp; 2:00 PM. Same-day delivery within 25 km.</p>
+
+          <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 10px;">
+            <button type="button" class="btn btn--outline btn--sm" data-action="open-branch-modal">
+              Switch Sub-District Branch ⇄
+            </button>
+            <a href="catalog.html" class="btn btn--primary btn--sm">Order for This Route ➔</a>
+          </div>
+
+          <dl class="hours">
+            <div>
+              <dt>Branch Location &amp; Warehouse</dt>
+              <dd id="deliveryAddress">Ring Road, Near KSRTC &amp; Private Bus Stand, Pathanamthitta, Kerala 689645</dd>
+            </div>
+            <div>
+              <dt>Depot Dispatch Hours</dt>
+              <dd id="deliveryHours">Mon–Sat: 6:00 AM – 9:00 PM | Sun: 8:00 AM – 1:00 PM</dd>
+            </div>
+            <div>
+              <dt>Direct Depot Desk Phone</dt>
+              <dd><a id="selectedBranchPhone" href="tel:+919447050905" style="color: var(--color-accent); text-decoration: none;">+91 94470 50905</a></dd>
+            </div>
+          </dl>
+        </div>
+
+        <div>
+          <h3 style="font-size: 1.15rem; margin-bottom: 0.85rem; font-weight: 800;">Today's Active Delivery Routes</h3>
+          <ul class="routes" id="routesList" aria-label="Branch delivery coverage"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tint">
+      <div class="container">
+        <div class="section__head">
+          <p class="eyebrow">All 5 Pathanamthitta District Depots</p>
+          <h2 class="section__title">Choose your nearest wholesale dispatch hub.</h2>
+          <p class="section__lead">Every hub stocks chilled cases of colas, citrus drinks, fruit fizzes, energy cans, club soda, and water.</p>
+        </div>
+        <div class="hub-directory-grid" id="allHubsGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand-wrap">
+        <a href="index.html" aria-label="ChillHub Wholesale Home">
+          <img src="logo.svg" alt="ChillHub Wholesale Drinks Logo" class="brand__logo brand__logo--foot" width="200" height="44" style="filter: brightness(0) invert(1); margin-bottom: 0.75rem;">
+        </a>
+        <p>Authorized wholesale distributor for cool soft drinks, sparkling fruit fizzes, energy cans, club soda, and refreshing beverages across Pathanamthitta, Thiruvalla, Adoor, Ranni, Konni, and Mallappally sub-districts.</p>
+        <div style="margin-top: 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: 12px;">
+          <a href="admin.html" class="admin-pill-btn" style="text-decoration: none;">⚙️ Distributor Admin Portal</a>
+          <span class="db-status-badge" id="footerDbBadge"><span class="live-dot" aria-hidden="true"></span> SQLite 3 Database: Active (WAL Mode)</span>
+        </div>
+      </div>
+      <nav aria-label="Footer Navigation">
+        <a href="index.html">Home</a>
+        <a href="catalog.html">Catalog</a>
+        <a href="pricing.html">Pricing &amp; Calculator</a>
+        <a href="routes.html">Routes &amp; Hubs</a>
+        <a href="track.html">Track Order</a>
+        <a href="dealership.html">Free Visi-Cooler</a>
+      </nav>
+      <p class="footer__copy">© 2026 ChillHub Wholesale Drinks Pathanamthitta. All registered brand names and beverage trademarks belong to their respective manufacturers.</p>
+    </div>
+  </footer>
+
+  <!-- SHARED MODALS & DRAWER -->
+  <div class="modal-backdrop" id="branchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalBranchTitle">
+    <div class="modal-card modal-card--lg">
+      <div class="modal-card__head">
+        <div><h2 id="modalBranchTitle">Select Your Sub-District Branch</h2><p style="font-size: 0.85rem; color: var(--color-text-muted); margin-top: 2px;">Orders, routes, and phone numbers will adapt to your selected Pathanamthitta hub.</p></div>
+        <button class="icon-btn" id="closeBranchModal" aria-label="Close branch selection dialog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-card__body"><div class="branch-cards-grid" id="branchCardsContainer"></div></div>
+    </div>
+  </div>
+
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Wholesale Order List" aria-hidden="true">
+    <div class="drawer__head">
+      <div><h2>Your Order List</h2><span style="font-size: 0.75rem; color: var(--color-text-muted);">Wholesale cases selected for delivery</span></div>
+      <button class="icon-btn" id="closeDrawer" aria-label="Close order list"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="drawer__branch-banner"><span>📍 Dispatch Hub: <strong id="drawerBranchLabel">Pathanamthitta (Central Hub)</strong></span><button type="button" data-action="open-branch-modal">Change ⇄</button></div>
+    <ul class="drawer__items" id="drawerItems"></ul>
+    <p class="drawer__empty" id="drawerEmpty">No cases added yet. Browse the catalog and add chilled drinks.</p>
+    <div class="drawer-progress"><div class="progress-track"><div class="progress-fill" id="tierProgressBar"></div></div><p class="drawer__tier" id="tierNote">Add 5 cases to unlock route delivery.</p></div>
+    <div class="drawer__foot">
+      <div class="drawer__total"><span>Total Quantity:</span><b id="totalCases">0 cases</b></div>
+      <div class="drawer__total"><span>Subtotal:</span><span id="drawerSubtotal">₹0</span></div>
+      <div class="drawer__total" id="drawerDiscountRow" style="display: none; color: #16a34a;"><span>Tier Volume Discount:</span><b id="drawerDiscount">-₹0</b></div>
+      <div class="drawer__total drawer__total--grand"><span>Estimated Total:</span><b id="totalValue">₹0</b></div>
+      <button type="button" class="btn btn--primary btn--block" id="openCheckoutModalBtn">Proceed to Checkout &amp; Dispatch ➔</button>
+      <a class="btn btn--outline btn--block" id="sendWa" href="#" target="_blank" rel="noopener" style="margin-top: 8px;">Direct WhatsApp Order</a>
+      <button class="btn btn--text" id="clearCart">Clear order list</button>
+    </div>
+  </aside>
+
+  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
+    <div class="modal-card">
+      <div class="modal-card__head">
+        <div><h2 id="checkoutModalTitle">Confirm Wholesale Order Dispatch</h2><p style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 2px;">Your order will be routed to your sub-district dispatcher and assigned a tracking ID.</p></div>
+        <button class="icon-btn" id="closeCheckoutModal" aria-label="Close checkout modal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-card__body">
+        <div class="order-summary-box">
+          <div class="summary-line"><span>Dispatch Hub:</span><strong id="chkBranchName">Pathanamthitta Central</strong></div>
+          <div class="summary-line"><span>Total Cases:</span><strong id="chkTotalCases">0 cases</strong></div>
+          <div class="summary-line"><span>Grand Total:</span><b id="chkGrandTotal" style="color: var(--color-primary); font-size: 1.15rem;">₹0</b></div>
+        </div>
+        <form class="checkout-form" id="checkoutForm" novalidate>
+          <div class="form__row">
+            <label>Shop / Bakery Name *<input name="shopName" id="chkShopName" required placeholder="e.g. Annapoorna Bakers"></label>
+            <label>Contact Person *<input name="contactPerson" id="chkContactPerson" required placeholder="e.g. Suresh Kumar"></label>
+          </div>
+          <div class="form__row">
+            <label>Mobile / WhatsApp Number *<input name="phone" id="chkPhone" type="tel" required placeholder="10-digit mobile number"></label>
+            <label>Delivery Route Hub *<select name="branchId" id="chkBranchSelect"></select></label>
+          </div>
+          <label>Shop Delivery Address &amp; Landmark *<input name="address" id="chkAddress" required placeholder="Street, Building, Landmark, Town"></label>
+          <div class="form__row">
+            <label>Preferred Route Slot<select name="deliverySlot" id="chkSlot"><option value="morning">Morning Route (6:30 AM – 9:00 AM)</option><option value="afternoon">Afternoon Express (1:30 PM – 4:00 PM)</option></select></label>
+            <label>Payment Method<select name="paymentMethod" id="chkPayment"><option value="cod">Cash on Route Delivery</option><option value="upi">UPI on Unloading (GPay/PhonePe)</option><option value="credit">Weekly Store Credit (Approved Accounts)</option></select></label>
+          </div>
+          <label>Special Route Instructions (Optional)<textarea name="notes" id="chkNotes" rows="2" placeholder="e.g. Unload at side gate, crates in return"></textarea></label>
+          <button class="btn btn--primary btn--block btn--lg" type="submit" id="submitOrderBtn">Confirm &amp; Place Wholesale Order ➔</button>
+          <div class="form__status" id="chkStatus" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="successModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="modal-card modal-card--sm text-center">
+      <div class="modal-card__body" style="padding-top: 2rem;">
+        <div class="success-icon">✓</div>
+        <h2 id="successTitle" style="margin-top: 1rem;">Order Confirmed!</h2>
+        <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: 4px;">Assigned to your local sub-district route dispatcher.</p>
+        <div class="order-id-badge" id="successOrderId">CH-PTA-0000</div>
+        <p style="font-size: 0.85rem; color: #436360; margin-top: 0.75rem;" id="successHubInfo">Dispatched from: <strong>Pathanamthitta Central Depot</strong></p>
+        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 1.5rem;">
+          <a class="btn btn--primary btn--block" id="successWaBtn" href="#" target="_blank" rel="noopener">Open WhatsApp Receipt Confirmation ➔</a>
+          <button type="button" class="btn btn--outline btn--block" id="successTrackBtn">Track Order Live Now</button>
+          <button type="button" class="btn btn--text" id="closeSuccessModalBtn">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

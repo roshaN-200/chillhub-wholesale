@@ -345,6 +345,42 @@ const server = http.createServer(async (req, res) => {
       params.push(Math.min(100, Math.max(1, parseInt(limit, 10))));
 
       const orders = await db.query(sql, params);
+      if (orders.length > 0) {
+        const orderIds = orders.map(o => o.id);
+        const placeholders = orderIds.map(() => '?').join(',');
+        const allItems = await db.query(`SELECT * FROM order_items WHERE order_id IN (${placeholders})`, orderIds);
+        const allTimeline = await db.query(`SELECT * FROM order_timeline WHERE order_id IN (${placeholders}) ORDER BY step_order ASC`, orderIds);
+
+        const itemsByOrder = new Map();
+        for (const it of allItems) {
+          if (!itemsByOrder.has(it.order_id)) itemsByOrder.set(it.order_id, []);
+          itemsByOrder.get(it.order_id).push({
+            id: it.product_id,
+            name: it.product_name,
+            pack: it.pack,
+            price: it.price,
+            qty: it.qty,
+            total: it.total
+          });
+        }
+
+        const timelineByOrder = new Map();
+        for (const tl of allTimeline) {
+          if (!timelineByOrder.has(tl.order_id)) timelineByOrder.set(tl.order_id, []);
+          timelineByOrder.get(tl.order_id).push({
+            status: tl.status,
+            title: tl.title,
+            time: tl.time,
+            done: Boolean(tl.done)
+          });
+        }
+
+        for (const o of orders) {
+          o.items = itemsByOrder.get(o.id) || [];
+          o.timeline = timelineByOrder.get(o.id) || [];
+        }
+      }
+
       return sendJson(res, 200, { count: orders.length, orders });
     }
 
@@ -499,7 +535,7 @@ const server = http.createServer(async (req, res) => {
 
       const now = new Date().toISOString();
       const result = await db.run(`
-        INSERT INTO quotes (created_at, event_type, guest_count, cases_estimated, delivery_date, branch_id, contactPerson, phone, estimated_total)
+        INSERT INTO quotes (created_at, event_type, guest_count, cases_estimated, delivery_date, branch_id, contact_person, phone, estimated_total)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
       `, [now, eventType, guestCount, casesEstimated, deliveryDate, branchId, contactPerson, phone, estimatedTotal]);
 
@@ -512,6 +548,12 @@ const server = http.createServer(async (req, res) => {
       });
     }
 
+    // 10b. GET /api/quotes (List all customer Event & Bulk Quotes)
+    if (pathname === '/api/quotes' && method === 'GET') {
+      const quotes = await db.query('SELECT * FROM quotes ORDER BY created_at DESC');
+      return sendJson(res, 200, { count: quotes.length, quotes });
+    }
+
     // 11. GET /api/admin/metrics (Live Fleet & Business Analytics)
     if (pathname === '/api/admin/metrics' && method === 'GET') {
       const totalOrdersRow = await db.get('SELECT COUNT(*) as count FROM orders');
@@ -519,6 +561,7 @@ const server = http.createServer(async (req, res) => {
       const activeDispatchesRow = await db.get('SELECT COUNT(*) as count FROM orders WHERE status IN ("confirmed", "packed", "out_for_delivery")');
       const totalRevenueRow = await db.get('SELECT COALESCE(SUM(grand_total), 0) as total FROM orders');
       const dealerCountRow = await db.get('SELECT COUNT(*) as count FROM dealers');
+      const quotesCountRow = await db.get('SELECT COUNT(*) as count FROM quotes');
       const topProducts = await db.query(`
         SELECT product_name, SUM(qty) as total_cases, SUM(total) as total_value
         FROM order_items
@@ -535,6 +578,7 @@ const server = http.createServer(async (req, res) => {
           activeDispatches: activeDispatchesRow.count,
           totalRevenue: totalRevenueRow.total,
           dealerApplications: dealerCountRow.count,
+          quotesCount: quotesCountRow.count,
           topProducts
         }
       });

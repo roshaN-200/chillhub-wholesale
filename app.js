@@ -915,13 +915,102 @@ _Please confirm stock and dispatch van departure time._`;
       }
     }
 
-    // Checkout modal summary fields
+    // Checkout modal & dedicated Cart Page summary fields
     const chkBranchName = $('#chkBranchName');
     const chkTotalCases = $('#chkTotalCases');
     const chkGrandTotal = $('#chkGrandTotal');
     if (chkBranchName) chkBranchName.textContent = getBranch().name;
     if (chkTotalCases) chkTotalCases.textContent = `${totalCases} case${totalCases !== 1 ? 's' : ''}`;
     if (chkGrandTotal) chkGrandTotal.textContent = fmt(grandTotal);
+
+    const cartPageBranchLabel = $('#cartPageBranchLabel');
+    const cartPageCases = $('#cartPageCases');
+    const cartPageSubtotal = $('#cartPageSubtotal');
+    const cartPageDiscountRow = $('#cartPageDiscountRow');
+    const cartPageDiscount = $('#cartPageDiscount');
+    const cartPageTotal = $('#cartPageTotal');
+    const cartPageTierBar = $('#cartPageTierBar');
+    const cartPageTierNote = $('#cartPageTierNote');
+    const cartPageItems = $('#cartPageItems');
+    const cartPageEmpty = $('#cartPageEmpty');
+    const cartPageWaBtn = $('#cartPageWaBtn');
+
+    if (cartPageBranchLabel) cartPageBranchLabel.textContent = getBranch().name;
+    if (cartPageCases) cartPageCases.textContent = `${totalCases} case${totalCases !== 1 ? 's' : ''}`;
+    if (cartPageSubtotal) cartPageSubtotal.textContent = fmt(subtotal);
+    if (cartPageTotal) cartPageTotal.textContent = fmt(grandTotal);
+    if (cartPageDiscountRow && cartPageDiscount) {
+      if (discountAmount > 0) {
+        cartPageDiscountRow.style.display = 'flex';
+        cartPageDiscount.textContent = `-${fmt(discountAmount)} (${discountPercent}% OFF)`;
+      } else {
+        cartPageDiscountRow.style.display = 'none';
+      }
+    }
+    if (cartPageTierBar && tierProgressBar) cartPageTierBar.style.width = tierProgressBar.style.width;
+    if (cartPageTierNote && tierNote) cartPageTierNote.innerHTML = tierNote.innerHTML;
+    if (cartPageTierBar && !tierProgressBar) {
+      if (totalCases >= 100) {
+        cartPageTierBar.style.width = '100%';
+        if (cartPageTierNote) cartPageTierNote.innerHTML = '<strong>★ Tier 3 Unlocked!</strong> 5% wholesale rebate + free cooler placement eligibility.';
+      } else if (totalCases >= 25) {
+        cartPageTierBar.style.width = `${Math.min(100, (totalCases / 100) * 100)}%`;
+        if (cartPageTierNote) cartPageTierNote.innerHTML = `<strong>✓ Tier 2 Active (3% OFF)!</strong> Add ${100 - totalCases} more cases for 5% rebate.`;
+      } else if (totalCases >= 5) {
+        cartPageTierBar.style.width = `${(totalCases / 25) * 60}%`;
+        if (cartPageTierNote) cartPageTierNote.innerHTML = `Route delivery unlocked! Add <strong>${25 - totalCases} more case${25 - totalCases > 1 ? 's' : ''}</strong> for 3% bulk discount.`;
+      } else if (totalCases > 0) {
+        cartPageTierBar.style.width = `${(totalCases / 5) * 20}%`;
+        if (cartPageTierNote) cartPageTierNote.innerHTML = `Add <strong>${5 - totalCases} more case${5 - totalCases > 1 ? 's' : ''}</strong> for door-step route van delivery.`;
+      } else {
+        cartPageTierBar.style.width = '0%';
+        if (cartPageTierNote) cartPageTierNote.textContent = 'Add 5 cases to unlock scheduled route van delivery.';
+      }
+    }
+
+    if (cartPageItems) {
+      if (items.length === 0) {
+        if (cartPageEmpty) cartPageEmpty.hidden = false;
+        cartPageItems.innerHTML = '';
+      } else {
+        if (cartPageEmpty) cartPageEmpty.hidden = true;
+        cartPageItems.innerHTML = items.map(({ p, qty, total }) => `
+          <li class="cart-page-item" data-cart-item="${p.id}">
+            <img src="${p.image}" alt="${escapeHtml(p.name)}" class="cart-page-item__thumb">
+            <div class="cart-page-item__info">
+              <h4 class="cart-page-item__title">${escapeHtml(p.name)}</h4>
+              <p class="cart-page-item__meta">${escapeHtml(p.pack)} · <strong>${fmt(p.price)}</strong> / case</p>
+            </div>
+            <div class="cart-page-item__actions">
+              <div class="qty qty--sm" data-cart="${p.id}">
+                <button type="button" data-cstep="-1" aria-label="Decrease quantity">−</button>
+                <input type="number" min="0" max="999" value="${qty}" aria-label="Cases quantity">
+                <button type="button" data-cstep="1" aria-label="Increase quantity">+</button>
+              </div>
+              <div class="cart-page-item__total">${fmt(total)}</div>
+              <button type="button" class="cart-remove-btn" data-cremove="${p.id}" aria-label="Remove ${escapeHtml(p.name)}">Remove</button>
+            </div>
+          </li>
+        `).join('');
+      }
+    }
+
+    if (cartPageWaBtn && sendWa) {
+      cartPageWaBtn.href = sendWa.href;
+      if (items.length === 0) cartPageWaBtn.setAttribute('aria-disabled', 'true');
+      else cartPageWaBtn.removeAttribute('aria-disabled');
+    } else if (cartPageWaBtn) {
+      const b = getBranch();
+      if (items.length > 0) {
+        const lines = items.map(({ p, qty, total }, idx) => `${idx + 1}. *${qty} × ${p.name}* (${p.pack}) = ${fmt(total)}`).join('\n');
+        const text = `*CHILLHUB WHOLESALE ORDER REQUEST*\n📍 *Dispatch Branch:* ${b.name}\n\n${lines}\n\n📦 *Total Cases:* ${totalCases} cases\n💵 *Estimated Total:* ${fmt(grandTotal)}`;
+        cartPageWaBtn.href = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(text)}`;
+        cartPageWaBtn.removeAttribute('aria-disabled');
+      } else {
+        cartPageWaBtn.href = '#';
+        cartPageWaBtn.setAttribute('aria-disabled', 'true');
+      }
+    }
 
     if (openDrawer) {
       const drawer = $('#drawer');
@@ -1126,16 +1215,8 @@ _Please confirm stock and dispatch van departure time._`;
   const closeSuccessModalBtn = $('#closeSuccessModalBtn');
 
   function showSuccessModal(order) {
-    if (!successModal) return;
-
-    if (successOrderId) successOrderId.textContent = order.id;
-    if (successHubInfo) {
-      successHubInfo.innerHTML = `Dispatched via: <strong>${escapeHtml(order.branchName || 'Pathanamthitta Central')}</strong><br><small style="color: var(--color-text-muted);">Route Slot: ${escapeHtml(order.deliverySlotLabel || 'Morning Fleet')}</small>`;
-    }
-
-    if (successWaBtn) {
-      const b = BRANCHES.find(br => br.id === order.branchId) || getBranch();
-      const msg =
+    const b = BRANCHES.find(br => br.id === order.branchId) || getBranch();
+    const msg =
 `*ORDER CONFIRMATION DOCKET: ${order.id}*
 ----------------------------------------
 🏪 *Shop Name:* ${order.shopName}
@@ -1147,8 +1228,46 @@ _Please confirm stock and dispatch van departure time._`;
 💵 *Grand Total:* ${fmt(order.grandTotal)} (${order.paymentMethodLabel})
 ----------------------------------------
 _Please confirm van dispatch time for order ${order.id}._`;
+    const waHref = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(msg)}`;
 
-      successWaBtn.href = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(msg)}`;
+    // Dedicated cart.html inline confirmation panel
+    const cartSuccessCard = $('#cartSuccessCard');
+    const cartPageWorkspace = $('#cartPageWorkspace');
+    if (cartSuccessCard) {
+      if (cartPageWorkspace) cartPageWorkspace.hidden = true;
+      cartSuccessCard.hidden = false;
+      const cid = $('#cartSuccessOrderId');
+      const csum = $('#cartSuccessSummary');
+      const ctrack = $('#cartSuccessTrackLink');
+      const cwa = $('#cartSuccessWaLink');
+      if (cid) cid.textContent = order.id;
+      if (ctrack) ctrack.href = `track.html?id=${encodeURIComponent(order.id)}`;
+      if (cwa) cwa.href = waHref;
+      if (csum) {
+        const itemsListHtml = (order.items || []).map(it => `<li>${it.qty} × <b>${escapeHtml(it.name)}</b> (${escapeHtml(it.pack || '')}) — ${fmt(it.total || it.price * it.qty)}</li>`).join('');
+        csum.innerHTML = `
+          <div><b>Shop:</b> ${escapeHtml(order.shopName)} · <b>Contact:</b> ${escapeHtml(order.contactPerson)} (${escapeHtml(order.phone)})</div>
+          <div><b>Address:</b> ${escapeHtml(order.address)}</div>
+          <div><b>Dispatch Hub:</b> ${escapeHtml(order.branchName)} · <b>Slot:</b> ${escapeHtml(order.deliverySlotLabel)}</div>
+          <div><b>Payment:</b> ${escapeHtml(order.paymentMethodLabel)} · <b>Grand Total:</b> <strong style="color: var(--color-primary);">${fmt(order.grandTotal)}</strong></div>
+          ${order.notes ? `<div><b>Notes:</b> ${escapeHtml(order.notes)}</div>` : ''}
+          <ul style="margin: 8px 0 0; padding-left: 18px;">${itemsListHtml}</ul>
+        `;
+      }
+      cartSuccessCard.scrollIntoView({ behavior: 'smooth' });
+      toast(`Wholesale order ${order.id} placed successfully!`);
+      return;
+    }
+
+    if (!successModal) return;
+
+    if (successOrderId) successOrderId.textContent = order.id;
+    if (successHubInfo) {
+      successHubInfo.innerHTML = `Dispatched via: <strong>${escapeHtml(order.branchName || 'Pathanamthitta Central')}</strong><br><small style="color: var(--color-text-muted);">Route Slot: ${escapeHtml(order.deliverySlotLabel || 'Morning Fleet')}</small>`;
+    }
+
+    if (successWaBtn) {
+      successWaBtn.href = waHref;
     }
 
     if (successTrackBtn) {
@@ -1393,12 +1512,22 @@ _Please confirm van dispatch time for order ${order.id}._`;
   const closeAdminModal = $('#closeAdminModal');
   const adminOrdersBody = $('#adminOrdersBody');
   const adminDealersBody = $('#adminDealersBody');
+  const adminQuotesBody = $('#adminQuotesBody');
   const admTotalOrders = $('#admTotalOrders');
   const admTotalCases = $('#admTotalCases');
   const admActiveDispatches = $('#admActiveDispatches');
   const admTotalRevenue = $('#admTotalRevenue');
   const admTabOrdersCount = $('#admTabOrdersCount');
   const admTabDealersCount = $('#admTabDealersCount');
+  const admTabQuotesCount = $('#admTabQuotesCount');
+  const adminOrderSearch = $('#adminOrderSearch');
+  const orderDetailModal = $('#orderDetailModal');
+  const closeOrderDetailModalBtn = $('#closeOrderDetailModal');
+  const orderDetailBody = $('#orderDetailBody');
+  const exportOrdersCsvBtn = $('#exportOrdersCsvBtn');
+  const exportAllJsonBtn = $('#exportAllJsonBtn');
+
+  let adminDataCache = { orders: [], dealers: [], quotes: [], metrics: {} };
 
   // Admin Tab Navigation
   const adminTabs = $$('.admin-tab');
@@ -1428,12 +1557,190 @@ _Please confirm van dispatch time for order ${order.id}._`;
     document.body.style.overflow = '';
   }
 
+  function closeOrderDetailModal() {
+    if (orderDetailModal) orderDetailModal.classList.remove('open');
+    if (!drawer?.classList.contains('open') && !branchModal?.classList.contains('open') && !checkoutModal?.classList.contains('open') && !adminModal?.classList.contains('open')) {
+      const backdropEl = $('#backdrop');
+      if (backdropEl) backdropEl.hidden = true;
+      document.body.style.overflow = '';
+    }
+  }
+
+  function openOrderDetailModal(orderId) {
+    const order = adminDataCache.orders.find(o => o.id === orderId);
+    if (!order || !orderDetailModal || !orderDetailBody) return;
+
+    const shopName = order.shop_name || order.shopName || '';
+    const contactPerson = order.contact_person || order.contactPerson || '—';
+    const branchName = order.branch_name || order.branchName || order.branch_id || order.branchId || 'Pathanamthitta';
+    const slotLabel = order.delivery_slot_label || order.deliverySlotLabel || order.delivery_slot || 'Morning Route';
+    const paymentLabel = order.payment_method_label || order.paymentMethodLabel || order.payment_method || 'COD';
+    const vanInfo = order.van_info || order.vanInfo || 'Assigned on dispatch';
+    const totalCases = order.total_cases ?? order.totalCases ?? 0;
+    const subtotal = order.subtotal ?? order.grand_total ?? order.grandTotal ?? 0;
+    const discountPct = order.discount_percent ?? order.discountPercent ?? 0;
+    const discountAmt = order.discount_amount ?? order.discountAmount ?? 0;
+    const grandTotal = order.grand_total ?? order.grandTotal ?? 0;
+    const items = Array.isArray(order.items) ? order.items : [];
+    const createdFormatted = order.created_at || order.createdAt ? new Date(order.created_at || order.createdAt).toLocaleString('en-IN') : '—';
+
+    const itemsRows = items.length > 0
+      ? items.map(it => `
+          <tr>
+            <td><strong>${escapeHtml(it.name || it.product_name)}</strong><br><small style="color: var(--color-text-muted);">${escapeHtml(it.pack || '')}</small></td>
+            <td>${fmt(it.price || 0)}</td>
+            <td><b>${it.qty} cases</b></td>
+            <td><strong>${fmt(it.total || (it.price || 0) * (it.qty || 0))}</strong></td>
+          </tr>
+        `).join('')
+      : `<tr><td colspan="4" style="text-align: center; color: var(--color-text-muted);">No line items recorded</td></tr>`;
+
+    orderDetailBody.innerHTML = `
+      <div class="order-detail-grid">
+        <div class="order-detail-box">
+          <h4>Customer &amp; Shop Details</h4>
+          <div><b>Shop Name:</b> ${escapeHtml(shopName)}</div>
+          <div><b>Contact Person:</b> ${escapeHtml(contactPerson)}</div>
+          <div><b>Mobile / WhatsApp:</b> <a href="tel:${escapeHtml(order.phone)}" style="color: var(--color-accent); font-weight: 700;">${escapeHtml(order.phone)}</a></div>
+          <div><b>Full Delivery Address:</b> ${escapeHtml(order.address)}</div>
+          ${order.notes ? `<div class="admin-note-pill">📝 Note: ${escapeHtml(order.notes)}</div>` : ''}
+        </div>
+        <div class="order-detail-box">
+          <h4>Order &amp; Dispatch Details</h4>
+          <div><b>Order ID:</b> <code>${escapeHtml(order.id)}</code></div>
+          <div><b>Submitted On:</b> ${escapeHtml(createdFormatted)}</div>
+          <div><b>Dispatch Hub:</b> ${escapeHtml(branchName)}</div>
+          <div><b>Route Slot:</b> ${escapeHtml(slotLabel)}</div>
+          <div><b>Payment Mode:</b> ${escapeHtml(paymentLabel)}</div>
+          <div><b>Vehicle / Status:</b> ${escapeHtml(order.status_label || order.statusLabel || order.status)} (${escapeHtml(vanInfo)})</div>
+        </div>
+      </div>
+
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Ordered Soft Drink</th>
+              <th>Rate / Case</th>
+              <th>Quantity</th>
+              <th>Line Total</th>
+            </tr>
+          </thead>
+          <tbody>${itemsRows}</tbody>
+        </table>
+      </div>
+
+      <div class="order-summary-box">
+        <div class="summary-line"><span>Total Cases:</span><strong>${totalCases} cases</strong></div>
+        <div class="summary-line"><span>Subtotal:</span><span>${fmt(subtotal)}</span></div>
+        ${discountAmt > 0 ? `<div class="summary-line" style="color: #16a34a;"><span>Volume Discount (${discountPct}%):</span><b>-${fmt(discountAmt)}</b></div>` : ''}
+        <div class="summary-line"><span>Grand Total Payable:</span><b style="color: var(--color-primary); font-size: 1.2rem;">${fmt(grandTotal)}</b></div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end;">
+        <a class="btn btn--outline btn--sm" href="track.html?id=${encodeURIComponent(order.id)}">Open Live Customer Tracker ➔</a>
+      </div>
+    `;
+
+    orderDetailModal.classList.add('open');
+    const backdropEl = $('#backdrop');
+    if (backdropEl) backdropEl.hidden = false;
+    document.body.style.overflow = 'hidden';
+  }
+
+  function renderAdminOrders(filterText = '') {
+    if (!adminOrdersBody) return;
+    const q = filterText.toLowerCase().trim();
+    const list = adminDataCache.orders.filter(o => {
+      if (!q) return true;
+      const itemsStr = (o.items || []).map(it => it.name || it.product_name || '').join(' ').toLowerCase();
+      return (
+        (o.id || '').toLowerCase().includes(q) ||
+        (o.shop_name || o.shopName || '').toLowerCase().includes(q) ||
+        (o.contact_person || o.contactPerson || '').toLowerCase().includes(q) ||
+        (o.phone || '').toLowerCase().includes(q) ||
+        (o.address || '').toLowerCase().includes(q) ||
+        itemsStr.includes(q)
+      );
+    });
+
+    if (list.length === 0) {
+      adminOrdersBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--color-text-muted); padding: 1.5rem;">No matching orders found.</td></tr>`;
+      return;
+    }
+
+    adminOrdersBody.innerHTML = list.map(o => {
+      const shopName = o.shop_name || o.shopName || '';
+      const contactPerson = o.contact_person || o.contactPerson || '';
+      const branchCode = (o.branch_id || o.branchId || 'pathanamthitta').toUpperCase();
+      const slotLabel = o.delivery_slot_label || o.deliverySlotLabel || 'Morning Route';
+      const paymentLabel = o.payment_method_label || o.paymentMethodLabel || 'COD';
+      const totalCases = o.total_cases ?? o.totalCases ?? 0;
+      const subtotal = o.subtotal ?? o.grand_total ?? o.grandTotal ?? 0;
+      const discountAmt = o.discount_amount ?? o.discountAmount ?? 0;
+      const grandTotal = o.grand_total ?? o.grandTotal ?? 0;
+      const createdDate = (o.created_at || o.createdAt) ? new Date(o.created_at || o.createdAt).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+      const itemsSummary = Array.isArray(o.items) && o.items.length > 0
+        ? o.items.map(it => `<div>• <b>${it.qty}×</b> ${escapeHtml(it.name || it.product_name)}</div>`).join('')
+        : '<span style="color: var(--color-text-muted);">Items recorded</span>';
+
+      return `
+        <tr>
+          <td>
+            <strong style="font-family: monospace; font-size: 0.92rem;">${escapeHtml(o.id)}</strong>
+            <div style="font-size: 0.72rem; color: var(--color-text-muted); margin-top: 2px;">${escapeHtml(createdDate)}</div>
+          </td>
+          <td>
+            <b>${escapeHtml(shopName)}</b>
+            <div style="font-size: 0.76rem; color: var(--color-ink); font-weight: 600;">👤 ${escapeHtml(contactPerson)} · <a href="tel:${escapeHtml(o.phone)}" style="color: var(--color-accent);">${escapeHtml(o.phone)}</a></div>
+            <div style="font-size: 0.74rem; color: var(--color-text-muted); max-width: 240px;">📍 ${escapeHtml(o.address)}</div>
+          </td>
+          <td>
+            <div class="admin-items-mini">${itemsSummary}</div>
+            ${o.notes ? `<div class="admin-note-pill">📝 ${escapeHtml(o.notes)}</div>` : ''}
+          </td>
+          <td>
+            <span class="tag tag--cat">${escapeHtml(branchCode)}</span>
+            <div style="font-size: 0.72rem; color: var(--color-text-muted); margin-top: 4px;">🕒 ${escapeHtml(slotLabel)}</div>
+          </td>
+          <td>
+            <b>${totalCases} cases</b>
+            <div style="font-size: 0.72rem; color: var(--color-text-muted);">Sub: ${fmt(subtotal)}${discountAmt > 0 ? ` (-${fmt(discountAmt)})` : ''}</div>
+            <strong style="color: var(--color-primary); font-size: 0.95rem;">${fmt(grandTotal)}</strong>
+            <div style="font-size: 0.7rem; color: #3d5a57;">💳 ${escapeHtml(paymentLabel)}</div>
+          </td>
+          <td>
+            <select class="status-select" data-order-id="${o.id}">
+              <option value="placed" ${o.status === 'placed' ? 'selected' : ''}>Placed</option>
+              <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
+              <option value="packed" ${o.status === 'packed' ? 'selected' : ''}>Packed &amp; Chilled</option>
+              <option value="out_for_delivery" ${o.status === 'out_for_delivery' ? 'selected' : ''}>Out for Delivery</option>
+              <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
+              <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+          <td>
+            <div style="display: flex; flex-direction: column; gap: 6px;">
+              <button type="button" class="btn btn--primary btn--sm" data-order-details="${escapeHtml(o.id)}">Full Details</button>
+              <button type="button" class="btn btn--outline btn--sm" data-quick-track="${escapeHtml(o.id)}">Track Live</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }).join('');
+  }
+
   if (openAdminModalBtn) openAdminModalBtn.addEventListener('click', openAdminPortal);
   if (closeAdminModal) closeAdminModal.addEventListener('click', closeAdminPortal);
+  if (closeOrderDetailModalBtn) closeOrderDetailModalBtn.addEventListener('click', closeOrderDetailModal);
+  if (adminOrderSearch) {
+    adminOrderSearch.addEventListener('input', () => renderAdminOrders(adminOrderSearch.value));
+  }
 
   async function loadAdminData() {
     let orders = [];
     let dealers = [];
+    let quotes = [];
     let metrics = { totalOrders: 0, totalCasesDispatched: 0, activeDispatches: 0, totalRevenue: 0 };
 
     // Fetch live metrics
@@ -1444,7 +1751,7 @@ _Please confirm van dispatch time for order ${order.id}._`;
       }
     } catch (e) {}
 
-    // Fetch live orders
+    // Fetch live orders (now with items & timeline)
     try {
       const oData = await apiRequest('/api/orders');
       if (oData && Array.isArray(oData.orders)) {
@@ -1460,73 +1767,49 @@ _Please confirm van dispatch time for order ${order.id}._`;
       }
     } catch (e) {}
 
-    // Merge with local orders & local dealer applications
+    // Fetch live event quotes
+    try {
+      const qData = await apiRequest('/api/quotes');
+      if (qData && Array.isArray(qData.quotes)) {
+        quotes = qData.quotes;
+      }
+    } catch (e) {}
+
+    // Merge with local offline fallback storage
     try {
       const localOrders = JSON.parse(localStorage.getItem('chillhub_local_orders') || '[]');
       localOrders.forEach(lo => {
-        if (!orders.some(o => o.id === lo.id)) {
-          orders.unshift(lo);
-        }
+        if (!orders.some(o => o.id === lo.id)) orders.unshift(lo);
       });
       const localDealers = JSON.parse(localStorage.getItem('chillhub_local_dealers') || '[]');
-      localDealers.forEach(ld => {
-        dealers.unshift(ld);
-      });
+      localDealers.forEach(ld => dealers.unshift(ld));
+      const localQuotes = JSON.parse(localStorage.getItem('chillhub_local_quotes') || '[]');
+      localQuotes.forEach(lq => quotes.unshift(lq));
     } catch (e) {}
 
-    // If still empty, use seeded
     if (orders.length === 0) {
       orders = [...SEEDED_ORDERS];
     }
 
-    // Recalculate metrics if needed
     if (metrics.totalOrders === 0 && orders.length > 0) {
       metrics.totalOrders = orders.length;
-      metrics.totalCasesDispatched = orders.reduce((sum, o) => sum + (o.totalCases || 0), 0);
+      metrics.totalCasesDispatched = orders.reduce((sum, o) => sum + (o.total_cases ?? o.totalCases ?? 0), 0);
       metrics.activeDispatches = orders.filter(o => ['confirmed', 'packed', 'out_for_delivery'].includes(o.status)).length;
-      metrics.totalRevenue = orders.reduce((sum, o) => sum + (o.grandTotal || 0), 0);
+      metrics.totalRevenue = orders.reduce((sum, o) => sum + (o.grand_total ?? o.grandTotal ?? 0), 0);
     }
 
-    // Populate Metrics
+    adminDataCache = { orders, dealers, quotes, metrics };
+
+    // Populate Metrics & Counts
     if (admTotalOrders) admTotalOrders.textContent = metrics.totalOrders;
     if (admTotalCases) admTotalCases.textContent = `${metrics.totalCasesDispatched} cs`;
     if (admActiveDispatches) admActiveDispatches.textContent = metrics.activeDispatches;
     if (admTotalRevenue) admTotalRevenue.textContent = fmt(metrics.totalRevenue);
     if (admTabOrdersCount) admTabOrdersCount.textContent = orders.length;
     if (admTabDealersCount) admTabDealersCount.textContent = dealers.length;
+    if (admTabQuotesCount) admTabQuotesCount.textContent = quotes.length;
 
-    // Populate Orders Table
-    if (adminOrdersBody) {
-      adminOrdersBody.innerHTML = orders.map(o => {
-        return `
-          <tr>
-            <td><strong style="font-family: monospace; font-size: 0.92rem;">${escapeHtml(o.id)}</strong></td>
-            <td>
-              <b>${escapeHtml(o.shop_name || o.shopName)}</b>
-              <div style="font-size: 0.75rem; color: var(--color-text-muted);">${escapeHtml(o.phone)} · ${escapeHtml(o.address)}</div>
-            </td>
-            <td><span class="tag tag--cat">${escapeHtml((o.branch_id || o.branchId || 'pathanamthitta').toUpperCase())}</span></td>
-            <td><b>${o.total_cases || o.totalCases} cases</b></td>
-            <td><strong style="color: var(--color-primary);">${fmt(o.grand_total || o.grandTotal)}</strong></td>
-            <td>
-              <select class="status-select" data-order-id="${o.id}">
-                <option value="placed" ${o.status === 'placed' ? 'selected' : ''}>Placed</option>
-                <option value="confirmed" ${o.status === 'confirmed' ? 'selected' : ''}>Confirmed</option>
-                <option value="packed" ${o.status === 'packed' ? 'selected' : ''}>Packed & Chilled</option>
-                <option value="out_for_delivery" ${o.status === 'out_for_delivery' ? 'selected' : ''}>Out for Delivery</option>
-                <option value="delivered" ${o.status === 'delivered' ? 'selected' : ''}>Delivered</option>
-                <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
-              </select>
-            </td>
-            <td>
-              <button type="button" class="btn btn--outline btn--sm" data-quick-track="${o.id}">
-                View Live
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
+    renderAdminOrders(adminOrderSearch ? adminOrderSearch.value : '');
 
     // Populate Dealer Applications Table
     if (adminDealersBody) {
@@ -1535,20 +1818,97 @@ _Please confirm van dispatch time for order ${order.id}._`;
       } else {
         adminDealersBody.innerHTML = dealers.map(d => `
           <tr>
-            <td style="font-size: 0.75rem; color: var(--color-text-muted);">${new Date(d.created_at).toLocaleDateString()}</td>
+            <td style="font-size: 0.75rem; color: var(--color-text-muted);">${new Date(d.created_at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}</td>
             <td><strong>${escapeHtml(d.name)}</strong></td>
             <td><b>${escapeHtml(d.shop_name)}</b></td>
             <td><a href="tel:${escapeHtml(d.phone)}" style="font-weight: 700; color: var(--color-accent);">${escapeHtml(d.phone)}</a></td>
             <td><span class="tag tag--cat">${escapeHtml((d.branch_id || 'pathanamthitta').toUpperCase())}</span></td>
-            <td><span class="tag tag--feature">${escapeHtml(d.type.replace(/_/g, ' '))}</span></td>
-            <td style="font-size: 0.8rem; max-width: 240px;">${escapeHtml(d.message || '—')}</td>
+            <td><span class="tag tag--feature">${escapeHtml((d.type || '').replace(/_/g, ' '))}</span></td>
+            <td style="font-size: 0.8rem; max-width: 260px;">${escapeHtml(d.message || '—')}</td>
+          </tr>
+        `).join('');
+      }
+    }
+
+    // Populate Event & Bulk Quotes Table
+    if (adminQuotesBody) {
+      if (quotes.length === 0) {
+        adminQuotesBody.innerHTML = `<tr><td colspan="8" style="text-align: center; color: var(--color-text-muted); padding: 1.5rem;">No event bulk quotes submitted yet.</td></tr>`;
+      } else {
+        adminQuotesBody.innerHTML = quotes.map(q => `
+          <tr>
+            <td style="font-size: 0.75rem; color: var(--color-text-muted);">${new Date(q.created_at).toLocaleString('en-IN', { dateStyle: 'short', timeStyle: 'short' })}</td>
+            <td><strong>${escapeHtml(q.contact_person || q.contactPerson || '—')}</strong></td>
+            <td><a href="tel:${escapeHtml(q.phone)}" style="font-weight: 700; color: var(--color-accent);">${escapeHtml(q.phone || '—')}</a></td>
+            <td><span class="tag tag--feature">${escapeHtml(q.event_type || q.eventType || 'event')}</span></td>
+            <td><b>${q.cases_estimated || q.casesEstimated || 0} cases</b><br><small style="color: var(--color-text-muted);">${q.guest_count || q.guestCount || 0} guests</small></td>
+            <td>${escapeHtml(q.delivery_date || q.deliveryDate || 'TBD')}</td>
+            <td><span class="tag tag--cat">${escapeHtml((q.branch_id || q.branchId || 'pathanamthitta').toUpperCase())}</span></td>
+            <td><strong style="color: var(--color-primary);">${fmt(q.estimated_total || q.estimatedTotal || 0)}</strong></td>
           </tr>
         `).join('');
       }
     }
   }
 
-  // Admin table event delegation for status changes & quick view
+  // Export Helpers (CSV & JSON)
+  function downloadBlob(filename, content, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  if (exportOrdersCsvBtn) {
+    exportOrdersCsvBtn.addEventListener('click', () => {
+      const headers = ['Order ID', 'Created At', 'Shop Name', 'Contact Person', 'Phone', 'Address', 'Branch', 'Delivery Slot', 'Payment Method', 'Total Cases', 'Subtotal', 'Discount', 'Grand Total', 'Status', 'Ordered Items', 'Notes'];
+      const escCsv = val => `"${String(val ?? '').replace(/"/g, '""')}"`;
+      const rows = adminDataCache.orders.map(o => {
+        const itemsText = (o.items || []).map(it => `${it.qty}x ${it.name || it.product_name} (${it.total || 0})`).join('; ');
+        return [
+          o.id,
+          o.created_at || o.createdAt,
+          o.shop_name || o.shopName,
+          o.contact_person || o.contactPerson,
+          o.phone,
+          o.address,
+          o.branch_name || o.branchName || o.branch_id || o.branchId,
+          o.delivery_slot_label || o.deliverySlotLabel,
+          o.payment_method_label || o.paymentMethodLabel,
+          o.total_cases ?? o.totalCases,
+          o.subtotal,
+          o.discount_amount ?? o.discountAmount ?? 0,
+          o.grand_total ?? o.grandTotal,
+          o.status,
+          itemsText,
+          o.notes || ''
+        ].map(escCsv).join(',');
+      });
+      downloadBlob(`chillhub-orders-${new Date().toISOString().slice(0, 10)}.csv`, [headers.map(escCsv).join(','), ...rows].join('\n'), 'text/csv;charset=utf-8');
+      toast('Exported complete orders CSV!');
+    });
+  }
+
+  if (exportAllJsonBtn) {
+    exportAllJsonBtn.addEventListener('click', () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        metrics: adminDataCache.metrics,
+        orders: adminDataCache.orders,
+        dealerApplications: adminDataCache.dealers,
+        eventQuotes: adminDataCache.quotes
+      };
+      downloadBlob(`chillhub-customer-data-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), 'application/json;charset=utf-8');
+      toast('Exported complete customer & order JSON!');
+    });
+  }
+
+  // Admin table event delegation for status changes, full details & quick view
   if (adminOrdersBody) {
     adminOrdersBody.addEventListener('change', async e => {
       const select = e.target.closest('.status-select');
@@ -1563,7 +1923,6 @@ _Please confirm van dispatch time for order ${order.id}._`;
         });
         toast(`Order ${orderId} updated to ${newStatus.replace(/_/g, ' ')}`);
       } catch (err) {
-        // Local fallback update
         try {
           const localOrders = JSON.parse(localStorage.getItem('chillhub_local_orders') || '[]');
           const target = localOrders.find(o => o.id === orderId);
@@ -1575,13 +1934,18 @@ _Please confirm van dispatch time for order ${order.id}._`;
         toast(`Updated ${orderId} to ${newStatus.replace(/_/g, ' ')} (Local)`);
       }
 
-      // If tracking section is currently showing this order, update it live!
       if (trackInput && trackInput.value.toUpperCase() === orderId.toUpperCase()) {
         trackOrder(orderId);
       }
     });
 
     adminOrdersBody.addEventListener('click', e => {
+      const detailsBtn = e.target.closest('[data-order-details]');
+      if (detailsBtn) {
+        openOrderDetailModal(detailsBtn.dataset.orderDetails);
+        return;
+      }
+
       const btn = e.target.closest('[data-quick-track]');
       if (!btn) return;
       const id = btn.dataset.quickTrack;
@@ -1694,8 +2058,25 @@ _Please confirm van dispatch time for order ${order.id}._`;
           partyFormStatus.innerHTML = `✓ Quote generated! <a href="${waLink}" target="_blank" style="font-weight: 800; text-decoration: underline;">Open WhatsApp Quote Docket ➔</a>`;
           partyFormStatus.className = 'form__status ok';
         }
+        partyForm.reset();
         toast('Event quote generated!');
       } catch (err) {
+        try {
+          const ratePerCase = casesEstimated >= 50 ? 640 : (casesEstimated >= 25 ? 660 : 690);
+          const localQuotes = JSON.parse(localStorage.getItem('chillhub_local_quotes') || '[]');
+          localQuotes.unshift({
+            created_at: new Date().toISOString(),
+            event_type: eventType,
+            guest_count: guestCount,
+            cases_estimated: casesEstimated,
+            delivery_date: deliveryDate,
+            branch_id: branchId,
+            contact_person: contactPerson,
+            phone,
+            estimated_total: casesEstimated * ratePerCase
+          });
+          localStorage.setItem('chillhub_local_quotes', JSON.stringify(localQuotes));
+        } catch (e) {}
         const b = getBranch();
         const msg = `Hi ChillHub ${b.name}, I need a bulk quote for an event (${eventType}) on ${deliveryDate}. Estimated cases: ${casesEstimated}.`;
         const waLink = `https://wa.me/${b.waNumber}?text=${encodeURIComponent(msg)}`;
@@ -1703,6 +2084,7 @@ _Please confirm van dispatch time for order ${order.id}._`;
           partyFormStatus.innerHTML = `✓ <a href="${waLink}" target="_blank" style="font-weight: 800; text-decoration: underline;">Chat on WhatsApp for instant quote ➔</a>`;
           partyFormStatus.className = 'form__status ok';
         }
+        partyForm.reset();
       }
     });
   }
@@ -1801,13 +2183,13 @@ _Please confirm van dispatch time for order ${order.id}._`;
 
   function closeCartDrawer() {
     if (drawer) drawer.classList.remove('open');
-    if (!branchModal?.classList.contains('open') && !checkoutModal?.classList.contains('open') && !adminModal?.classList.contains('open')) {
+    if (!branchModal?.classList.contains('open') && !checkoutModal?.classList.contains('open') && !adminModal?.classList.contains('open') && !orderDetailModal?.classList.contains('open')) {
       if (backdrop) backdrop.hidden = true;
       document.body.style.overflow = '';
     }
   }
 
-  if (cartBtn) cartBtn.addEventListener('click', openCartDrawer);
+  if (cartBtn && cartBtn.tagName !== 'A') cartBtn.addEventListener('click', openCartDrawer);
   if (closeDrawer) closeDrawer.addEventListener('click', closeCartDrawer);
   if (backdrop) {
     backdrop.addEventListener('click', () => {
@@ -1816,42 +2198,67 @@ _Please confirm van dispatch time for order ${order.id}._`;
       closeCheckout();
       closeSuccessModal();
       closeAdminPortal();
+      closeOrderDetailModal();
     });
   }
 
+  function handleCartContainerClick(e) {
+    const rm = e.target.closest('[data-cremove]');
+    if (rm) {
+      cart.delete(rm.dataset.cremove);
+      saveCart();
+      updateCart(false);
+      renderProducts();
+      toast('Item removed from order list');
+      return;
+    }
+    const s = e.target.closest('[data-cstep]');
+    if (!s) return;
+    const wrap = s.parentElement;
+    const id = wrap.dataset.cart;
+    const step = +s.dataset.cstep;
+    const current = cart.get(id) || 0;
+    const next = current + step;
+    if (next <= 0) cart.delete(id);
+    else cart.set(id, next);
+    saveCart();
+    updateCart(false);
+    renderProducts();
+  }
+
+  function handleCartContainerChange(e) {
+    const wrap = e.target.closest('[data-cart]');
+    if (!wrap) return;
+    const id = wrap.dataset.cart;
+    const q = Math.floor(+e.target.value || 0);
+    if (q <= 0) cart.delete(id);
+    else cart.set(id, Math.min(999, q));
+    saveCart();
+    updateCart(false);
+    renderProducts();
+  }
+
   if (drawerItems) {
-    drawerItems.addEventListener('click', e => {
-      const s = e.target.closest('[data-cstep]');
-      if (!s) return;
-      const wrap = s.parentElement;
-      const id = wrap.dataset.cart;
-      const step = +s.dataset.cstep;
-      const current = cart.get(id) || 0;
-      const next = current + step;
+    drawerItems.addEventListener('click', handleCartContainerClick);
+    drawerItems.addEventListener('change', handleCartContainerChange);
+  }
 
-      if (next <= 0) {
-        cart.delete(id);
-      } else {
-        cart.set(id, next);
-      }
-      saveCart();
-      updateCart(false);
-      renderProducts();
-    });
+  const cartPageItemsEl = $('#cartPageItems');
+  if (cartPageItemsEl) {
+    cartPageItemsEl.addEventListener('click', handleCartContainerClick);
+    cartPageItemsEl.addEventListener('change', handleCartContainerChange);
+  }
 
-    drawerItems.addEventListener('change', e => {
-      const wrap = e.target.closest('[data-cart]');
-      if (!wrap) return;
-      const id = wrap.dataset.cart;
-      const q = Math.floor(+e.target.value || 0);
-      if (q <= 0) {
-        cart.delete(id);
-      } else {
-        cart.set(id, Math.min(999, q));
+  const cartPageClearBtn = $('#cartPageClearBtn');
+  if (cartPageClearBtn) {
+    cartPageClearBtn.addEventListener('click', () => {
+      if (cart.size > 0 && confirm('Are you sure you want to clear your wholesale order?')) {
+        cart.clear();
+        saveCart();
+        updateCart(false);
+        renderProducts();
+        toast('Order list cleared');
       }
-      saveCart();
-      updateCart(false);
-      renderProducts();
     });
   }
 
@@ -1881,7 +2288,7 @@ _Please confirm van dispatch time for order ${order.id}._`;
   function closeBranchModal() {
     if (!branchModal) return;
     branchModal.classList.remove('open');
-    if (!drawer?.classList.contains('open') && !checkoutModal?.classList.contains('open') && !adminModal?.classList.contains('open')) {
+    if (!drawer?.classList.contains('open') && !checkoutModal?.classList.contains('open') && !adminModal?.classList.contains('open') && !orderDetailModal?.classList.contains('open')) {
       if (backdrop) backdrop.hidden = true;
       document.body.style.overflow = '';
     }
@@ -2049,6 +2456,7 @@ _Please confirm van dispatch time for order ${order.id}._`;
       closeCheckout();
       closeSuccessModal();
       closeAdminPortal();
+      closeOrderDetailModal();
     }
   });
 

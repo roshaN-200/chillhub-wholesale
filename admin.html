@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Distributor Operations Portal — ChillHub Wholesale Pathanamthitta</title>
-  <meta name="description" content="Internal distributor operations dashboard for live Pathanamthitta wholesale orders, route dispatch status updates, and visi-cooler applications.">
+  <meta name="description" content="Internal distributor operations dashboard for live Pathanamthitta wholesale orders, complete customer submission data, visi-cooler applications, and event quotes.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -41,14 +41,14 @@
           <svg class="chevron" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
 
-        <button class="cart-btn" id="cartBtn" aria-label="Open wholesale order list">
+        <a href="cart.html" class="cart-btn" id="cartBtn" aria-label="Open wholesale order list">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 7h18l-2 12H5L3 7z"/>
             <path d="M8 7V5a4 4 0 0 1 8 0v2"/>
           </svg>
           <span class="cart-btn__text">Cart</span>
           <b class="cart-count" id="cartCount">0</b>
-        </button>
+        </a>
 
         <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav">
           <span></span><span></span><span></span>
@@ -63,10 +63,12 @@
         <div class="page-hero__top">
           <div>
             <div class="page-hero__breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Distributor Operations Portal</span></div>
-            <h1 class="page-hero__title">⚙️ Distributor Operations Portal</h1>
-            <p class="page-hero__lead">Pathanamthitta District Fleet Dispatch Management, live SQLite order metrics, and Visi-Cooler dealer review.</p>
+            <h1 class="page-hero__title">⚙️ Customer Data &amp; Order Operations Portal</h1>
+            <p class="page-hero__lead">Inspect every customer order with full contact details, ordered drink items, dealership forms, event quotes, and export reports.</p>
           </div>
-          <button type="button" class="btn btn--primary btn--sm" onclick="window.ChillHub && window.ChillHub.loadAdminData()">↻ Refresh Live Data</button>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="btn btn--primary btn--sm" onclick="window.ChillHub && window.ChillHub.loadAdminData()">↻ Refresh Live Data</button>
+          </div>
         </div>
       </div>
     </section>
@@ -93,30 +95,45 @@
             </div>
           </div>
 
+          <!-- Search & Export Toolbar -->
+          <div class="admin-toolbar">
+            <div class="admin-toolbar__group">
+              <input type="search" id="adminOrderSearch" class="admin-search-input" placeholder="Filter orders by ID, shop, phone, or drink...">
+            </div>
+            <div class="admin-toolbar__group">
+              <button type="button" class="btn btn--outline btn--sm" id="exportOrdersCsvBtn">⬇ Export Orders CSV</button>
+              <button type="button" class="btn btn--primary btn--sm" id="exportAllJsonBtn">⬇ Export All Customer Data (JSON)</button>
+            </div>
+          </div>
+
           <div class="admin-tabs" role="tablist">
             <button type="button" class="admin-tab active" data-tab="orders" role="tab" aria-selected="true">
-              📦 Live Route Orders (<span id="admTabOrdersCount">0</span>)
+              📦 Complete Order Details (<span id="admTabOrdersCount">0</span>)
             </button>
             <button type="button" class="admin-tab" data-tab="dealers" role="tab" aria-selected="false">
-              🏪 Visi-Cooler Applications (<span id="admTabDealersCount">0</span>)
+              🏪 Dealership &amp; Cooler Forms (<span id="admTabDealersCount">0</span>)
+            </button>
+            <button type="button" class="admin-tab" data-tab="quotes" role="tab" aria-selected="false">
+              🎉 Event &amp; Bulk Quotes (<span id="admTabQuotesCount">0</span>)
             </button>
             <button type="button" class="admin-tab" data-tab="db" role="tab" aria-selected="false">
               💾 SQLite Database Engine
             </button>
           </div>
 
+          <!-- Tab 1: Complete Customer & Order Details -->
           <div class="admin-tab-pane active" id="paneOrders" role="tabpanel">
             <div class="admin-table-wrap">
               <table class="admin-table" id="adminOrdersTable">
                 <thead>
                   <tr>
-                    <th>Order ID</th>
-                    <th>Retailer Shop</th>
-                    <th>Hub</th>
-                    <th>Cases</th>
-                    <th>Total</th>
+                    <th>Order ID &amp; Time</th>
+                    <th>Customer &amp; Delivery Address</th>
+                    <th>Ordered Drink Items &amp; Notes</th>
+                    <th>Hub &amp; Slot</th>
+                    <th>Invoice Summary</th>
                     <th>Status</th>
-                    <th>Action</th>
+                    <th>Details</th>
                   </tr>
                 </thead>
                 <tbody id="adminOrdersBody"></tbody>
@@ -124,18 +141,19 @@
             </div>
           </div>
 
+          <!-- Tab 2: Visi-Cooler & Dealership Customer Submissions -->
           <div class="admin-tab-pane" id="paneDealers" role="tabpanel">
             <div class="admin-table-wrap">
               <table class="admin-table" id="adminDealersTable">
                 <thead>
                   <tr>
-                    <th>Date</th>
-                    <th>Applicant Name</th>
+                    <th>Submitted Date</th>
+                    <th>Customer Name</th>
                     <th>Shop Name</th>
-                    <th>Phone</th>
+                    <th>Mobile / WhatsApp</th>
                     <th>Hub</th>
                     <th>Inquiry Type</th>
-                    <th>Message / Notes</th>
+                    <th>Store Details &amp; Notes</th>
                   </tr>
                 </thead>
                 <tbody id="adminDealersBody"></tbody>
@@ -143,6 +161,28 @@
             </div>
           </div>
 
+          <!-- Tab 3: Event & Party Quote Submissions -->
+          <div class="admin-tab-pane" id="paneQuotes" role="tabpanel">
+            <div class="admin-table-wrap">
+              <table class="admin-table" id="adminQuotesTable">
+                <thead>
+                  <tr>
+                    <th>Submitted Date</th>
+                    <th>Contact Person</th>
+                    <th>Mobile</th>
+                    <th>Event Type</th>
+                    <th>Guests &amp; Cases</th>
+                    <th>Event Date</th>
+                    <th>Hub</th>
+                    <th>Estimated Quote</th>
+                  </tr>
+                </thead>
+                <tbody id="adminQuotesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Tab 4: SQLite Diagnostics -->
           <div class="admin-tab-pane" id="paneDb" role="tabpanel">
             <div class="db-diag-grid">
               <div class="db-diag-card">
@@ -204,7 +244,21 @@
     </div>
   </footer>
 
-  <!-- SHARED MODALS & DRAWER -->
+  <!-- FULL ORDER & CUSTOMER DATA MODAL -->
+  <div class="modal-backdrop" id="orderDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="orderDetailTitle">
+    <div class="modal-card modal-card--lg">
+      <div class="modal-card__head">
+        <div>
+          <h2 id="orderDetailTitle">Full Customer &amp; Order Docket</h2>
+          <p id="orderDetailSub" style="font-size: 0.84rem; color: var(--color-text-muted); margin-top: 2px;">Complete submitted form fields &amp; itemized wholesale bill</p>
+        </div>
+        <button class="icon-btn" id="closeOrderDetailModal" aria-label="Close order details"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      </div>
+      <div class="modal-card__body" id="orderDetailBody"></div>
+    </div>
+  </div>
+
+  <!-- SHARED BRANCH MODAL -->
   <div class="modal-backdrop" id="branchModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalBranchTitle">
     <div class="modal-card modal-card--lg">
       <div class="modal-card__head">
@@ -214,78 +268,7 @@
       <div class="modal-card__body"><div class="branch-cards-grid" id="branchCardsContainer"></div></div>
     </div>
   </div>
-
   <div class="drawer-backdrop" id="backdrop" hidden></div>
-  <aside class="drawer" id="drawer" aria-label="Wholesale Order List" aria-hidden="true">
-    <div class="drawer__head">
-      <div><h2>Your Order List</h2><span style="font-size: 0.75rem; color: var(--color-text-muted);">Wholesale cases selected for delivery</span></div>
-      <button class="icon-btn" id="closeDrawer" aria-label="Close order list"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-    </div>
-    <div class="drawer__branch-banner"><span>📍 Dispatch Hub: <strong id="drawerBranchLabel">Pathanamthitta (Central Hub)</strong></span><button type="button" data-action="open-branch-modal">Change ⇄</button></div>
-    <ul class="drawer__items" id="drawerItems"></ul>
-    <p class="drawer__empty" id="drawerEmpty">No cases added yet. Browse the catalog and add chilled drinks.</p>
-    <div class="drawer-progress"><div class="progress-track"><div class="progress-fill" id="tierProgressBar"></div></div><p class="drawer__tier" id="tierNote">Add 5 cases to unlock route delivery.</p></div>
-    <div class="drawer__foot">
-      <div class="drawer__total"><span>Total Quantity:</span><b id="totalCases">0 cases</b></div>
-      <div class="drawer__total"><span>Subtotal:</span><span id="drawerSubtotal">₹0</span></div>
-      <div class="drawer__total" id="drawerDiscountRow" style="display: none; color: #16a34a;"><span>Tier Volume Discount:</span><b id="drawerDiscount">-₹0</b></div>
-      <div class="drawer__total drawer__total--grand"><span>Estimated Total:</span><b id="totalValue">₹0</b></div>
-      <button type="button" class="btn btn--primary btn--block" id="openCheckoutModalBtn">Proceed to Checkout &amp; Dispatch ➔</button>
-      <a class="btn btn--outline btn--block" id="sendWa" href="#" target="_blank" rel="noopener" style="margin-top: 8px;">Direct WhatsApp Order</a>
-      <button class="btn btn--text" id="clearCart">Clear order list</button>
-    </div>
-  </aside>
-
-  <div class="modal-backdrop" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="checkoutModalTitle">
-    <div class="modal-card">
-      <div class="modal-card__head">
-        <div><h2 id="checkoutModalTitle">Confirm Wholesale Order Dispatch</h2><p style="font-size: 0.82rem; color: var(--color-text-muted); margin-top: 2px;">Your order will be routed to your sub-district dispatcher and assigned a tracking ID.</p></div>
-        <button class="icon-btn" id="closeCheckoutModal" aria-label="Close checkout modal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      </div>
-      <div class="modal-card__body">
-        <div class="order-summary-box">
-          <div class="summary-line"><span>Dispatch Hub:</span><strong id="chkBranchName">Pathanamthitta Central</strong></div>
-          <div class="summary-line"><span>Total Cases:</span><strong id="chkTotalCases">0 cases</strong></div>
-          <div class="summary-line"><span>Grand Total:</span><b id="chkGrandTotal" style="color: var(--color-primary); font-size: 1.15rem;">₹0</b></div>
-        </div>
-        <form class="checkout-form" id="checkoutForm" novalidate>
-          <div class="form__row">
-            <label>Shop / Bakery Name *<input name="shopName" id="chkShopName" required placeholder="e.g. Annapoorna Bakers"></label>
-            <label>Contact Person *<input name="contactPerson" id="chkContactPerson" required placeholder="e.g. Suresh Kumar"></label>
-          </div>
-          <div class="form__row">
-            <label>Mobile / WhatsApp Number *<input name="phone" id="chkPhone" type="tel" required placeholder="10-digit mobile number"></label>
-            <label>Delivery Route Hub *<select name="branchId" id="chkBranchSelect"></select></label>
-          </div>
-          <label>Shop Delivery Address &amp; Landmark *<input name="address" id="chkAddress" required placeholder="Street, Building, Landmark, Town"></label>
-          <div class="form__row">
-            <label>Preferred Route Slot<select name="deliverySlot" id="chkSlot"><option value="morning">Morning Route (6:30 AM – 9:00 AM)</option><option value="afternoon">Afternoon Express (1:30 PM – 4:00 PM)</option></select></label>
-            <label>Payment Method<select name="paymentMethod" id="chkPayment"><option value="cod">Cash on Route Delivery</option><option value="upi">UPI on Unloading (GPay/PhonePe)</option><option value="credit">Weekly Store Credit (Approved Accounts)</option></select></label>
-          </div>
-          <label>Special Route Instructions (Optional)<textarea name="notes" id="chkNotes" rows="2" placeholder="e.g. Unload at side gate, crates in return"></textarea></label>
-          <button class="btn btn--primary btn--block btn--lg" type="submit" id="submitOrderBtn">Confirm &amp; Place Wholesale Order ➔</button>
-          <div class="form__status" id="chkStatus" role="status"></div>
-        </form>
-      </div>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="successModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="successTitle">
-    <div class="modal-card modal-card--sm text-center">
-      <div class="modal-card__body" style="padding-top: 2rem;">
-        <div class="success-icon">✓</div>
-        <h2 id="successTitle" style="margin-top: 1rem;">Order Confirmed!</h2>
-        <p style="color: var(--color-text-muted); font-size: 0.9rem; margin-top: 4px;">Assigned to your local sub-district route dispatcher.</p>
-        <div class="order-id-badge" id="successOrderId">CH-PTA-0000</div>
-        <p style="font-size: 0.85rem; color: #436360; margin-top: 0.75rem;" id="successHubInfo">Dispatched from: <strong>Pathanamthitta Central Depot</strong></p>
-        <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 1.5rem;">
-          <a class="btn btn--primary btn--block" id="successWaBtn" href="#" target="_blank" rel="noopener">Open WhatsApp Receipt Confirmation ➔</a>
-          <button type="button" class="btn btn--outline btn--block" id="successTrackBtn">Track Order Live Now</button>
-          <button type="button" class="btn btn--text" id="closeSuccessModalBtn">Close</button>
-        </div>
-      </div>
-    </div>
-  </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="app.js"></script>

@@ -124,6 +124,26 @@ async function runTests() {
     });
     assert(dealer.status === 201 && dealer.data.success, 'POST /api/dealers saves cooler request');
 
+    // 8b. List Orders with full customer & item details
+    const listOrders = await request('GET', '/api/orders');
+    const matchedOrder = listOrders.data.orders.find(o => o.id === createdOrderId);
+    assert(listOrders.status === 200 && matchedOrder && Array.isArray(matchedOrder.items) && matchedOrder.items.length === 3, 'GET /api/orders returns full customer fields & ordered items array');
+
+    // 8c. Create & list Event Quote
+    const quotePost = await request('POST', '/api/quote', {
+      eventType: 'wedding',
+      guestCount: 400,
+      casesEstimated: 50,
+      deliveryDate: '2026-12-20',
+      branchId: 'pathanamthitta',
+      contactPerson: 'Mathew Thomas',
+      phone: '9447998877'
+    });
+    assert(quotePost.status === 200 && quotePost.data.success, 'POST /api/quote saves event bulk quotation');
+
+    const quoteList = await request('GET', '/api/quotes');
+    assert(quoteList.status === 200 && Array.isArray(quoteList.data.quotes) && quoteList.data.quotes.length >= 1, 'GET /api/quotes retrieves customer event quotes');
+
     // 9. Admin Metrics
     const metrics = await request('GET', '/api/admin/metrics');
     assert(metrics.status === 200 && metrics.data.metrics.totalOrders >= 3, `GET /api/admin/metrics calculates live orders (${metrics.data.metrics.totalOrders}) and revenue (₹${metrics.data.metrics.totalRevenue})`);
@@ -134,11 +154,13 @@ async function runTests() {
 
     const subPages = [
       { path: '/catalog.html', marker: 'Cold Soft Drinks Wholesale Catalog' },
+      { path: '/cart.html', marker: 'Wholesale Order Cart' },
       { path: '/track.html', marker: 'Live Wholesale Order Tracking' },
       { path: '/pricing.html', marker: 'Wholesale Pricing &amp; Margin Calculator' },
       { path: '/routes.html', marker: 'Pathanamthitta Delivery Routes' },
       { path: '/dealership.html', marker: 'Free Visi-Coolers' },
-      { path: '/admin.html', marker: 'Distributor Operations Portal' },
+      { path: '/admin.html', marker: 'Customer Data &amp; Order Operations Portal' },
+      { path: '/cart', marker: 'Wholesale Order Cart' },
       { path: '/track', marker: 'Live Wholesale Order Tracking' }
     ];
 
